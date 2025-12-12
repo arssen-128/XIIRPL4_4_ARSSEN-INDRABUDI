@@ -1,0 +1,909 @@
+=== SYSTEM DEBUG LOG STARTED ===
+[2025-10-21 09:14:25] [SESSION:user_1761012861465_1761012865] [SESSION] [START] [INITIATED] New session started | User: user_1761012861465 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 09:14:25] [SESSION:user_1761012861465_1761012865] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 09:14:25] [SESSION:user_1761012861465_1761012865] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent yang diberikan.\"\n}",
+  "status_code": 200
+}
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent yang diberikan.
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 09:14:29] [SESSION:user_1761012861465_1761012865] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 09:14:30] [SESSION:user_1761012861465_1761012865] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.1559238309178275,
+  "lon": 106.84096469007322,
+  "alamat": "GPS: -6.1559238309178275, 106.84096469007322",
+  "wilayah": "Kemayoran, Jakarta Pusat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "31.71.03.1001",
+    "nama_wilayah": "Kemayoran, Jakarta Pusat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 09:14:31] [SESSION:user_1761012861465_1761012865] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 09:14:31] [SESSION:user_1761012861465_1761012865] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 09:14:37] [SESSION:user_1761012861465_1761012865] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 09:14:37] [SESSION:user_1761012861465_1761012865] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Kemayoran\n Kemayoran, Kota Adm. Jakarta Pusat, DKI Jakarta\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 31°C\n Kelembaban: 64%\n Angin: 5 m/s dari arah NW\n Tutupan Awan: 100%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data:\...[TRUNCATED]
+[2025-10-21 09:14:41] [SESSION:user_1761012861465_1761012865] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, hari ini di Kemayoran cuacanya berawan banget, tutupan awannya 100%! Suhunya lumayan hangat, sekitar 31°C, tapi anginnya cukup sepoi-sepoi dari arah barat laut. Kayaknya sih nggak bakal hujan, tapi siap-siap aja bawa kacamata hitam atau topi kalau mau keluar, soalnya matahari mungkin masih bisa tembus awan. 😎\"",
+  "status_code": 200
+}
+[2025-10-21 09:14:41] [SESSION:user_1761012861465_1761012865] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 09:14:41] [SESSION:user_1761012861465_1761012865] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:43:35] [SESSION:user_1761021812961_1761021815] [SESSION] [START] [INITIATED] New session started | User: user_1761021812961 | Message: 'Tentang BMKG'
+[2025-10-21 11:43:35] [SESSION:user_1761021812961_1761021815] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Tentang BMKG'
+[2025-10-21 11:43:35] [SESSION:user_1761021812961_1761021815] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:43:40] [SESSION:user_1761021812961_1761021815] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n              \"intent\": \"General\",\n              \"confidence\": 0.95,\n              \"reasoning\": \"Pertanyaan ini meminta informasi tentang BMKG, yang termasuk dalam kategori pertanyaan umum tentang fungsi dan layanan BMKG, bukan terkait cuaca atau gempa secara spesifik.\"\n            }",
+  "status_code": 200
+}
+[2025-10-21 11:43:40] [SESSION:user_1761021812961_1761021815] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.95) | Reasoning: Pertanyaan ini meminta informasi tentang BMKG, yang termasuk dalam kategori pertanyaan umum tentang fungsi dan layanan BMKG, bukan terkait cuaca atau gempa secara spesifik.
+[2025-10-21 11:43:47] [SESSION:user_1761021812961_1761021815] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:43:59] [SESSION:user_1761021812961_1761021839] [SESSION] [START] [INITIATED] New session started | User: user_1761021812961 | Message: 'Apakah tadi ada gempa?'
+[2025-10-21 11:43:59] [SESSION:user_1761021812961_1761021839] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Apakah tadi ada gempa?'
+[2025-10-21 11:43:59] [SESSION:user_1761021812961_1761021839] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:44:03] [SESSION:user_1761021812961_1761021839] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Gempa\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini secara eksplisit menanyakan tentang kejadian gempa yang baru saja terjadi, yang termasuk dalam kategori intent Gempa. Konteksnya jelas mengarah pada inquiry tentang peristiwa seismik.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:44:03] [SESSION:user_1761021812961_1761021839] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Gempa (Confidence: 0.95) | Reasoning: Pertanyaan ini secara eksplisit menanyakan tentang kejadian gempa yang baru saja terjadi, yang termasuk dalam kategori intent Gempa. Konteksnya jelas mengarah pada inquiry tentang peristiwa seismik.
+[2025-10-21 11:44:13] [SESSION:user_1761021812961_1761021839] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:44:39] [SESSION:user_1761021812961_1761021879] [SESSION] [START] [INITIATED] New session started | User: user_1761021812961 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:44:39] [SESSION:user_1761021812961_1761021879] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:44:39] [SESSION:user_1761021812961_1761021879] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 11:44:42] [SESSION:user_1761021812961_1761021879] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.1558046666666675,
+  "lon": 106.84104533333333,
+  "alamat": "GPS: -6.1558046666666675, 106.84104533333333",
+  "wilayah": "Kemayoran, Jakarta Pusat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "31.71.03.1001",
+    "nama_wilayah": "Kemayoran, Jakarta Pusat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 11:44:44] [SESSION:user_1761021812961_1761021879] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 11:44:44] [SESSION:user_1761021812961_1761021879] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 11:44:47] [SESSION:user_1761021812961_1761021879] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 11:44:47] [SESSION:user_1761021812961_1761021879] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Kemayoran\n Kemayoran, Kota Adm. Jakarta Pusat, DKI Jakarta\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 32°C\n Kelembaban: 63%\n Angin: 11.6 m/s dari arah NW\n Tutupan Awan: 98%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data...[TRUNCATED]
+[2025-10-21 11:44:50] [SESSION:user_1761021812961_1761021879] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, hari ini di Kemayoran cuacanya berawan banget, tutupan awannya sampai 98%! Suhunya lumayan panas, 32°C, jadi mungkin agak gerah ya. Anginnya juga cukup kencang, 11.6 m/s dari arah barat laut. Kalau mau keluar, mending bawa jaket tipis atau payung buat jaga-jaga aja! 😊\"",
+  "status_code": 200
+}
+[2025-10-21 11:44:50] [SESSION:user_1761021812961_1761021879] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 11:44:50] [SESSION:user_1761021812961_1761021879] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:45:24] [SESSION:user_1761021920809_1761021924] [SESSION] [START] [INITIATED] New session started | User: user_1761021920809 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:45:24] [SESSION:user_1761021920809_1761021924] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:45:24] [SESSION:user_1761021920809_1761021924] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca hari ini, yang termasuk dalam kategori Cuaca berdasarkan konteks dan semantik.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca hari ini, yang termasuk dalam kategori Cuaca berdasarkan konteks dan semantik.
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 11:45:26] [SESSION:user_1761021920809_1761021924] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 11:45:28] [SESSION:user_1761021920809_1761021924] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.223438055037146,
+  "lon": 106.99630451097619,
+  "alamat": "GPS: -6.223438055037146, 106.99630451097619",
+  "wilayah": "Bekasi",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01.1001",
+    "nama_wilayah": "Bekasi",
+    "provinsi": "Jawa Barat",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 11:45:30] [SESSION:user_1761021920809_1761021924] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 11:45:30] [SESSION:user_1761021920809_1761021924] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 11:45:36] [SESSION:user_1761021920809_1761021924] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 11:45:36] [SESSION:user_1761021920809_1761021924] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Bekasijaya\n Bekasi Timur, Kota Bekasi, Jawa Barat\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 33°C\n Kelembaban: 57%\n Angin: 12.3 m/s dari arah NW\n Tutupan Awan: 98%\n Jarak Pandang: < 10 km\n\n⏰ Waktu Data:\n   • W...[TRUNCATED]
+[2025-10-21 11:45:39] [SESSION:user_1761021920809_1761021924] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, hari ini di Bekasi Timur cuacanya berawan banget, tutupan awannya hampir 98%! Suhunya lumayan panas, 33°C, jadi mungkin agak gerah ya. Anginnya juga cukup kencang, 12.3 m/s dari arah barat laut. Kayaknya sih nggak bakal hujan, tapi tetep siap-siap bawa payung aja buat jaga-jaga. Stay hydrated ya!\" 🌤️💨",
+  "status_code": 200
+}
+[2025-10-21 11:45:39] [SESSION:user_1761021920809_1761021924] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 11:45:39] [SESSION:user_1761021920809_1761021924] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:46:10] [SESSION:user_1761021966507_1761021970] [SESSION] [START] [INITIATED] New session started | User: user_1761021966507 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:46:10] [SESSION:user_1761021966507_1761021970] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:46:10] [SESSION:user_1761021966507_1761021970] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 11:46:12] [SESSION:user_1761021966507_1761021970] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 11:46:15] [SESSION:user_1761021966507_1761021970] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.932551942742589,
+  "lon": 107.567138671875,
+  "alamat": "GPS: -6.932551942742589, 107.567138671875",
+  "wilayah": "Kota Bandung",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.73.01.1001",
+    "nama_wilayah": "Kota Bandung",
+    "provinsi": "Jawa Barat",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 11:46:16] [SESSION:user_1761021966507_1761021970] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 11:46:17] [SESSION:user_1761021966507_1761021970] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 11:46:21] [SESSION:user_1761021966507_1761021970] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 11:46:21] [SESSION:user_1761021966507_1761021970] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Sukarasa\n Sukasari, Kota Bandung, Jawa Barat\n\n Kondisi: Hujan Ringan (Light Rain)\n Suhu: 28°C\n Kelembaban: 59%\n Angin: 6.1 m/s dari arah SW\n Tutupan Awan: 100%\n Jarak Pandang: < 10 km\n\n⏰ Waktu Data:\n   • Wakt...[TRUNCATED]
+[2025-10-21 11:46:26] [SESSION:user_1761021966507_1761021970] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, di Sukarasa, Bandung hari ini lagi hujan ringan nih! Suhunya 28°C, jadi lumayan seger sih, tapi awannya 100% semua jadi agak mendung gitu. Anginnya juga cukup kencang 6.1 m/s dari arah barat daya, jadi siap-siap bawa payung atau jas hujan ya biar nggak basah kuyup! 😊\"",
+  "status_code": 200
+}
+[2025-10-21 11:46:26] [SESSION:user_1761021966507_1761021970] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 11:46:26] [SESSION:user_1761021966507_1761021970] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:47:36] [SESSION:user_1761022052358_1761022056] [SESSION] [START] [INITIATED] New session started | User: user_1761022052358 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:47:36] [SESSION:user_1761022052358_1761022056] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:47:36] [SESSION:user_1761022052358_1761022056] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 11:47:40] [SESSION:user_1761022052358_1761022056] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 11:47:41] [SESSION:user_1761022052358_1761022056] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -7.03473058222955,
+  "lon": 112.7419738098979,
+  "alamat": "GPS: -7.03473058222955, 112.7419738098979",
+  "wilayah": "Bangkalan",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "35.26.01.1001",
+    "nama_wilayah": "Bangkalan",
+    "provinsi": "Jawa Timur",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 11:47:43] [SESSION:user_1761022052358_1761022056] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 11:47:43] [SESSION:user_1761022052358_1761022056] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 11:47:46] [SESSION:user_1761022052358_1761022056] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 11:47:46] [SESSION:user_1761022052358_1761022056] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Mlajah\n Bangkalan, Bangkalan, Jawa Timur\n\n Kondisi: Hujan Ringan (Light Rain)\n Suhu: 28°C\n Kelembaban: 82%\n Angin: 3.6 m/s dari arah NE\n Tutupan Awan: 100%\n Jarak Pandang: < 9 km\n\n⏰ Waktu Data:\n   • Waktu Lok...[TRUNCATED]
+[2025-10-21 11:47:49] [SESSION:user_1761022052358_1761022056] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, hari ini di Mlajah, Bangkalan, cuacanya hujan ringan nih! 🌧️ Suhunya sekitar 28°C, jadi agak gerah karena kelembaban tinggi 82%. Anginnya lumayan sepoi-sepoi dari arah timur laut, tapi awannya tutup semua 100%. Kalau mau keluar, mending bawa payung atau jaket anti-air ya, biar aman!\"",
+  "status_code": 200
+}
+[2025-10-21 11:47:49] [SESSION:user_1761022052358_1761022056] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 11:47:49] [SESSION:user_1761022052358_1761022056] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 11:52:36] [SESSION:user_1761022354740_1761022356] [SESSION] [START] [INITIATED] New session started | User: user_1761022354740 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:52:36] [SESSION:user_1761022354740_1761022356] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 11:52:36] [SESSION:user_1761022354740_1761022356] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 11:52:40] [SESSION:user_1761022354740_1761022356] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 11:52:42] [SESSION:user_1761022354740_1761022356] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -8.50351375776068,
+  "lon": 140.39802934625186,
+  "alamat": "GPS: -8.50351375776068, 140.39802934625186",
+  "wilayah": "Merauke",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "94.02.01.1001",
+    "nama_wilayah": "Merauke",
+    "provinsi": "Papua Selatan",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 11:52:44] [SESSION:user_1761022354740_1761022356] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 11:53:08] [SESSION:user_1761022354740_1761022356] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-10-21 11:53:13] [SESSION:user_1761022354740_1761022356] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 11:53:18] [SESSION:user_1761022354740_1761022356] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 11:53:18] [SESSION:user_1761022354740_1761022356] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-21 13:18:22] [SESSION:user_1761027499692_1761027502] [SESSION] [START] [INITIATED] New session started | User: user_1761027499692 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 13:18:22] [SESSION:user_1761027499692_1761027502] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-21 13:18:22] [SESSION:user_1761027499692_1761027502] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.\"\n}",
+  "status_code": 200
+}
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-21 13:18:26] [SESSION:user_1761027499692_1761027502] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-21 13:18:29] [SESSION:user_1761027499692_1761027502] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": 5.89166669881846,
+  "lon": 95.3141727426555,
+  "alamat": "GPS: 5.89166669881846, 95.3141727426555",
+  "wilayah": "Sabang",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "11.72.01.2001",
+    "nama_wilayah": "Sabang",
+    "provinsi": "Aceh",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-21 13:18:31] [SESSION:user_1761027499692_1761027502] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-21 13:18:46] [SESSION:user_1761027499692_1761027502] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-21 13:18:53] [SESSION:user_1761027499692_1761027502] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-21 13:18:53] [SESSION:user_1761027499692_1761027502] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Sabang\n Dampelas, Donggala, Sulawesi Tengah\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 27°C\n Kelembaban: 81%\n Angin: 6.4 m/s dari arah SW\n Tutupan Awan: 100%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data:\n   • Waktu L...[TRUNCATED]
+[2025-10-21 13:19:02] [SESSION:user_1761027499692_1761027502] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, di Sabang hari ini cuacanya berawan banget nih, tutupan awannya sampai 100%! Suhunya lumayan sejuk, 27°C, tapi karena kelembaban tinggi (81%) jadi agak lembab gitu. Anginnya juga cukup kencang, 6.4 m/s dari arah barat daya - mungkin bisa bawa jaket tipis kalau mau keluar ya! 😊\" \n\n*Catatan: Data ini spesifik untuk Sabang, Dampelas, Donggala ya. Kalau kamu maksud Sabang di Aceh, maaf data yang tersedia saat ini hanya untuk Sabang, Sulawesi Tengah.",
+  "status_code": 200
+}
+[2025-10-21 13:19:02] [SESSION:user_1761027499692_1761027502] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-21 13:19:02] [SESSION:user_1761027499692_1761027502] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-25 10:10:18] [SESSION:user_1761361817344_1761361818] [SESSION] [START] [INITIATED] New session started | User: user_1761361817344 | Message: 'Tentang BMKG'
+[2025-10-25 10:10:18] [SESSION:user_1761361817344_1761361818] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Tentang BMKG'
+[2025-10-25 10:10:18] [SESSION:user_1761361817344_1761361818] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-25 10:10:21] [SESSION:user_1761361817344_1761361818] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n  \"intent\": \"General\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini bersifat umum dan terkait dengan informasi tentang BMKG, bukan spesifik tentang cuaca atau gempa.\"\n}",
+  "status_code": 200
+}
+[2025-10-25 10:10:21] [SESSION:user_1761361817344_1761361818] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.95) | Reasoning: Pertanyaan ini bersifat umum dan terkait dengan informasi tentang BMKG, bukan spesifik tentang cuaca atau gempa.
+[2025-10-25 10:10:25] [SESSION:user_1761361817344_1761361818] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-25 10:12:09] [SESSION:user_1761361926883_1761361929] [SESSION] [START] [INITIATED] New session started | User: user_1761361926883 | Message: 'Apa yang harus dilakukan saat gempa terjadi?'
+[2025-10-25 10:12:09] [SESSION:user_1761361926883_1761361929] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Apa yang harus dilakukan saat gempa terjadi?'
+[2025-10-25 10:12:09] [SESSION:user_1761361926883_1761361929] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-25 10:12:12] [SESSION:user_1761361926883_1761361929] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"General\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini meminta informasi atau panduan tentang tindakan yang harus diambil saat terjadi gempa, yang termasuk dalam kategori edukasi atau penjelasan umum, bukan pertanyaan spesifik tentang gempa itu sendiri seperti lokasi, magnitudo, atau dampaknya.\"\n}\n```",
+  "status_code": 200
+}
+[2025-10-25 10:12:12] [SESSION:user_1761361926883_1761361929] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.95) | Reasoning: Pertanyaan ini meminta informasi atau panduan tentang tindakan yang harus diambil saat terjadi gempa, yang termasuk dalam kategori edukasi atau penjelasan umum, bukan pertanyaan spesifik tentang gempa itu sendiri seperti lokasi, magnitudo, atau dampaknya.
+[2025-10-25 10:12:15] [SESSION:user_1761361926883_1761361929] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-10-25 10:19:36] [SESSION:user_1761361926883_1761362376] [SESSION] [START] [INITIATED] New session started | User: user_1761361926883 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-25 10:19:36] [SESSION:user_1761361926883_1761362376] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-10-25 10:19:36] [SESSION:user_1761361926883_1761362376] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n              \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.\"\n}",
+  "status_code": 200
+}
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-10-25 10:19:40] [SESSION:user_1761361926883_1761362376] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-10-25 10:19:44] [SESSION:user_1761361926883_1761362376] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -1.6179151696087153,
+  "lon": 103.60107421875,
+  "alamat": "GPS: -1.6179151696087153, 103.60107421875",
+  "wilayah": "Jambi",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "15.71.01.1001",
+    "nama_wilayah": "Jambi",
+    "provinsi": "Jambi",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-10-25 10:19:46] [SESSION:user_1761361926883_1761362376] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-10-25 10:19:47] [SESSION:user_1761361926883_1761362376] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-10-25 10:19:50] [SESSION:user_1761361926883_1761362376] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-10-25 10:19:50] [SESSION:user_1761361926883_1761362376] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Simpang IV Sipin\n Telanaipura, Kota Jambi, Jambi\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 29°C\n Kelembaban: 72%\n Angin: 5 m/s dari arah E\n Tutupan Awan: 100%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data:\n   • Waktu...[TRUNCATED]
+[2025-10-25 10:19:52] [SESSION:user_1761361926883_1761362376] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, hari ini di Simpang IV Sipin, Jambi, cuacanya berawan banget nih, tutupan awannya 100%! Suhunya sekitar 29°C, jadi lumayan hangat tapi nggak terlalu panas. Anginnya juga cukup sepoi-sepoi, 5 m/s dari arah timur. Kayaknya cocok buat keluar, tapi siapin payung aja siapa tahu tiba-tiba gerimis! 😊\"",
+  "status_code": 200
+}
+[2025-10-25 10:19:52] [SESSION:user_1761361926883_1761362376] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-10-25 10:19:52] [SESSION:user_1761361926883_1761362376] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-10 14:57:04] [SESSION:user_1762761370264_1762761424] [SESSION] [START] [INITIATED] New session started | User: user_1762761370264 | Message: 'bagaimana bisa terjadinya gempa'
+[2025-11-10 14:57:04] [SESSION:user_1762761370264_1762761424] [STAGE 1/5] [KATEGORISASI] [START] User question: 'bagaimana bisa terjadinya gempa'
+[2025-11-10 14:57:04] [SESSION:user_1762761370264_1762761424] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-10 14:57:07] [SESSION:user_1762761370264_1762761424] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"General\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini meminta penjelasan tentang proses terjadinya gempa, yang termasuk dalam kategori definisi/penjelasan. Meskipun terkait gempa, pertanyaan ini tidak menanyakan tentang gempa spesifik atau data seismik, melainkan meminta penjelasan ilmiah.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-10 14:57:07] [SESSION:user_1762761370264_1762761424] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.95) | Reasoning: Pertanyaan ini meminta penjelasan tentang proses terjadinya gempa, yang termasuk dalam kategori definisi/penjelasan. Meskipun terkait gempa, pertanyaan ini tidak menanyakan tentang gempa spesifik atau data seismik, melainkan meminta penjelasan ilmiah.
+[2025-11-10 14:57:10] [SESSION:user_1762761370264_1762761424] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-10 14:57:54] [SESSION:user_1762761370264_1762761474] [SESSION] [START] [INITIATED] New session started | User: user_1762761370264 | Message: 'gempa terbesar yang terjadi di indonesia'
+[2025-11-10 14:57:54] [SESSION:user_1762761370264_1762761474] [STAGE 1/5] [KATEGORISASI] [START] User question: 'gempa terbesar yang terjadi di indonesia'
+[2025-11-10 14:57:54] [SESSION:user_1762761370264_1762761474] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-10 14:57:59] [SESSION:user_1762761370264_1762761474] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Gempa\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan menanyakan tentang gempa terbesar yang pernah terjadi di Indonesia, yang termasuk dalam kategori pertanyaan terkait sejarah gempa dan gempa signifikan.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-10 14:57:59] [SESSION:user_1762761370264_1762761474] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Gempa (Confidence: 0.95) | Reasoning: Pertanyaan menanyakan tentang gempa terbesar yang pernah terjadi di Indonesia, yang termasuk dalam kategori pertanyaan terkait sejarah gempa dan gempa signifikan.
+[2025-11-10 14:58:10] [SESSION:user_1762761370264_1762761474] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-10 14:59:24] [SESSION:user_1762761370264_1762761564] [SESSION] [START] [INITIATED] New session started | User: user_1762761370264 | Message: 'apakah gempa selalu disertai tsunami? dan jenis gempa apa yang disertai atau tidaknya dengan tsunami?'
+[2025-11-10 14:59:24] [SESSION:user_1762761370264_1762761564] [STAGE 1/5] [KATEGORISASI] [START] User question: 'apakah gempa selalu disertai tsunami? dan jenis gempa apa yang disertai atau tidaknya dengan tsunami?'
+[2025-11-10 14:59:24] [SESSION:user_1762761370264_1762761564] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-10 14:59:27] [SESSION:user_1762761370264_1762761564] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n  \"intent\": \"Gempa\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini secara spesifik membahas hubungan antara gempa dan tsunami, serta jenis-jenis gempa yang mungkin atau tidak mungkin menyebabkan tsunami. Ini termasuk dalam kategori Gempa karena berkaitan dengan potensi tsunami dan karakteristik gempa.\"\n}",
+  "status_code": 200
+}
+[2025-11-10 14:59:27] [SESSION:user_1762761370264_1762761564] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Gempa (Confidence: 0.95) | Reasoning: Pertanyaan ini secara spesifik membahas hubungan antara gempa dan tsunami, serta jenis-jenis gempa yang mungkin atau tidak mungkin menyebabkan tsunami. Ini termasuk dalam kategori Gempa karena berkaitan dengan potensi tsunami dan karakteristik gempa.
+[2025-11-10 14:59:35] [SESSION:user_1762761370264_1762761564] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:54:33] [SESSION:user_1764381270568_1764381273] [SESSION] [START] [INITIATED] New session started | User: user_1764381270568 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:54:33] [SESSION:user_1764381270568_1764381273] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:54:33] [SESSION:user_1764381270568_1764381273] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 08:54:38] [SESSION:user_1764381270568_1764381273] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 08:54:40] [SESSION:user_1764381270568_1764381273] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -1.6179151696087153,
+  "lon": 103.60107421875,
+  "alamat": "GPS: -1.6179151696087153, 103.60107421875",
+  "wilayah": "Jambi",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "15.71.01.1001",
+    "nama_wilayah": "Jambi",
+    "provinsi": "Jambi",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 08:54:41] [SESSION:user_1764381270568_1764381273] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 08:54:42] [SESSION:user_1764381270568_1764381273] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-11-29 08:54:44] [SESSION:user_1764381270568_1764381273] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 08:54:44] [SESSION:user_1764381270568_1764381273] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Simpang IV Sipin\n Telanaipura, Kota Jambi, Jambi\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 29°C\n Kelembaban: 72%\n Angin: 3.1 m/s dari arah W\n Tutupan Awan: 100%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data:\n   • Wak...[TRUNCATED]
+[2025-11-29 08:54:49] [SESSION:user_1764381270568_1764381273] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, di Simpang IV Sipin Jambi hari ini cuacanya berawan banget nih - tutupan awannya 100%! Suhunya lumayan hangat, 29°C, tapi karena kelembaban 72% mungkin bakal terasa agak gerah. Anginnya sepoi-sepoi aja sih, 3.1 m/s dari barat. Kalo mau keluar, kayaknya nggak perlu bawa payung, tapi siapin minum biar nggak dehidrasi ya! 😊\"",
+  "status_code": 200
+}
+[2025-11-29 08:54:49] [SESSION:user_1764381270568_1764381273] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 08:54:49] [SESSION:user_1764381270568_1764381273] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:55:20] [SESSION:user_1764381317927_1764381320] [SESSION] [START] [INITIATED] New session started | User: user_1764381317927 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:55:20] [SESSION:user_1764381317927_1764381320] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:55:20] [SESSION:user_1764381317927_1764381320] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca. Tidak ada konteks atau sinonim yang mengarah ke kategori lain.\"\n}",
+  "status_code": 200
+}
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca. Tidak ada konteks atau sinonim yang mengarah ke kategori lain.
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 08:55:21] [SESSION:user_1764381317927_1764381320] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 08:55:22] [SESSION:user_1764381317927_1764381320] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.254644449840504,
+  "lon": 107.05700805558361,
+  "alamat": "GPS: -6.254644449840504, 107.05700805558361",
+  "wilayah": "Bekasi, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01",
+    "nama_wilayah": "Bekasi, Jawa Barat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 08:55:24] [SESSION:user_1764381317927_1764381320] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 08:55:25] [SESSION:user_1764381317927_1764381320] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-11-29 08:55:29] [SESSION:user_1764381317927_1764381320] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 08:55:31] [SESSION:user_1764381317927_1764381320] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 08:55:31] [SESSION:user_1764381317927_1764381320] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:56:03] [SESSION:user_1764381358848_1764381363] [SESSION] [START] [INITIATED] New session started | User: user_1764381358848 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:56:03] [SESSION:user_1764381358848_1764381363] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:56:03] [SESSION:user_1764381358848_1764381363] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca. Tidak ada ambiguitas atau maksud tersirat yang mengarah ke kategori lain.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca. Tidak ada ambiguitas atau maksud tersirat yang mengarah ke kategori lain.
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 08:56:06] [SESSION:user_1764381358848_1764381363] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.2537613,
+  "lon": 107.0610903,
+  "alamat": "GPS: -6.2537613, 107.0610903",
+  "wilayah": "Bekasi, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01",
+    "nama_wilayah": "Bekasi, Jawa Barat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 08:56:07] [SESSION:user_1764381358848_1764381363] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 08:56:08] [SESSION:user_1764381358848_1764381363] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-11-29 08:56:14] [SESSION:user_1764381358848_1764381363] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 08:56:16] [SESSION:user_1764381358848_1764381363] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 08:56:16] [SESSION:user_1764381358848_1764381363] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:56:33] [SESSION:user_1764381358848_1764381393] [SESSION] [START] [INITIATED] New session started | User: user_1764381358848 | Message: 'Apakah tadi ada gempa?'
+[2025-11-29 08:56:33] [SESSION:user_1764381358848_1764381393] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Apakah tadi ada gempa?'
+[2025-11-29 08:56:33] [SESSION:user_1764381358848_1764381393] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 08:56:38] [SESSION:user_1764381358848_1764381393] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Gempa\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan user menanyakan tentang kejadian gempa yang baru saja terjadi, yang termasuk dalam kategori intent Gempa. Kata kunci 'gempa' dan konteks pertanyaan yang menanyakan kejadian terkait menunjukkan maksud untuk mengetahui informasi seismik terbaru.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 08:56:38] [SESSION:user_1764381358848_1764381393] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Gempa (Confidence: 0.95) | Reasoning: Pertanyaan user menanyakan tentang kejadian gempa yang baru saja terjadi, yang termasuk dalam kategori intent Gempa. Kata kunci 'gempa' dan konteks pertanyaan yang menanyakan kejadian terkait menunjukkan maksud untuk mengetahui informasi seismik terbaru.
+[2025-11-29 08:56:48] [SESSION:user_1764381358848_1764381393] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:57:19] [SESSION:user_1764381432107_1764381439] [SESSION] [START] [INITIATED] New session started | User: user_1764381432107 | Message: 'cuaca di sini ujan gak ?'
+[2025-11-29 08:57:19] [SESSION:user_1764381432107_1764381439] [STAGE 1/5] [KATEGORISASI] [START] User question: 'cuaca di sini ujan gak ?'
+[2025-11-29 08:57:19] [SESSION:user_1764381432107_1764381439] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan ini secara spesifik menanyakan kondisi cuaca saat ini (hujan atau tidak) di lokasi tertentu, yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.95) | Reasoning: Pertanyaan ini secara spesifik menanyakan kondisi cuaca saat ini (hujan atau tidak) di lokasi tertentu, yang termasuk dalam kategori intent Cuaca.
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'cuaca di sini ujan gak ?' | Intent: Cuaca
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "hujan",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 08:57:22] [SESSION:user_1764381432107_1764381439] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 08:57:24] [SESSION:user_1764381432107_1764381439] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -1.6179151696087153,
+  "lon": 103.60107421875,
+  "alamat": "GPS: -1.6179151696087153, 103.60107421875",
+  "wilayah": "Jambi",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "15.71.01.1001",
+    "nama_wilayah": "Jambi",
+    "provinsi": "Jambi",
+    "source": "reverse_geocoding_api",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 08:57:28] [SESSION:user_1764381432107_1764381439] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 08:57:28] [SESSION:user_1764381432107_1764381439] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-11-29 08:57:31] [SESSION:user_1764381432107_1764381439] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 08:57:31] [SESSION:user_1764381432107_1764381439] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"cuaca di sini ujan gak ?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Simpang IV Sipin\n Telanaipura, Kota Jambi, Jambi\n\n Kondisi: Berawan (Mostly Cloudy)\n Suhu: 29°C\n Kelembaban: 72%\n Angin: 3.1 m/s dari arah W\n Tutupan Awan: 100%\n Jarak Pandang: > 10 km\n\n⏰ Waktu Data:\n   • Waktu Lokal: 2...[TRUNCATED]
+[2025-11-29 08:57:33] [SESSION:user_1764381432107_1764381439] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Nggak ujan kok, tapi langitnya berawan banget, tutupan awannya 100%! Suhunya 29°C, jadi agak gerah sih. Kayaknya hari ini aman buat keluar tanpa payung, tapi bawa aja buat jaga-jaga, siapa tau awannya berubah jadi hujan nanti! 😄\"",
+  "status_code": 200
+}
+[2025-11-29 08:57:33] [SESSION:user_1764381432107_1764381439] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 08:57:33] [SESSION:user_1764381432107_1764381439] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 08:59:59] [SESSION:user_1764381592529_1764381599] [SESSION] [START] [INITIATED] New session started | User: user_1764381592529 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:59:59] [SESSION:user_1764381592529_1764381599] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 08:59:59] [SESSION:user_1764381592529_1764381599] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca.
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 09:00:03] [SESSION:user_1764381592529_1764381599] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.253713707147018,
+  "lon": 107.06111648547967,
+  "alamat": "GPS: -6.253713707147018, 107.06111648547967",
+  "wilayah": "Bekasi, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01",
+    "nama_wilayah": "Bekasi, Jawa Barat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 09:00:05] [SESSION:user_1764381592529_1764381599] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 09:00:06] [SESSION:user_1764381592529_1764381599] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-11-29 09:00:11] [SESSION:user_1764381592529_1764381599] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 09:00:14] [SESSION:user_1764381592529_1764381599] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 09:00:14] [SESSION:user_1764381592529_1764381599] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 09:01:32] [SESSION:user_1764381684839_1764381692] [SESSION] [START] [INITIATED] New session started | User: user_1764381684839 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:01:32] [SESSION:user_1764381684839_1764381692] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:01:32] [SESSION:user_1764381684839_1764381692] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.95) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 09:01:36] [SESSION:user_1764381684839_1764381692] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.253753572523894,
+  "lon": 107.06106529467202,
+  "alamat": "GPS: -6.253753572523894, 107.06106529467202",
+  "wilayah": "Bekasi, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01",
+    "nama_wilayah": "Bekasi, Jawa Barat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 09:01:39] [SESSION:user_1764381684839_1764381692] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 09:01:40] [SESSION:user_1764381684839_1764381692] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-11-29 09:01:42] [SESSION:user_1764381684839_1764381692] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 09:01:48] [SESSION:user_1764381684839_1764381692] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 09:01:48] [SESSION:user_1764381684839_1764381692] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 09:07:14] [SESSION:user_1764382022624_1764382034] [SESSION] [START] [INITIATED] New session started | User: user_1764382022624 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:07:14] [SESSION:user_1764382022624_1764382034] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:07:14] [SESSION:user_1764382022624_1764382034] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.95) | Reasoning: Pertanyaan secara eksplisit menanyakan prakiraan cuaca untuk hari ini, yang termasuk dalam kategori Cuaca berdasarkan definisi intent.
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 09:07:17] [SESSION:user_1764382022624_1764382034] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.253113067398841,
+  "lon": 107.06103801727295,
+  "alamat": "GPS: -6.253113067398841, 107.06103801727295",
+  "wilayah": "Bekasi, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.75.01",
+    "nama_wilayah": "Bekasi, Jawa Barat",
+    "source": "adm4_polygon",
+    "confidence": 0.95
+  }
+}
+[2025-11-29 09:07:20] [SESSION:user_1764382022624_1764382034] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 09:07:21] [SESSION:user_1764382022624_1764382034] [STAGE 4/5] [API_REQUEST] [ERROR] Error: Failed to fetch weather data
+[2025-11-29 09:07:25] [SESSION:user_1764382022624_1764382034] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 09:07:30] [SESSION:user_1764382022624_1764382034] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 09:07:30] [SESSION:user_1764382022624_1764382034] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 09:10:37] [SESSION:user_1764382232318_1764382237] [SESSION] [START] [INITIATED] New session started | User: user_1764382232318 | Message: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:10:37] [SESSION:user_1764382232318_1764382237] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana prakiraan cuaca hari ini?'
+[2025-11-29 09:10:37] [SESSION:user_1764382232318_1764382237] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.99,\n  \"reasoning\": \"Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.99) | Reasoning: Pertanyaan secara eksplisit menanyakan tentang prakiraan cuaca untuk hari ini, yang termasuk dalam kategori intent Cuaca.
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana prakiraan cuaca hari ini?' | Intent: Cuaca
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'konteks_user' | Method: AI
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "konteks_user",
+  "tipe_lokasi": "contextual",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'konteks_user'
+[2025-11-29 09:10:39] [SESSION:user_1764382232318_1764382237] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "lat": -6.253780358715645,
+  "lon": 107.06112794318926,
+  "alamat": "GPS: -6.253780358715645, 107.06112794318926",
+  "wilayah": "Manggung, Tambun, Jawa Barat",
+  "kode_wilayah": {
+    "kode_wilayah_adm4": "32.16.06.2007",
+    "nama_wilayah": "Manggung, Tambun, Jawa Barat",
+    "source": "hardcoded_mapping",
+    "confidence": 1.0
+  }
+}
+[2025-11-29 09:10:40] [SESSION:user_1764382232318_1764382237] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'N/A'
+[2025-11-29 09:10:41] [SESSION:user_1764382232318_1764382237] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for N/A
+[2025-11-29 09:10:43] [SESSION:user_1764382232318_1764382237] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 09:10:43] [SESSION:user_1764382232318_1764382237] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana prakiraan cuaca hari ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Mekarsari\n Tambun Selatan, Bekasi, Jawa Barat\n\n Kondisi: Cerah (Sunny)\n Suhu: 34°C\n Kelembaban: 47%\n Angin: 4.4 m/s dari arah N\n Tutupan Awan: 53%\n Jarak Pandang: < 9 km\n\n⏰ Waktu Data:\n   • Waktu Lokal: 2025-...[TRUNCATED]
+[2025-11-29 09:10:49] [SESSION:user_1764382232318_1764382237] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, di Mekarsari, Tambun Selatan hari ini cerah banget nih! Suhunya panas banget, sampe 34°C  😅. Anginnya lumayan sepoi-sepoi dari utara, tapi tetep aja gerah ya karena kelembapannya cuma 47%. Kalo mau keluar, jangan lupa pakai sunscreen dan bawa air minum biar nggak dehidrasi!\" \n\n*Catatan: Data ini valid untuk Mekarsari, Tambun Selatan aja ya. Kalo kamu nanya lokasi lain, mungkin kondisinya beda.*",
+  "status_code": 200
+}
+[2025-11-29 09:10:49] [SESSION:user_1764382232318_1764382237] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 09:10:49] [SESSION:user_1764382232318_1764382237] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 14:03:58] [SESSION:user_1764399801494_1764399838] [SESSION] [START] [INITIATED] New session started | User: user_1764399801494 | Message: 'Apa yang menyebabkan bencana di sumatra'
+[2025-11-29 14:03:58] [SESSION:user_1764399801494_1764399838] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Apa yang menyebabkan bencana di sumatra'
+[2025-11-29 14:03:58] [SESSION:user_1764399801494_1764399838] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 14:04:03] [SESSION:user_1764399801494_1764399838] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Gempa\",\n  \"confidence\": 0.85,\n  \"reasoning\": \"Pertanyaan mengacu pada penyebab bencana di Sumatra, yang secara kontekstual dan geografis sering dikaitkan dengan aktivitas seismik seperti gempa bumi. Meskipun tidak secara eksplisit menyebutkan 'gempa', konteks wilayah dan kata 'bencana' mengarah pada kejadian ge",
+  "status_code": 200
+}
+[2025-11-29 14:04:03] [SESSION:user_1764399801494_1764399838] [STAGE 1/5] [KATEGORISASI] [ERROR] Error: JSON parse error: Expecting value: line 1 column 1 (char 0)
+[2025-11-29 14:04:03] [SESSION:user_1764399801494_1764399838] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.6) | Reasoning: JSON parse error: Expecting value: line 1 column 1 (char 0)
+[2025-11-29 14:04:06] [SESSION:user_1764399801494_1764399838] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 14:04:19] [SESSION:user_1764399801494_1764399859] [SESSION] [START] [INITIATED] New session started | User: user_1764399801494 | Message: 'Yang terjadi baru baru ini'
+[2025-11-29 14:04:19] [SESSION:user_1764399801494_1764399859] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Yang terjadi baru baru ini'
+[2025-11-29 14:04:19] [SESSION:user_1764399801494_1764399859] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 14:04:24] [SESSION:user_1764399801494_1764399859] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"General\",\n  \"confidence\": 0.70,\n  \"reasoning\": \"Pertanyaan terlalu umum dan tidak spesifik mengarah ke cuaca atau gempa. Mungkin mengacu pada berbagai peristiwa terbaru yang tidak terbatas pada kategori tertentu.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 14:04:24] [SESSION:user_1764399801494_1764399859] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: General (Confidence: 0.7) | Reasoning: Pertanyaan terlalu umum dan tidak spesifik mengarah ke cuaca atau gempa. Mungkin mengacu pada berbagai peristiwa terbaru yang tidak terbatas pada kategori tertentu.
+[2025-11-29 14:04:27] [SESSION:user_1764399801494_1764399859] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
+[2025-11-29 14:06:25] [SESSION:user_1764399940232_1764399985] [SESSION] [START] [INITIATED] New session started | User: user_1764399940232 | Message: 'Bagaimana cuaca di setiamekar tambun bekasi saat ini?'
+[2025-11-29 14:06:25] [SESSION:user_1764399940232_1764399985] [STAGE 1/5] [KATEGORISASI] [START] User question: 'Bagaimana cuaca di setiamekar tambun bekasi saat ini?'
+[2025-11-29 14:06:25] [SESSION:user_1764399940232_1764399985] [STAGE 1/5] [AI_REQUEST] [SENDING] Sending to AI for intent classification
+    DATA: {
+  "request": "\n            TUGAS: Analisis mendalam maksud pertanyaan user secara kontekstual dan semantik.\n            \n            KATEGORI INTENT:\n            1. **Cuaca** → Semua pertanyaan terkait:\n               - Prakiraan cuaca, kondisi cuaca saat ini\n               - Suhu, kelembaban, tekanan udara\n               - Hujan, angin, awan, visibilitas\n               - Cuaca esok, minggu depan, musim\n               - Perubahan cuaca, cuaca ekstrem\n            \n            2. **Ge...[TRUNCATED]
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 1/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "```json\n{\n  \"intent\": \"Cuaca\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"Pertanyaan secara spesifik menanyakan kondisi cuaca saat ini di lokasi tertentu (Setiamekar Tambun Bekasi), yang termasuk dalam kategori intent Cuaca.\"\n}\n```",
+  "status_code": 200
+}
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 1/5] [KATEGORISASI] [SUCCESS] Intent: Cuaca (Confidence: 0.95) | Reasoning: Pertanyaan secara spesifik menanyakan kondisi cuaca saat ini di lokasi tertentu (Setiamekar Tambun Bekasi), yang termasuk dalam kategori intent Cuaca.
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 2/5] [ENTITY_EXTRACTION] [START] Extracting entities from: 'Bagaimana cuaca di setiamekar tambun bekasi saat ini?' | Intent: Cuaca
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 2/5] [LOCATION_DETECTION] [DETECTED] Location detected: 'setiamekar' | Method: AI
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 2/5] [ENTITY_EXTRACTION] [SUCCESS] Entities extracted successfully
+    DATA: {
+  "lokasi": "setiamekar",
+  "tipe_lokasi": "explicit",
+  "waktu": "hari ini",
+  "parameter": "umum",
+  "confidence": 0.9,
+  "reasoning": "Quick detection untuk optimasi kecepatan"
+}
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 3/5] [LOCATION_NORMALIZATION] [START] Normalizing location: 'setiamekar'
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 3/5] [CITY_DEFAULT] [USED] Using city default: 'setiamekar' → 94.02.01.1001
+[2025-11-29 14:06:29] [SESSION:user_1764399940232_1764399985] [STAGE 3/5] [LOCATION_NORMALIZATION] [SUCCESS] Location mapped successfully
+    DATA: {
+  "nama_wilayah": "setiamekar",
+  "kode_wilayah": "94.02.01.1001",
+  "method": "city_default"
+}
+[2025-11-29 14:06:30] [SESSION:user_1764399940232_1764399985] [STAGE 4/5] [API_REQUEST] [START] Fetching BMKG_WEATHER data for: 'setiamekar'
+[2025-11-29 14:06:43] [SESSION:user_1764399940232_1764399985] [STAGE 4/5] [API_REQUEST] [SUCCESS] Data fetched successfully: Weather data for setiamekar
+[2025-11-29 14:06:48] [SESSION:user_1764399940232_1764399985] [STAGE 5/5] [OUTPUT_FORMATTING] [START] Starting response formatting
+[2025-11-29 14:06:48] [SESSION:user_1764399940232_1764399985] [STAGE 5/5] [AI_REQUEST] [SENDING] Sending to AI for response formatting
+    DATA: {
+  "request": "\n            TUGAS: Buat respons cuaca yang INTERACTIVE, PERSONAL, dan NATURAL seperti teman yang ngobrol.\n            \n            KONTEKS:\n            - User bertanya: \"Bagaimana cuaca di setiamekar tambun bekasi saat ini?\"\n            - Data cuaca BMKG:  Prakiraan Cuaca - Setiamekar\n Tambun Selatan, Bekasi, Jawa Barat\n\n Kondisi: Hujan Ringan (Light Rain)\n Suhu: 30°C\n Kelembaban: 67%\n Angin: 2.8 m/s dari arah E\n Tutupan Awan: 100%\n Jarak Pandang: < 9 km\n\n⏰ Wakt...[TRUNCATED]
+[2025-11-29 14:06:50] [SESSION:user_1764399940232_1764399985] [STAGE 5/5] [AI_RESPONSE] [RECEIVED] AI response received
+    DATA: {
+  "content": "\"Wah, di Setiamekar Tambun Bekasi lagi hujan ringan nih! Suhunya 30°C, jadi agak gerah ya karena kelembaban lumayan tinggi, 67%. Awan juga lagi full tutup, 100%, jadi kayaknya bakal tetep mendung atau hujan terus. Jangan lupa bawa payung atau jas hujan kalau mau keluar, ya! 🌧️☔\"",
+  "status_code": 200
+}
+[2025-11-29 14:06:50] [SESSION:user_1764399940232_1764399985] [STAGE 5/5] [OUTPUT_FORMATTING] [SUCCESS] Response formatted successfully: Weather response formatted successfully
+[2025-11-29 14:06:50] [SESSION:user_1764399940232_1764399985] [SESSION] [END] [COMPLETED] Session ended | Status: SUCCESS
