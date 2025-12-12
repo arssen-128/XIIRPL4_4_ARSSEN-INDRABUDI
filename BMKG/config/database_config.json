@@ -1,0 +1,19 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "",
+    "database": "bmkg_chatbot",
+    "charset": "utf8mb4"
+  },
+  "backup": {
+    "enabled": true,
+    "auto_backup_days": 7,
+    "backup_location": "./backups/"
+  },
+  "analytics": {
+    "auto_update": true,
+    "update_interval_hours": 1
+  }
+}

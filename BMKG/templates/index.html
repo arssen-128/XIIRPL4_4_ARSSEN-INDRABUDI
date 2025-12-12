@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMKG AI Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='chatbot.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/enhanced-input.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/sidebar-footer.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/simple-theme.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/chat-bubbles.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/location-disambiguation.css') }}" rel="stylesheet">
+    
+    <!-- Inline script to set theme before page renders -->
+    <script>
+        // Set theme immediately to prevent flash and prepare Earth rotation
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const theme = savedTheme || systemTheme;
+            console.log('🎨 Pre-render theme with Earth rotation:', theme);
+            document.documentElement.setAttribute('data-theme', theme);
+            
+            // Set body theme when DOM is ready
+            document.addEventListener('DOMContentLoaded', function() {
+                document.body.setAttribute('data-theme', theme);
+                console.log('🌍 Earth rotation initialized for theme:', theme);
+            });
+        })();
+    </script>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="{{ url_for('static', filename='images/icon_BMKG/logo_BMKG_TeksHitam.png') }}" alt="BMKG Logo" class="logo-image logo-light">
+                    <img src="{{ url_for('static', filename='images/icon_BMKG/logo_BMKG_TeksPutih.png') }}" alt="BMKG Logo" class="logo-image logo-dark">
+                </div>
+                <div class="title-section">
+                    <div class="app-title">SI CUACA</div>
+                    <div class="app-subtitle">BMKG AI Assistant</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-actions">
+                <button class="new-chat-btn" onclick="createConversation()" title="Obrolan Baru">
+                    <i class="fas fa-plus new-chat-icon" aria-hidden="true"></i>
+                    <span class="new-chat-label">Obrolan Baru</span>
+                </button>
+            </div>
+
+            <div class="example-questions">
+                <h3>Contoh Pertanyaan</h3>
+                <button class="question-btn" onclick="sendExampleQuery('Bagaimana prakiraan cuaca hari ini?')">
+                    Bagaimana prakiraan cuaca hari ini?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Apakah tadi ada gempa?')">
+                    Apakah tadi ada gempa?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Apa yang harus dilakukan saat gempa terjadi?')">
+                    Apa yang harus dilakukan saat gempa terjadi?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Tentang BMKG')">
+                    Tentang BMKG
+                </button>
+            </div>
+            
+            <!-- Sidebar Footer: Theme Switcher & About -->
+            <div class="sidebar-footer">
+                <!-- Theme Switcher -->
+                <div class="theme-switcher">
+                    <span class="theme-label">Tema:</span>
+                    <div class="theme-buttons">
+                        <button id="themeLightBtn" class="theme-btn active" aria-label="Tema Terang">
+                            <span class="theme-icon">🌞</span>
+                            <span class="theme-text">Light</span>
+                        </button>
+                        <button id="themeDarkBtn" class="theme-btn" aria-label="Tema Gelap">
+                            <span class="theme-icon">🌙</span>
+                            <span class="theme-text">Dark</span>
+                </button>
+                    </div>
+                </div>
+                
+                <!-- About Section -->
+                <div class="about-section">
+                    <div class="app-description">
+                        Chatbot BMKG – Menyediakan informasi cuaca, iklim, dan gempa terkini.
+                    </div>
+                    <div class="app-version">
+                        Versi 1.0.0 | © 2025 BMKG
+                    </div>
+                </div>
+            </div>
+            <!-- Toggle button aligned inside the right edge of sidebar -->
+            <button class="sidebar-toggle" title="Tutup sidebar" onclick="toggleSidebar()">
+                <div class="toggle-icon"><i class="fas fa-chevron-left"></i></div>
+            </button>
+            <!-- Conversation list in sidebar -->
+            <div id="conversationList" class="conversation-list" aria-hidden="false"></div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <!-- Mobile menu button removed as requested -->
+
+            <!-- Overlay for mobile when sidebar open -->
+            <div id="mobileOverlay" class="mobile-overlay" style="display:none;" onclick="closeSidebarOnOverlay()"></div>
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-title">SI CUACA</div>
+                <div class="location-status" id="locationStatus">
+                    <i class="fas fa-location-dot" id="locationIcon"></i>
+                    <span id="locationText">Mendeteksi lokasi...</span>
+                </div>
+            </div>
+            
+            
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message -->
+                <div class="welcome-message" id="welcomeMessage">
+                    <!-- Will be populated randomly by JavaScript -->
+                </div>
+                
+                <!-- Search bar for welcome state -->
+                <div class="welcome-input-container">
+                    <div class="input-group">
+                        <textarea class="message-input" id="messageInput" 
+                                  placeholder="Tanya seputar BMKG disini....." 
+                                  autocomplete="off"
+                                  rows="1"
+                                  wrap="soft"
+                                  oninput="autoResize(this)"
+                                  onkeypress="handleKeyPress(event)"></textarea>
+                        <button class="send-btn" id="sendBtnWelcome" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Chat Input (hidden in welcome state) -->
+            <div class="chat-input-container" id="chatInputContainer" style="display: none;">
+                <div class="input-group">
+                    <textarea class="message-input" id="messageInputChat" 
+                              placeholder="Tanya seputar BMKG disini....." 
+                              autocomplete="off"
+                              rows="1"
+                              wrap="soft"
+                              oninput="autoResize(this)"
+                              onkeypress="handleKeyPress(event)"></textarea>
+                    <button class="send-btn" id="sendBtnChat" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userLocation = null;
+        const LOCATION_TTL_MS = 5 * 60 * 1000; // 5 menit
+        let userId = 'user_' + Date.now();
+        let locationPermissionRequested = false;
+        let isProcessing = false; // flag frontend agar satu waktu satu permintaan
+        let lastSendAtMs = 0; // debounce kirim
+        const DEBOUNCE_MS = 300;
+
+        // Fungsi untuk mendapatkan lokasi user dengan GPS (akurasi tinggi)
+        function getUserLocation(force = false) {
+            if (!navigator.geolocation) {
+                console.warn('Geolocation tidak didukung browser ini.');
+                userLocation = null;
+                return;
+            }
+            
+            console.log('🌍 Requesting GPS location...', { force });
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const newLocation = {
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                        accuracy: position.coords.accuracy || null,
+                        timestamp: position.timestamp,
+                        updatedAt: Date.now()
+                    };
+                    
+                    // Validasi koordinat Indonesia (-11 to 6 lat, 95 to 141 lng)
+                    if (newLocation.latitude >= -11 && newLocation.latitude <= 6 && 
+                        newLocation.longitude >= 95 && newLocation.longitude <= 141) {
+                        
+                        userLocation = newLocation;
+                        
+                        // Simpan ke localStorage agar bisa dipakai ulang
+                        localStorage.setItem('userLocation', JSON.stringify(userLocation));
+                        localStorage.setItem('userLocationUpdatedAt', String(userLocation.updatedAt));
+                        
+                        console.log('✅ Lokasi GPS berhasil diperbarui:', {
+                            lat: userLocation.latitude.toFixed(6),
+                            lng: userLocation.longitude.toFixed(6),
+                            accuracy: userLocation.accuracy ? `${Math.round(userLocation.accuracy)}m` : 'unknown'
+                        });
+                        
+                        // Trigger event untuk notify komponen lain
+                        document.dispatchEvent(new CustomEvent('locationUpdated', { 
+                            detail: userLocation 
+                        }));
+                        
+                    } else {
+                        console.warn('⚠️ Koordinat di luar Indonesia, mengabaikan:', newLocation);
+                        // Tetap gunakan lokasi lama jika ada
+                        const saved = localStorage.getItem('userLocation');
+                        if (saved && !userLocation) {
+                            try { 
+                                userLocation = JSON.parse(saved); 
+                                console.log('📍 Menggunakan lokasi tersimpan:', userLocation);
+                            } catch (e) { 
+                                userLocation = null; 
+                            }
+                        }
+                    }
+                },
+                function(error) {
+                    console.warn('❌ Gagal mendapatkan lokasi GPS:', {
+                        code: error.code,
+                        message: error.message,
+                        force: force
+                    });
+                    
+                    // Error codes: 1=PERMISSION_DENIED, 2=POSITION_UNAVAILABLE, 3=TIMEOUT
+                    let errorMsg = '';
+                    switch(error.code) {
+                        case 1:
+                            errorMsg = 'Izin lokasi ditolak. Aktifkan GPS dan izinkan akses lokasi.';
+                            break;
+                        case 2:
+                            errorMsg = 'Lokasi tidak tersedia. Pastikan GPS aktif.';
+                            break;
+                        case 3:
+                            errorMsg = 'Timeout mendapatkan lokasi. Coba lagi.';
+                            break;
+                        default:
+                            errorMsg = 'Error tidak dikenal dalam mendapatkan lokasi.';
+                    }
+                    
+                    // Jika dipaksa refresh tapi gagal, tetap lanjut dengan yang ada
+                    if (force || !userLocation) {
+                        const saved = localStorage.getItem('userLocation');
+                        const savedAt = parseInt(localStorage.getItem('userLocationUpdatedAt') || '0', 10);
+                        const isStale = !savedAt || (Date.now() - savedAt > LOCATION_TTL_MS);
+                        
+                        if (saved && !isStale) {
+                            try { 
+                                userLocation = JSON.parse(saved); 
+                                console.log('📍 Menggunakan lokasi tersimpan (fallback):', userLocation);
+                            } catch (e) { 
+                                userLocation = null; 
+                            }
+                        } else {
+                            console.log('🚫 Tidak ada lokasi tersimpan yang valid');
+                        }
+                    }
+                    
+                    // Dispatch error event
+                    document.dispatchEvent(new CustomEvent('locationError', { 
+                        detail: { code: error.code, message: errorMsg }
+                    }));
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 20000, // Increase timeout
+                    maximumAge: 60000 // Cache for 1 minute
+                }
+            );
+        }
+
+        // Coba ambil lokasi user saat pertama kali load (hanya sekali)
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!locationPermissionRequested) {
+               
+                locationPermissionRequested = true;
+                // Cek apakah sudah pernah disimpan di localStorage
+                const savedLocation = localStorage.getItem('userLocation');
+                const savedAt = parseInt(localStorage.getItem('userLocationUpdatedAt') || '0', 10);
+                const isStale = !savedAt || (Date.now() - savedAt > LOCATION_TTL_MS);
+                if (savedLocation && !isStale) {
+                    try { userLocation = JSON.parse(savedLocation); } catch (e) { userLocation = null; }
+                }
+                // Selalu coba refresh di background agar akurat
+                getUserLocation(false);
+
+                // Validasi konteks aman (HTTPS) untuk geolocation di produksi
+                try {
+                    const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
+                    if (!window.isSecureContext && !isLocalhost) {
+                        console.warn('Geolocation membutuhkan HTTPS di produksi. Situs ini tidak berjalan di konteks aman.');
+                    }
+                } catch (_) {}
+
+                // Gunakan Permissions API untuk mengetahui status izin lokasi dan bereaksi
+                if (navigator.permissions && navigator.permissions.query) {
+                    navigator.permissions.query({ name: 'geolocation' }).then(function (perm) {
+                        console.debug('Geolocation permission state:', perm.state);
+                        if (perm.state === 'granted') {
+                            if (!userLocation) getUserLocation(false);
+                        } else if (perm.state === 'prompt') {
+                            // Biarkan getUserLocation() memicu prompt sesuai interaksi user
+                        } else if (perm.state === 'denied') {
+                            // Tampilkan peringatan non-intrusif; user perlu reset izin manual di browser
+                            console.warn('Izin lokasi ditolak. Mohon aktifkan kembali izin lokasi di pengaturan browser untuk akurasi otomatis.');
+                        }
+                        perm.onchange = function () {
+                            console.debug('Geolocation permission changed to:', perm.state);
+                            if (perm.state === 'granted') {
+                                getUserLocation(true);
+                            }
+                        };
+                    }).catch(function(){ /* abaikan jika tidak didukung */ });
+                }
+            }
+        });
+
+        // Refresh lokasi ketika tab kembali aktif / fokus (agar update saat berpindah kota)
+        window.addEventListener('focus', () => {
+            getUserLocation(true);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                getUserLocation(false);
+            }
+        });
+
+        // Penjaga berkala: jika data basi (> TTL), coba refresh diam-diam
+        setInterval(() => {
+            try {
+                const savedAt = parseInt(localStorage.getItem('userLocationUpdatedAt') || '0', 10);
+                if (!savedAt || (Date.now() - savedAt > LOCATION_TTL_MS)) {
+                    getUserLocation(false);
+                }
+            } catch (_) {}
+        }, 60000);
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                if (event.shiftKey) {
+                    // Shift+Enter = baris baru, biarkan default behavior
+                    return true;
+                } else {
+                    // Enter = kirim pesan
+                    event.preventDefault();
+                    if (isProcessing) return; // abaikan enter saat memproses
+                    sendMessage();
+                }
+            }
+        }
+        // Add event listeners for both inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeInput = document.getElementById('messageInput');
+            const chatInput = document.getElementById('messageInputChat');
+            
+            if (welcomeInput) {
+                welcomeInput.addEventListener('keypress', handleKeyPress);
+            }
+            
+            if (chatInput) {
+                chatInput.addEventListener('keypress', handleKeyPress);
+            }
+        });
+
+        function sendExampleQuery(query) {
+            const welcomeInput = document.getElementById('messageInput');
+            const chatInput = document.getElementById('messageInputChat');
+            
+            // Use welcome input if it exists and is visible, otherwise use chat input
+            let input;
+            if (welcomeInput && welcomeInput.parentElement && welcomeInput.parentElement.style && welcomeInput.parentElement.style.display !== 'none') {
+                input = welcomeInput;
+            } else {
+                input = chatInput;
+            }
+            
+            input.value = query;
+            sendMessage();
+            // If on mobile, close the sidebar after user selects example question
+            try {
+                if (window.innerWidth <= 768) {
+                    const sidebar = document.querySelector('.sidebar');
+                    const overlay = document.getElementById('mobileOverlay');
+                    if (sidebar) sidebar.classList.remove('show');
+                    if (overlay) overlay.style.display = 'none';
+                    const toggleBtn = document.querySelector('.sidebar-toggle');
+                    if (toggleBtn) toggleBtn.title = 'Buka sidebar';
+                }
+            } catch (e) { /* ignore */ }
+        }
+
+        function addMessage(content, isUser = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Check if this is the first message
+            const isFirstMessage = messagesContainer.querySelector('.welcome-message') !== null;
+            
+            if (isFirstMessage) {
+                // Remove welcome message and input
+                const welcomeMessage = messagesContainer.querySelector('.welcome-message');
+                const welcomeInput = messagesContainer.querySelector('.welcome-input-container');
+                if (welcomeMessage) welcomeMessage.remove();
+                if (welcomeInput) welcomeInput.remove();
+                
+                // FIXED: Stable chat mode - prevent text shrinking
+                messagesContainer.style.alignItems = 'stretch';
+                messagesContainer.style.justifyContent = 'flex-start';
+                messagesContainer.style.gap = '16px'; // Keep proper spacing
+                
+                // FIXED: Ensure consistent font sizes and prevent shrinking
+                messagesContainer.style.fontSize = '16px';
+                messagesContainer.style.lineHeight = '1.5';
+                
+                // FIXED: Force container to maintain proper dimensions
+                messagesContainer.style.minHeight = '0';
+                messagesContainer.style.flexShrink = '0';
+                
+                // FIXED: Ensure proper scrolling behavior
+                messagesContainer.style.overflowY = 'auto';
+                messagesContainer.style.overflowX = 'hidden';
+                // Show chat input container
+                const chatInputContainer = document.getElementById('chatInputContainer');
+                chatInputContainer.style.display = 'block';
+                // remove centered welcome state when switching to chat
+                messagesContainer.classList.remove('center-welcome');
+                
+                // Focus on chat input
+                setTimeout(() => {
+                    document.getElementById('messageInputChat').focus();
+                }, 100);
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            // FIXED: Prevent message shrinking
+            messageDiv.style.flexShrink = '0';
+            messageDiv.style.minWidth = '0';
+            messageDiv.style.fontSize = '16px';
+            messageDiv.style.lineHeight = '1.5';
+            
+            const avatar = document.createElement('div');
+            avatar.className = `message-avatar ${isUser ? 'user-avatar' : 'bot-avatar'}`;
+            
+            if (isUser) {
+                avatar.innerHTML = '<i class="fas fa-user"></i>';
+            } else {
+                // Gunakan bot.png untuk avatar bot
+                const img = document.createElement('img');
+                img.src = '/static/images/bot.png';
+                img.alt = 'BMKG AI Assistant';
+                img.className = 'ai-logo';
+                img.onerror = function() {
+                    // Jika bot.png gagal dimuat, gunakan icon robot
+                    avatar.innerHTML = '<i class="fas fa-robot"></i>';
+                };
+                avatar.appendChild(img);
+            }
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            // FIXED: Force consistent sizing to prevent shrinking
+            messageContent.style.fontSize = '16px';
+            messageContent.style.lineHeight = '1.5';
+            messageContent.style.flexShrink = '0';
+            messageContent.style.minHeight = 'auto';
+            
+            // Pastikan input user tidak dirender sebagai HTML (escape)
+            if (isUser) {
+                // NEW RULE: Tambahkan kelas long-message jika >100 karakter
+                if (content.length > 100) {
+                    messageContent.classList.add('long-message');
+                }
+                messageContent.textContent = content;
+            } else {
+                // Convert URLs to clickable links for bot responses
+                const contentWithLinks = makeLinksClickable(content);
+                messageContent.innerHTML = contentWithLinks;
+            }
+            
+            if (isUser) {
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(avatar);
+            } else {
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(messageContent);
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Typewriter Effect Function
+        function typeWriterEffect(element, text, speed = 12) {
+            let i = 0;
+            element.innerHTML = ""; // Clear content first
+            
+            // Show typing indicator
+            showTyping();
+            
+            // Handle HTML content properly
+            const isHtml = /<[^>]*>/g.test(text);
+            
+            if (isHtml) {
+                // For HTML content, we need to be more careful
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = text;
+                const textContent = tempDiv.textContent || tempDiv.innerText || '';
+                
+                const interval = setInterval(() => {
+                    if (i < textContent.length) {
+                        // Show partial text
+                        const partialText = textContent.substring(0, i + 1);
+                        element.textContent = partialText;
+                        i++;
+                        // Auto scroll to bottom
+                        const messagesContainer = document.getElementById('chatMessages');
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    } else {
+                        clearInterval(interval);
+                        // Show full HTML content when done
+                        element.innerHTML = text;
+                        // Hide typing indicator when done
+                        hideTyping();
+                    }
+                }, speed);
+            } else {
+                // For plain text content
+                const interval = setInterval(() => {
+                    if (i < text.length) {
+                        element.textContent = text.substring(0, i + 1);
+                        i++;
+                        // Auto scroll to bottom
+                        const messagesContainer = document.getElementById('chatMessages');
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    } else {
+                        clearInterval(interval);
+                        // Hide typing indicator when done
+                        hideTyping();
+                    }
+                }, speed);
+            }
+        }
+
+        // Enhanced addMessage with typewriter effect for bot responses
+        function addMessageWithTypewriter(content, isUser = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Check if this is the first message
+            const isFirstMessage = messagesContainer.querySelector('.welcome-message') !== null;
+            
+            if (isFirstMessage) {
+                // Remove welcome message and input
+                const welcomeMessage = messagesContainer.querySelector('.welcome-message');
+                const welcomeInput = messagesContainer.querySelector('.welcome-input-container');
+                if (welcomeMessage) welcomeMessage.remove();
+                if (welcomeInput) welcomeInput.remove();
+                
+                // FIXED: Stable chat mode - prevent text shrinking
+                messagesContainer.style.alignItems = 'stretch';
+                messagesContainer.style.justifyContent = 'flex-start';
+                messagesContainer.style.gap = '16px'; // Keep proper spacing
+                
+                // FIXED: Ensure consistent font sizes and prevent shrinking
+                messagesContainer.style.fontSize = '16px';
+                messagesContainer.style.lineHeight = '1.5';
+                
+                // FIXED: Force container to maintain proper dimensions
+                messagesContainer.style.minHeight = '0';
+                messagesContainer.style.flexShrink = '0';
+                
+                // FIXED: Ensure proper scrolling behavior
+                messagesContainer.style.overflowY = 'auto';
+                messagesContainer.style.overflowX = 'hidden';
+                
+                // Show chat input container
+                const chatInputContainer = document.getElementById('chatInputContainer');
+                chatInputContainer.style.display = 'block';
+                // remove centered welcome state when switching to chat
+                messagesContainer.classList.remove('center-welcome');
+                
+                // Focus on chat input
+                setTimeout(() => {
+                    document.getElementById('messageInputChat').focus();
+                }, 100);
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            // FIXED: Prevent message shrinking
+            messageDiv.style.flexShrink = '0';
+            messageDiv.style.minWidth = '0';
+            messageDiv.style.fontSize = '16px';
+            messageDiv.style.lineHeight = '1.5';
+            
+            const avatar = document.createElement('div');
+            avatar.className = `message-avatar ${isUser ? 'user-avatar' : 'bot-avatar'}`;
+            
+            if (isUser) {
+                avatar.innerHTML = '<i class="fas fa-user"></i>';
+            } else {
+                // Gunakan bot.png untuk avatar bot
+                const img = document.createElement('img');
+                img.src = '/static/images/bot.png';
+                img.alt = 'BMKG AI Assistant';
+                img.className = 'ai-logo';
+                img.onerror = function() {
+                    // Jika bot.png gagal dimuat, gunakan icon robot
+                    avatar.innerHTML = '<i class="fas fa-robot"></i>';
+                };
+                avatar.appendChild(img);
+            }
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            // FIXED: Force consistent sizing to prevent shrinking
+            messageContent.style.fontSize = '16px';
+            messageContent.style.lineHeight = '1.5';
+            messageContent.style.flexShrink = '0';
+            messageContent.style.minHeight = 'auto';
+            
+            if (isUser) {
+                // NEW RULE: Tambahkan kelas long-message jika >100 karakter
+                if (content.length > 100) {
+                    messageContent.classList.add('long-message');
+                }
+                messageContent.textContent = content;
+                
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(avatar);
+            } else {
+                // Bot messages: with typewriter effect
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(messageContent);
+                
+                // Convert URLs to clickable links for bot responses
+                const contentWithLinks = makeLinksClickable(content);
+                
+                // Apply typewriter effect directly with the content
+                typeWriterEffect(messageContent, contentWithLinks, 12); // 5ms per character (very fast)
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+
+        function setInputsDisabled(disabled) {
+            const welcomeInput = document.getElementById('messageInput');
+            const chatInput = document.getElementById('messageInputChat');
+            if (welcomeInput) welcomeInput.disabled = disabled;
+            if (chatInput) chatInput.disabled = disabled;
+        }
+
+        function setSendButtonsLoading(loading) {
+            const btn1 = document.getElementById('sendBtnWelcome');
+            const btn2 = document.getElementById('sendBtnChat');
+            const spinner = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            const plane = '<i class="fa-solid fa-paper-plane"></i>';
+            if (btn1) btn1.innerHTML = loading ? spinner : plane;
+            if (btn2) btn2.innerHTML = loading ? spinner : plane;
+        }
+
+        // Enhanced auto-resize textarea function
+        function autoResize(textarea) {
+            // Force horizontal scroll hidden
+            textarea.style.overflowX = 'hidden';
+            
+            // Reset height untuk calculate yang benar
+            textarea.style.height = "auto";
+            
+            // Calculate new height berdasarkan content
+            const scrollHeight = textarea.scrollHeight;
+            const minHeight = 44; // Slightly larger untuk better UX
+            const maxHeight = 120; // Reduced untuk lebih compact
+            
+            // Apply height dengan batasan min/max
+            let newHeight = Math.max(scrollHeight, minHeight);
+            newHeight = Math.min(newHeight, maxHeight);
+            
+            textarea.style.height = newHeight + "px";
+            
+            // Show vertical scrollbar jika content exceed maxHeight
+            if (scrollHeight > maxHeight) {
+                textarea.style.overflowY = 'auto';
+            } else {
+                textarea.style.overflowY = 'hidden';
+            }
+            
+            // Ensure text wrapping is maintained
+            textarea.style.whiteSpace = 'pre-wrap';
+            textarea.style.wordWrap = 'break-word';
+            
+            // Debug log (simplified)
+            if (textarea.value.length > 50) {
+                console.log('Auto-resize: height=' + newHeight + 'px, lines=' + (textarea.value.match(/\n/g) || []).length);
+            }
+        }
+
+        // Global variables for disambiguation
+        let currentDisambiguationData = null;
+        let isWaitingForDisambiguation = false;
+
+        // Function to show disambiguation ComboBox
+        function showDisambiguationBox(disambiguationData) {
+            currentDisambiguationData = disambiguationData;
+            isWaitingForDisambiguation = true;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Create disambiguation message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar bot-avatar';
+            const img = document.createElement('img');
+            img.src = '/static/images/bot.png';
+            img.alt = 'BMKG AI Assistant';
+            img.className = 'ai-logo';
+            img.onerror = function() {
+                avatar.innerHTML = '<i class="fas fa-robot"></i>';
+            };
+            avatar.appendChild(img);
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            // Create real ComboBox HTML
+            let disambiguationHTML = `
+                <div class="disambiguation-box">
+                    <div class="disambiguation-title">${disambiguationData.message}</div>
+                    <div class="combobox-container">
+                        <select class="location-combobox" id="locationSelect" onchange="handleComboBoxSelection()">
+                            <option value="">Pilih lokasi...</option>
+            `;
+            
+            disambiguationData.combobox.options.forEach((option, index) => {
+                disambiguationHTML += `
+                    <option value="${option.id}" data-index="${index}">${option.label} - ${option.description}</option>
+                `;
+            });
+            
+            disambiguationHTML += `
+                        </select>
+                        <div class="combobox-arrow">▼</div>
+                    </div>
+                </div>
+            `;
+            
+            messageContent.innerHTML = disambiguationHTML;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(messageContent);
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Function to handle ComboBox selection
+        function handleComboBoxSelection() {
+            if (!isWaitingForDisambiguation || !currentDisambiguationData) return;
+            
+            const selectElement = document.getElementById('locationSelect');
+            const selectedValue = selectElement.value;
+            
+            if (!selectedValue) return;
+            
+            console.log('ComboBox selection:', selectedValue);
+            
+            // Find the selected option
+            const selectedOption = currentDisambiguationData.combobox.options.find(option => option.id === selectedValue);
+            if (!selectedOption) return;
+            
+            // Show processing message
+            const messagesContainer = document.getElementById('chatMessages');
+            const processingDiv = document.createElement('div');
+            processingDiv.className = 'message bot';
+            processingDiv.innerHTML = `
+                <div class="message-avatar bot-avatar">
+                    <img src="/static/images/bot.png" alt="BMKG AI Assistant" class="ai-logo" onerror="this.parentElement.innerHTML='<i class=\\"fas fa-robot\\"></i>'">
+                </div>
+                <div class="message-content">
+                    <div class="processing-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Memproses pilihan Anda...
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(processingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Send selection to server
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: selectedValue,
+                    user_id: userId,
+                    session_data: currentDisambiguationData.session_data
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove processing message
+                processingDiv.remove();
+                
+                // Show final response
+                if (data && data.response) {
+                    addMessageWithTypewriter(data.response);
+                }
+                
+                // Reset disambiguation state
+                currentDisambiguationData = null;
+                isWaitingForDisambiguation = false;
+            })
+            .catch(error => {
+                // Remove processing message
+                processingDiv.remove();
+                
+                // Show error message
+                addMessage(`<div style="color: #dc3545;"><i class="fas fa-exclamation-triangle me-2"></i>Error: ${error.message}</div>`);
+                
+                // Reset disambiguation state
+                currentDisambiguationData = null;
+                isWaitingForDisambiguation = false;
+            });
+        }
+
+        function sendMessage() {
+            // Check if welcome input exists (welcome state)
+            const welcomeInput = document.getElementById('messageInput');
+            const chatInput = document.getElementById('messageInputChat');
+            
+            let input, message;
+            
+            if (welcomeInput && welcomeInput.parentElement.style.display !== 'none') {
+                // Welcome state - use welcome input
+                input = welcomeInput;
+                message = input.value.trim();
+            } else {
+                // Chat state - use chat input
+                input = chatInput;
+                message = input.value.trim();
+            }
+            
+            if (!message) return;
+
+            // Debounce agar tidak spam
+            const now = Date.now();
+            if (now - lastSendAtMs < DEBOUNCE_MS) return;
+            lastSendAtMs = now;
+
+            // Jika sedang memproses, benar-benar abaikan input baru (tanpa menambah pesan)
+            if (isProcessing) {
+                input.value = '';
+                return;
+            }
+
+            // Set processing lebih awal untuk mencegah race-click
+            isProcessing = true;
+            setSendButtonsDisabled(true);
+            setInputsDisabled(true);
+            setSendButtonsLoading(true);
+            showTyping();
+
+            // Tambah bubble user setelah state lock aktif
+            addMessage(message, true);
+            input.value = '';
+            // Reset textarea height setelah kirim
+            if (input.tagName.toLowerCase() === 'textarea') {
+                input.style.height = 'auto';
+            }
+            sendMessageToServer(message);
+        }
+
+        function setSendButtonsDisabled(disabled) {
+            const btn1 = document.getElementById('sendBtnWelcome');
+            const btn2 = document.getElementById('sendBtnChat');
+            if (btn1) btn1.disabled = disabled;
+            if (btn2) btn2.disabled = disabled;
+        }
+
+        function sendMessageToServer(message) {
+            // Sudah diset saat sendMessage(); jaga agar idempotent
+            isProcessing = true;
+            console.log('Kirim pesan dengan lokasi:', userLocation);
+            
+            // Pastikan lokasi tidak basi: refresh sinkron sebelum kirim jika perlu
+            try {
+                const savedAt = parseInt(localStorage.getItem('userLocationUpdatedAt') || '0', 10);
+                const isStale = !savedAt || (Date.now() - savedAt > LOCATION_TTL_MS);
+                if (!userLocation || isStale) {
+                    // Lakukan refresh cepat; tidak memblokir lama (timeout pendek di getUserLocation)
+                    getUserLocation(true);
+                }
+                const saved = localStorage.getItem('userLocation');
+                if (saved) { userLocation = JSON.parse(saved); }
+            } catch (e) { /* ignore */ }
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message,
+                    user_id: userId,
+                    // Selalu kirim koordinat; reverse geocoding masih bisa menentukan kota walau akurasi besar
+                    location: userLocation
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Handle final response with typewriter effect
+                hideTyping();
+                
+                // Check if this is a disambiguation response
+                if (data && data.status === 'disambiguation_required' && data.disambiguation_data) {
+                    // Show disambiguation ComboBox
+                    showDisambiguationBox(data.disambiguation_data);
+                } else if (data && data.response) {
+                    addMessageWithTypewriter(data.response);
+                }
+                
+                isProcessing = false;
+                setSendButtonsDisabled(false);
+                setInputsDisabled(false);
+                setSendButtonsLoading(false);
+            })
+            .catch(error => {
+                hideTyping();
+                addMessage(`<div style="color: #dc3545;"><i class=\"fas fa-exclamation-triangle me-2\"></i>Error: ${error.message}</div>`);
+                isProcessing = false;
+                setSendButtonsDisabled(false);
+                setInputsDisabled(false);
+                setSendButtonsLoading(false);
+            });
+        }
+
+        function requestLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        userLocation = {
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude
+                        };
+                        document.querySelector('.location-info span').textContent = 'Lokasi Aktif';
+                        document.querySelector('.location-info').style.color = '#28a745';
+                    },
+                    function(error) {
+                        console.log('Error getting location:', error);
+                        document.querySelector('.location-info span').textContent = 'Lokasi';
+                    }
+                );
+            } else {
+                console.log('Geolocation is not supported');
+            }
+        }
+
+        // Auto-scroll to bottom when new messages are added
+        const messagesContainer = document.getElementById('chatMessages');
+        const observer = new MutationObserver(() => {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        });
+        observer.observe(messagesContainer, { childList: true });
+
+        // Hide any suggestion/autocomplete elements that might appear
+        function hideSuggestions() {
+            const suggestions = document.querySelectorAll('[data-suggestion], [data-autocomplete], [data-history], .suggestion, .autocomplete, .history-entry, .entry-suggestion, .tooltip, .popup, [title], [data-tooltip], [data-popup]');
+            suggestions.forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // Sidebar toggle functionality
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleBtn = document.querySelector('.sidebar-toggle');
+            const icon = toggleBtn ? toggleBtn.querySelector('i') : null;
+            let isMobile = window.innerWidth <= 576;
+            
+            if (isMobile) {
+                // Mobile behavior - show/hide sidebar
+                if (sidebar.classList.contains('show')) {
+                    sidebar.classList.remove('show');
+                    toggleBtn.title = 'Buka sidebar';
+                    if (icon) { icon.classList.remove('fa-chevron-left'); icon.classList.add('fa-chevron-right'); }
+                } else {
+                    sidebar.classList.add('show');
+                    toggleBtn.title = 'Tutup sidebar';
+                    if (icon) { icon.classList.remove('fa-chevron-right'); icon.classList.add('fa-chevron-left'); }
+                }
+            } else {
+                // Desktop behavior - collapse/expand sidebar
+                if (sidebar.classList.contains('collapsed')) {
+                    sidebar.classList.remove('collapsed');
+                    toggleBtn.title = 'Tutup sidebar';
+                    if (icon) { icon.classList.remove('fa-chevron-right'); icon.classList.add('fa-chevron-left'); }
+                } else {
+                    sidebar.classList.add('collapsed');
+                    toggleBtn.title = 'Buka sidebar';
+                    if (icon) { icon.classList.remove('fa-chevron-left'); icon.classList.add('fa-chevron-right'); }
+                }
+            }
+        }
+
+        // Mobile-specific helpers
+        function showMobileUI() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const overlay = document.getElementById('mobileOverlay');
+            try {
+                if (window.innerWidth <= 768) {
+                    if (btn) btn.style.display = 'flex';
+                } else {
+                    if (btn) btn.style.display = 'none';
+                    if (overlay) overlay.style.display = 'none';
+                }
+            } catch (e) {
+                // defensive: some browsers may throw when style is inaccessible
+                console.warn('showMobileUI defensive catch', e);
+            }
+        }
+
+        function closeSidebarOnOverlay() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.remove('show');
+            document.getElementById('mobileOverlay').style.display = 'none';
+        }
+
+        // Enhance toggleSidebar to manage overlay
+        const originalToggleSidebar = toggleSidebar;
+        toggleSidebar = function() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            originalToggleSidebar();
+            if (window.innerWidth <= 768) {
+                if (sidebar.classList.contains('show')) {
+                    overlay.style.display = 'block';
+                } else {
+                    overlay.style.display = 'none';
+                }
+            }
+        };
+
+        // Initialize mobile UI on load and resize
+        window.addEventListener('resize', showMobileUI);
+        document.addEventListener('DOMContentLoaded', showMobileUI);
+
+        // Swipe gesture to open/close sidebar on mobile
+        (function() {
+            let touchStartX = null;
+            let touchStartY = null;
+            const threshold = 50; // minimum px to consider as swipe
+
+            document.addEventListener('touchstart', function(e) {
+                if (!e.touches || e.touches.length > 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            document.addEventListener('touchmove', function(e) {
+                // noop
+            }, { passive: true });
+
+            document.addEventListener('touchend', function(e) {
+                if (touchStartX === null) return;
+                const touchEndX = e.changedTouches[0].clientX;
+                const touchEndY = e.changedTouches[0].clientY;
+                const dx = touchEndX - touchStartX;
+                const dy = Math.abs(touchEndY - touchStartY);
+
+                // Ignore vertical swipes
+                if (dy > 100) { touchStartX = null; touchStartY = null; return; }
+
+                // If swipe from right to left -> open sidebar if near right edge
+                if (dx < -threshold && window.innerWidth <= 768) {
+                    const sidebar = document.querySelector('.sidebar');
+                    sidebar.classList.add('show');
+                    document.getElementById('mobileOverlay').style.display = 'block';
+                }
+
+                // If swipe from left to right -> close sidebar
+                if (dx > threshold && window.innerWidth <= 768) {
+                    const sidebar = document.querySelector('.sidebar');
+                    sidebar.classList.remove('show');
+                    document.getElementById('mobileOverlay').style.display = 'none';
+                }
+
+                touchStartX = null;
+                touchStartY = null;
+            }, { passive: true });
+        })();
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleBtn = document.querySelector('.sidebar-toggle');
+            let isMobile = window.innerWidth <= 576;
+            
+            if (!isMobile) return;
+            if (!sidebar.classList.contains('show')) return;
+            
+            const clickedInsideSidebar = sidebar.contains(event.target);
+            const clickedToggle = toggleBtn.contains(event.target);
+            
+            if (!clickedInsideSidebar && !clickedToggle) {
+                sidebar.classList.remove('show');
+                toggleBtn.title = 'Buka sidebar';
+            }
+        });
+
+        // Run on page load and periodically
+        document.addEventListener('DOMContentLoaded', hideSuggestions);
+        setInterval(hideSuggestions, 1000);
+
+        // Location status update handlers
+        document.addEventListener('locationUpdated', function(e) {
+            const locationStatus = document.getElementById('locationStatus');
+            const locationText = document.getElementById('locationText');
+            const locationIcon = document.getElementById('locationIcon');
+            
+            if (locationStatus && locationText && locationIcon) {
+                locationStatus.className = 'location-status active';
+                locationIcon.className = 'fas fa-location-dot';
+                
+                const accuracy = e.detail.accuracy ? ` (±${Math.round(e.detail.accuracy)}m)` : '';
+                locationText.textContent = `Lokasi aktif${accuracy}`;
+                
+                console.log('🎯 Location status updated to active');
+            }
+        });
+
+        document.addEventListener('locationError', function(e) {
+            const locationStatus = document.getElementById('locationStatus');
+            const locationText = document.getElementById('locationText');
+            const locationIcon = document.getElementById('locationIcon');
+            
+            if (locationStatus && locationText && locationIcon) {
+                locationStatus.className = 'location-status error';
+                locationIcon.className = 'fas fa-location-slash';
+                locationText.textContent = 'Lokasi tidak tersedia';
+                
+                console.log('❌ Location status updated to error:', e.detail.message);
+            }
+        });
+
+        // Update location status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const locationStatus = document.getElementById('locationStatus');
+            const locationText = document.getElementById('locationText');
+            const locationIcon = document.getElementById('locationIcon');
+            
+            if (locationStatus && locationText && locationIcon) {
+                locationStatus.className = 'location-status detecting';
+                locationIcon.className = 'fas fa-spinner fa-spin';
+                locationText.textContent = 'Mendeteksi lokasi...';
+                
+                // Check if we have saved location
+                const saved = localStorage.getItem('userLocation');
+                const savedAt = parseInt(localStorage.getItem('userLocationUpdatedAt') || '0', 10);
+                const isStale = !savedAt || (Date.now() - savedAt > LOCATION_TTL_MS);
+                
+                if (saved && !isStale) {
+                    try {
+                        const savedLocation = JSON.parse(saved);
+                        const accuracy = savedLocation.accuracy ? ` (±${Math.round(savedLocation.accuracy)}m)` : '';
+                        
+                        locationStatus.className = 'location-status active';
+                        locationIcon.className = 'fas fa-location-dot';
+                        locationText.textContent = `Lokasi tersimpan${accuracy}`;
+                        
+                        console.log('📍 Using saved location on startup');
+                    } catch (e) {
+                        console.warn('Error parsing saved location:', e);
+                    }
+                }
+            }
+        });
+
+        // ========== ENHANCED INPUT HANDLER ========== 
+        // Gabungan dari chat_message_wrapper.js, smart_textarea_input.js, dan multi_line_input.js
+
+        // Function to wrap text per 10 words for user messages
+        function wrapUserText(text) {
+            if (!text) return '';
+            
+            // Split text into words
+            const words = text.trim().split(/\s+/);
+            
+            // If 10 words or less, return as is
+            if (words.length <= 10) {
+                return text;
+            }
+            
+            // Group words into chunks of 10
+            const chunks = [];
+            for (let i = 0; i < words.length; i += 10) {
+                chunks.push(words.slice(i, i + 10).join(' '));
+            }
+            
+            // Join chunks with line breaks
+            return chunks.join('\n');
+        }
+
+        // Function to convert URLs to clickable links
+        function makeLinksClickable(text) {
+            if (!text) return '';
+
+            // Convert markdown-style links first: [label](https://...)
+            const markdownMap = [];
+            text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/gi, function(_, label, url) {
+                // store and replace with placeholder to avoid double-processing
+                const key = `@@MD_LINK_${markdownMap.length}@@`;
+                markdownMap.push({ key, label, url });
+                return key;
+            });
+
+            // Convert BMKG earthquake shakemap links to images
+            const earthquakeImageMap = [];
+            text = text.replace(/https:\/\/data\.bmkg\.go\.id\/DataMKG\/TEWS\/([^"\s]+\.jpg)/gi, function(_, filename) {
+                const key = `@@EARTHQUAKE_IMAGE_${earthquakeImageMap.length}@@`;
+                earthquakeImageMap.push({ key, filename });
+                return key;
+            });
+
+            // Build DOM and replace bare URLs in text nodes, skipping existing anchors/placeholders
+            const tmp = document.createElement('div');
+            tmp.innerHTML = text;
+
+            // Helper to normalize href (add https if missing)
+            function normalizeHref(u) {
+                if (!u) return u;
+                if (u.toLowerCase().startsWith('www.')) return 'https://' + u;
+                if (!/^https?:\/\//i.test(u) && u.indexOf('.') !== -1) return 'https://' + u;
+                return u;
+            }
+
+            // Collect existing anchor hrefs to avoid duplicate anchors
+            const existingHrefs = new Set();
+            tmp.querySelectorAll('a').forEach(a => { existingHrefs.add(normalizeHref(a.getAttribute('href') || '')); });
+
+            const urlRegex = /(\b(?:https?:\/\/[^\s<>"{}|\\^`\[\]]+|www\.[^\s<>"{}|\\^`\[\]]+|[a-z0-9.-]+\.[a-z]{2,6}(?:\/[^\s<>"{}|\\^`\[\]]*)?)\b)/gi;
+
+            function processNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const textValue = node.nodeValue;
+                    let match, lastIndex = 0;
+                    const frag = document.createDocumentFragment();
+                    urlRegex.lastIndex = 0;
+                    while ((match = urlRegex.exec(textValue)) !== null) {
+                        const before = textValue.slice(lastIndex, match.index);
+                        if (before) frag.appendChild(document.createTextNode(before));
+                        const url = match[0];
+                        const href = normalizeHref(url);
+                        if (existingHrefs.has(href)) {
+                            // skip duplicate plain URL
+                            // append nothing or small space
+                        } else {
+                            const a = document.createElement('a');
+                            a.href = href;
+                            a.target = '_blank';
+                            a.rel = 'noopener noreferrer';
+                            a.textContent = (url.length > 50) ? (url.substring(0,47) + '...') : url;
+                            a.style.color = '#007bff';
+                            a.style.textDecoration = 'underline';
+                            frag.appendChild(a);
+                            existingHrefs.add(href);
+                        }
+                        lastIndex = match.index + url.length;
+                    }
+                    const rest = textValue.slice(lastIndex);
+                    if (rest) frag.appendChild(document.createTextNode(rest));
+                    if (frag.childNodes.length) node.parentNode.replaceChild(frag, node);
+                } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() !== 'a') {
+                    Array.from(node.childNodes).forEach(processNode);
+                }
+            }
+
+            Array.from(tmp.childNodes).forEach(processNode);
+
+            // Finally restore markdown placeholders
+            let out = tmp.innerHTML;
+            markdownMap.forEach(m => {
+                const anchor = `<a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.label}</a>`;
+                out = out.replace(m.key, anchor);
+            });
+
+            // Restore earthquake images
+            earthquakeImageMap.forEach(m => {
+                const imageHtml = `
+                    <div class="earthquake-image-container" style="margin: 10px 0; text-align: center;">
+                        <img src="https://data.bmkg.go.id/DataMKG/TEWS/${m.filename}" 
+                             alt="Peta Guncangan Gempa BMKG" 
+                             class="earthquake-shakemap"
+                             style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                `;
+                out = out.replace(m.key, imageHtml);
+            });
+
+            return out;
+        }
+
+        // Formatter that wraps text while preserving anchors
+        function wrapHtmlPreserveAnchors(html, maxCharsPerLine) {
+            if (!html) return '';
+            const MAX = maxCharsPerLine || 24;
+
+            // Convert HTML to DOM and extract anchors
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+
+            const anchors = Array.from(tmp.querySelectorAll('a'));
+            const placeholderMap = {};
+            anchors.forEach((a, i) => {
+                const key = `@@ANCHOR_${i}@@`;
+                placeholderMap[key] = a.outerHTML;
+                // replace anchor outerHTML in the serialized HTML string later
+            });
+
+            // Replace anchors with placeholders in a serialized string
+            let serialized = tmp.innerHTML;
+            Object.keys(placeholderMap).forEach((key, idx) => {
+                const anchorHtml = placeholderMap[key];
+                // replace first occurrence only to preserve order
+                serialized = serialized.replace(anchorHtml, key);
+            });
+
+            // Create a temp element with placeholders, then extract plain text preserving placeholders
+            const tmp2 = document.createElement('div');
+            tmp2.innerHTML = serialized;
+            const plain = (tmp2.textContent || '').trim();
+
+            // Split into paragraphs by double newlines
+            const paras = plain.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+            const out = [];
+
+            paras.forEach(para => {
+                const words = para.split(/\s+/).filter(Boolean);
+                let line = '';
+                const lines = [];
+                words.forEach(w => {
+                    if ((line + ' ' + w).trim().length <= MAX) {
+                        line = (line + ' ' + w).trim();
+                    } else {
+                        if (line) lines.push(line);
+                        line = w;
+                    }
+                });
+                if (line) lines.push(line);
+
+                // Replace placeholders back to anchor HTML and escape other text
+                const htmlLines = lines.map(l => {
+                    // Replace any anchor placeholders in the line with actual anchor HTML (unescaped)
+                    let replaced = escapeHtml(l);
+                    Object.keys(placeholderMap).forEach(key => {
+                        // placeholders were present in plain text as exact tokens
+                        if (replaced.indexOf(escapeHtml(key)) !== -1) {
+                            replaced = replaced.split(escapeHtml(key)).join(placeholderMap[key]);
+                        }
+                    });
+                    return `<div class="text-line">${replaced}</div>`;
+                }).join('');
+
+                out.push(`<div class="bot-paragraph">${htmlLines}</div>`);
+            });
+
+            return out.join('');
+        }
+
+        function formatByWidth(rawHtml) {
+            // Simple formatting - just return the HTML as is
+            // No need for complex wrapping that creates unnecessary divs
+            return rawHtml;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        class EnhancedInputHandler {
+            constructor() {
+                this.maxCharsPerLine = 140;
+                this.maxTotalChars = 1000;
+                this.maxLines = 10;
+                this.autoResize = true;
+                this.lineBreakChar = '\n';
+                this.messageCounter = 0;
+                
+                this.init();
+            }
+            
+            init() {
+                this.enhanceExistingInputs();
+                this.bindAdvancedEvents();
+                this.logSuccess();
+            }
+            
+            enhanceExistingInputs() {
+                const inputs = document.querySelectorAll('.message-input');
+                inputs.forEach(input => {
+                    this.enhanceInput(input);
+                });
+            }
+            
+            enhanceInput(input) {
+                // Pastikan input adalah textarea
+                if (input.tagName.toLowerCase() !== 'textarea') {
+                    return;
+                }
+                
+                // Tambahkan class untuk enhanced functionality
+                input.classList.add('enhanced-input');
+                
+                // Set properties untuk multi-line support
+                input.setAttribute('wrap', 'soft');
+                input.style.resize = 'none';
+                input.style.overflowX = 'hidden';
+                input.style.whiteSpace = 'pre-wrap';
+                input.style.wordWrap = 'break-word';
+                input.style.wordBreak = 'break-word';
+                
+                // Bind events untuk enhanced functionality
+                this.bindInputEvents(input);
+            }
+            
+            bindInputEvents(input) {
+                // Enhanced keydown handler
+                input.addEventListener('keydown', (e) => {
+                    this.handleEnhancedKeyDown(e, input);
+                });
+                
+                // Enhanced input handler
+                input.addEventListener('input', (e) => {
+                    this.handleEnhancedInput(e, input);
+                });
+                
+                // Paste handler
+                input.addEventListener('paste', (e) => {
+                    setTimeout(() => {
+                        this.handleEnhancedInput(e, input);
+                    }, 10);
+                });
+            }
+            
+            handleEnhancedKeyDown(event, input) {
+                if (event.key === 'Enter') {
+                    if (event.shiftKey) {
+                        // Shift+Enter = new line
+                        // Biarkan default behavior, tapi pastikan auto-resize
+                        setTimeout(() => {
+                            this.autoResizeInput(input);
+                        }, 0);
+                        return true;
+                    } else {
+                        // Enter = send message
+                        event.preventDefault();
+                        if (isProcessing) return;
+                        sendMessage();
+                    }
+                } else if (event.key === 'Tab') {
+                    // Tab = indent (optional)
+                    event.preventDefault();
+                    this.insertTextAtCursor(input, '    ');
+                }
+            }
+            
+            handleEnhancedInput(event, input) {
+                // Auto-resize
+                this.autoResizeInput(input);
+                
+                // Normalize line breaks
+                this.normalizeLineBreaks(input);
+                
+                // Update visual feedback (jika diperlukan)
+                this.updateInputStatus(input);
+            }
+            
+            autoResizeInput(input) {
+                // Reset height untuk calculate yang benar
+                input.style.height = 'auto';
+                
+                // Calculate new height berdasarkan content
+                const scrollHeight = input.scrollHeight;
+                const minHeight = 40;
+                const maxHeight = 200;
+                
+                // Apply height dengan batasan min/max
+                let newHeight = Math.max(scrollHeight, minHeight);
+                newHeight = Math.min(newHeight, maxHeight);
+                
+                input.style.height = newHeight + 'px';
+                
+                // Debug log
+                console.log('Enhanced auto-resize:', {
+                    scrollHeight: scrollHeight,
+                    newHeight: newHeight,
+                    lineCount: this.countLines(input.value)
+                });
+            }
+            
+            insertTextAtCursor(input, text) {
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                const value = input.value;
+                
+                input.value = value.substring(0, start) + text + value.substring(end);
+                input.selectionStart = input.selectionEnd = start + text.length;
+                
+                this.autoResizeInput(input);
+            }
+            
+            normalizeLineBreaks(input) {
+                let value = input.value;
+                
+                // Normalize line breaks
+                value = value.replace(/\r\n/g, '\n');  // Windows
+                value = value.replace(/\r/g, '\n');    // Mac (old)
+                
+                // Hapus multiple consecutive line breaks (max 2)
+                value = value.replace(/\n{3,}/g, '\n\n');
+                
+                if (value !== input.value) {
+                    const cursorPos = input.selectionStart;
+                    input.value = value;
+                    input.selectionStart = input.selectionEnd = cursorPos;
+                }
+            }
+            
+            updateInputStatus(input) {
+                const value = input.value;
+                const charCount = value.length;
+                const lineCount = this.countLines(value);
+                
+                // Remove existing status classes
+                input.classList.remove('warning', 'error', 'success');
+                
+                // Add appropriate status class
+                if (charCount >= this.maxTotalChars || lineCount >= this.maxLines) {
+                    input.classList.add('error');
+                } else if (charCount > this.maxTotalChars * 0.8 || lineCount > this.maxLines * 0.8) {
+                    input.classList.add('warning');
+                } else if (charCount > 0) {
+                    input.classList.add('success');
+                }
+            }
+            
+            countLines(text) {
+                if (!text) return 1;
+                return text.split('\n').length;
+            }
+            
+            countWords(text) {
+                if (!text) return 0;
+                return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+            }
+            
+            bindAdvancedEvents() {
+                // Listen untuk perubahan DOM (new inputs)
+                if (typeof MutationObserver !== 'undefined') {
+                    const observer = new MutationObserver((mutations) => {
+                        mutations.forEach((mutation) => {
+                            if (mutation.type === 'childList') {
+                                mutation.addedNodes.forEach((node) => {
+                                    if (node.nodeType === Node.ELEMENT_NODE) {
+                                        const inputs = node.querySelectorAll ? node.querySelectorAll('.message-input') : [];
+                                        inputs.forEach(input => {
+                                            if (!input.classList.contains('enhanced-input')) {
+                                                this.enhanceInput(input);
+                                            }
+                                        });
+                                    }
+                                });
+                            }
+                        });
+                    });
+                    
+                    observer.observe(document.body, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+            }
+            
+            // Public methods
+            enhanceAllInputs() {
+                this.enhanceExistingInputs();
+            }
+            
+            getInputStats(input) {
+                if (!input) return null;
+                
+                const text = input.value;
+                return {
+                    charCount: text.length,
+                    lineCount: this.countLines(text),
+                    wordCount: this.countWords(text),
+                    maxChars: this.maxTotalChars,
+                    maxLines: this.maxLines
+                };
+            }
+            
+            logSuccess() {
+                console.log('✅ Enhanced Input Handler initialized successfully!');
+                console.log('Features:');
+                console.log('- Enhanced multi-line input support');
+                console.log('- Shift+Enter for new line, Enter to send');
+                console.log('- Auto-resize with proper text wrapping');
+                console.log('- Smart line break normalization');
+                console.log('- Input status feedback');
+                console.log('- No more horizontal scroll issues!');
+            }
+        }
+
+        // Initialize Enhanced Input Handler saat DOM ready
+        let enhancedInputHandler;
+        document.addEventListener('DOMContentLoaded', () => {
+            enhancedInputHandler = new EnhancedInputHandler();
+            
+            // Enhance existing inputs
+            setTimeout(() => {
+                if (enhancedInputHandler) {
+                    enhancedInputHandler.enhanceAllInputs();
+                }
+                
+                // Apply enhanced styling to all textareas
+                const textareas = document.querySelectorAll('.message-input');
+                textareas.forEach(textarea => {
+                    // Force initial styling untuk fix scrollbar issues
+                    textarea.style.overflowX = 'hidden !important';
+                    textarea.style.whiteSpace = 'pre-wrap';
+                    textarea.style.wordWrap = 'break-word';
+                    textarea.style.resize = 'none';
+                    textarea.style.boxSizing = 'border-box';
+                    
+                    // Apply auto-resize on load
+                    autoResize(textarea);
+                    
+                    // Enhanced input event listener
+                    textarea.addEventListener('input', function(e) {
+                        autoResize(this);
+                        // Allow desktop to grow taller when many lines
+                        if (window.innerWidth > 800) {
+                            this.style.maxHeight = '400px';
+                        }
+                        // Prevent horizontal scrolling
+                        this.scrollLeft = 0;
+                    });
+                    
+                    // Enhanced paste event listener
+                    textarea.addEventListener('paste', function(e) {
+                        setTimeout(() => {
+                            autoResize(this);
+                            this.scrollLeft = 0;
+                        }, 10);
+                    });
+                    
+                    // Prevent horizontal scrolling on scroll events
+                    textarea.addEventListener('scroll', function(e) {
+                        this.scrollLeft = 0;
+                    });
+                });
+            }, 100);
+        });
+
+        // Global function untuk re-enhance inputs jika diperlukan
+        window.enhanceInputs = function() {
+            if (enhancedInputHandler) {
+                enhancedInputHandler.enhanceAllInputs();
+            }
+        };
+
+        function startNewConversation() {
+            const chatMessages = document.getElementById('chatMessages');
+            const welcomeMessage = chatMessages.querySelector('.welcome-message');
+            const welcomeInputContainer = chatMessages.querySelector('.welcome-input-container');
+
+            if (welcomeMessage) welcomeMessage.remove();
+            if (welcomeInputContainer) welcomeInputContainer.remove();
+
+            // Show chat input container
+            const chatInputContainer = document.getElementById('chatInputContainer');
+            chatInputContainer.style.display = 'block';
+
+            // Focus on chat input
+            setTimeout(() => {
+                document.getElementById('messageInputChat').focus();
+            }, 100);
+        }
+
+        // Random welcome messages
+        const welcomeMessages = [
+    "Ada yang bisa saya bantu?",
+    "Butuh info cuaca?",
+    "Perlu data gempa terbaru?",
+    "Mau cek prakiraan cuaca?",
+    "Siap bantu info BMKG.",
+    "Ada pertanyaan soal cuaca?",
+    "Cek cuaca wilayah Anda?",
+    "Perlu info iklim atau gempa?",
+    "Butuh data cuaca sekarang?",
+    "Mau lihat peringatan dini?",
+    "Siap beri info cuaca terkini.",
+    "Ada yang ingin dicek?",
+    "Pertanyaan seputar BMKG?",
+    "Silakan tanya apa saja."
+];
+
+
+        // Function to set random welcome message
+        function setRandomWelcomeMessage() {
+            const welcomeMessageEl = document.getElementById('welcomeMessage');
+            if (welcomeMessageEl) {
+                const randomIndex = Math.floor(Math.random() * welcomeMessages.length);
+                welcomeMessageEl.textContent = welcomeMessages[randomIndex];
+            }
+        }
+
+        // Center welcome area vertically on load (if welcome-message present)
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Set random welcome message
+                setRandomWelcomeMessage();
+                
+                const chatMessages = document.getElementById('chatMessages');
+                if (chatMessages && chatMessages.querySelector('.welcome-message')) {
+                    chatMessages.classList.add('center-welcome');
+                }
+            } catch (e) { /* ignore */ }
+        });
+
+        // Robust anchor click handler: ensure links inside chat open even if other layers intercept
+        document.addEventListener('click', function(e) {
+            try {
+                const a = e.target.closest && e.target.closest('a');
+                if (!a) return;
+                // only handle links inside message bubbles
+                if (a.closest && a.closest('.message-content')) {
+                    e.preventDefault();
+                    // open in new tab/window; fallback to navigating
+                    try { window.open(a.href, '_blank'); } catch (err) { window.location.href = a.href; }
+                }
+            } catch (_) { /* ignore */ }
+        });
+    </script>
+    
+    <!-- Simple Theme System -->
+    <script src="{{ url_for('static', filename='js/simple-theme.js') }}"></script>
+</body>
+</html> 
+
+
+

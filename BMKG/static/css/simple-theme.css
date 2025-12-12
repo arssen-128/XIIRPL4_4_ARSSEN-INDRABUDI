@@ -1,0 +1,476 @@
+/* Simple Theme System - Rebuilt from Scratch */
+
+/* Light Theme (Default) */
+:root {
+    --light-bg: #f8f9fa;
+    --dark-bg: #0f172a;
+    --bg-color: var(--light-bg);
+    --text-color: #333333;
+    --sidebar-bg: #f8f9fa;
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+    --button-bg: #007bff;
+    --button-text: #ffffff;
+    --chat-bg: #ffffff;
+    --message-bg: #f1f3f4;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-color: var(--dark-bg);
+    --text-color: #f1f5f9;
+    --sidebar-bg: #1e293b;
+    --input-bg: #334155;
+    --input-border: #475569;
+    
+    --button-bg: #3b82f6;
+    --button-text: #ffffff;
+    --chat-bg: #0f172a;
+    --message-bg: #334155;
+    --bot-message-bg: #1e293b;
+    --user-message-bg: #3b82f6;
+}
+
+/* Apply theme colors with Earth rotation effect */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    transition: background-color 0.6s ease, color 0.6s ease !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Earth rotation overlay effect */
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, var(--light-bg) 50%, var(--dark-bg) 50%);
+    transform: rotate(0deg);
+    transition: transform 1s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Dark mode rotation - Earth rotates 180° to show dark side */
+[data-theme="dark"]::before {
+    transform: rotate(180deg);
+}
+
+.main-container {
+    background-color: var(--bg-color) !important;
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg) !important;
+}
+
+.chat-area {
+    background-color: var(--chat-bg) !important;
+}
+
+.chat-messages {
+    background-color: var(--chat-bg) !important;
+}
+
+/* Fix all containers and wrappers */
+.chat-container, .message-container, .input-container {
+    background-color: var(--bg-color) !important;
+}
+
+/* Fix any remaining white backgrounds */
+[data-theme="dark"] * {
+    background-color: inherit !important;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .main-container,
+[data-theme="dark"] .chat-area,
+[data-theme="dark"] .chat-messages,
+[data-theme="dark"] .chat-container {
+    background-color: #0f172a !important;
+}
+
+[data-theme="dark"] .sidebar {
+    background-color: #1e293b !important;
+}
+
+.message-input {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--input-border) !important;
+    transition: all 0.2s ease !important;
+}
+
+.message-input::placeholder {
+    color: var(--text-color) !important;
+    opacity: 0.5 !important;
+}
+
+.message-input:focus {
+    border-color: var(--button-bg) !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+    color: var(--text-color) !important;
+}
+
+/* Force input text color in all states */
+input[type="text"], textarea, .message-input-field {
+    color: var(--text-color) !important;
+    background-color: var(--input-bg) !important;
+}
+
+/* Specific targeting for the input field */
+#messageInput {
+    color: var(--text-color) !important;
+    background-color: var(--input-bg) !important;
+}
+
+.message.bot .message-content {
+    background-color: var(--bot-message-bg, var(--message-bg)) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--input-border) !important;
+}
+
+.message.user .message-content {
+    background-color: var(--user-message-bg, var(--button-bg)) !important;
+    color: var(--button-text) !important;
+}
+
+/* Additional message styling */
+.message-content {
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+}
+
+/* Bot message specific styling */
+[data-theme="dark"] .message.bot .message-content {
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #475569 !important;
+}
+
+/* User message specific styling */
+[data-theme="dark"] .message.user .message-content {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+/* Theme buttons */
+.theme-buttons button {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--input-border) !important;
+    transition: all 0.2s ease !important;
+}
+
+.theme-buttons button:hover {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    opacity: 0.8 !important;
+}
+
+.theme-buttons button.active {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Force all text elements */
+h1, h2, h3, h4, h5, h6, p, span, div, label {
+    color: var(--text-color) !important;
+}
+
+/* Input area styling */
+.input-area, .message-input-container {
+    background-color: var(--bg-color) !important;
+}
+
+/* Comprehensive input styling */
+input, textarea, select {
+    color: var(--text-color) !important;
+    background-color: var(--input-bg) !important;
+    border-color: var(--input-border) !important;
+}
+
+/* Dark mode specific input fixes */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .message-input,
+[data-theme="dark"] .input-field,
+[data-theme="dark"] .chat-input {
+    color: #f1f5f9 !important;
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder,
+[data-theme="dark"] .message-input::placeholder {
+    color: #94a3b8 !important;
+    opacity: 0.8 !important;
+}
+
+/* Fix input wrapper and container backgrounds */
+[data-theme="dark"] .input-wrapper,
+[data-theme="dark"] .input-area,
+[data-theme="dark"] .message-input-area,
+[data-theme="dark"] .chat-input-container {
+    background-color: #0f172a !important;
+}
+
+/* Fix any white borders or lines */
+[data-theme="dark"] .border,
+[data-theme="dark"] .divider,
+[data-theme="dark"] hr {
+    border-color: #475569 !important;
+    background-color: #475569 !important;
+}
+
+/* Logo and header */
+.logo-section, .chat-header {
+    background-color: var(--sidebar-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.app-title {
+    color: var(--text-color) !important;
+}
+
+.app-subtitle {
+    color: var(--text-color) !important;
+    opacity: 0.7;
+}
+
+/* Logo theme switching */
+.logo-light {
+    display: block;
+}
+
+.logo-dark {
+    display: none;
+}
+
+[data-theme="dark"] .logo-light {
+    display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: block;
+}
+
+/* About section text colors */
+.about-section {
+    color: var(--text-color) !important;
+}
+
+.about-section p,
+.about-section .app-description,
+.about-section .app-version {
+    color: var(--text-color) !important;
+}
+
+/* Dark mode about section */
+[data-theme="dark"] .about-section,
+[data-theme="dark"] .about-section p,
+[data-theme="dark"] .about-section .app-description,
+[data-theme="dark"] .about-section .app-version {
+    color: #f1f5f9 !important;
+}
+
+/* Footer text colors */
+.sidebar-footer {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .sidebar-footer {
+    color: #f1f5f9 !important;
+}
+
+/* Example questions */
+.question-btn {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--input-border) !important;
+}
+
+.question-btn:hover {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+}
+
+/* Send button styling */
+.send-btn {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    border: none !important;
+}
+
+.send-btn:hover {
+    background-color: var(--button-bg) !important;
+    opacity: 0.9 !important;
+}
+
+/* Dark mode send button */
+[data-theme="dark"] .send-btn {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .send-btn:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* Aggressive dark mode overrides - Fix ALL white elements */
+[data-theme="dark"] {
+    /* Override any white backgrounds */
+    background: #0f172a !important;
+}
+
+[data-theme="dark"] div,
+[data-theme="dark"] section,
+[data-theme="dark"] article,
+[data-theme="dark"] main,
+[data-theme="dark"] header,
+[data-theme="dark"] footer,
+[data-theme="dark"] nav {
+    background-color: transparent !important;
+}
+
+/* Specific overrides for common white elements */
+[data-theme="dark"] .white,
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .background-white {
+    background-color: #0f172a !important;
+}
+
+/* Fix any remaining input containers */
+[data-theme="dark"] form,
+[data-theme="dark"] fieldset,
+[data-theme="dark"] .form-group,
+[data-theme="dark"] .input-group {
+    background-color: #0f172a !important;
+}
+
+/* Override inline styles that might be white */
+[data-theme="dark"] [style*="background: white"],
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background-color: #fff"] {
+    background-color: #0f172a !important;
+}
+
+/* Fix scrollbars and other UI elements */
+[data-theme="dark"] ::-webkit-scrollbar {
+    background-color: #1e293b !important;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background-color: #475569 !important;
+}
+
+/* Theme-Aware Thinking Animation */
+.typing-indicator {
+    display: none;
+    align-self: flex-start;
+    background: var(--message-bg);
+    padding: 16px 20px;
+    border-radius: 20px 20px 20px 4px;
+    margin-bottom: 16px;
+    border: 1px solid var(--input-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 80px;
+    margin-left: 50px; /* Align with bot messages */
+}
+
+.typing-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: thinking-pulse 1.6s infinite ease-in-out;
+    background: var(--text-color);
+    opacity: 0.7;
+}
+
+.typing-dot:nth-child(1) { 
+    animation-delay: -0.32s; 
+    background: var(--button-bg);
+    opacity: 0.8;
+}
+.typing-dot:nth-child(2) { 
+    animation-delay: -0.16s; 
+    background: var(--text-color);
+    opacity: 0.6;
+}
+.typing-dot:nth-child(3) { 
+    animation-delay: 0s; 
+    background: var(--button-bg);
+    opacity: 0.4;
+}
+
+@keyframes thinking-pulse {
+    0%, 80%, 100% { 
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+    40% { 
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .typing-indicator {
+    background: var(--bot-message-bg) !important;
+    border-color: var(--input-border) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .typing-dot {
+    background: var(--text-color) !important;
+}
+
+[data-theme="dark"] .typing-dot:nth-child(1) {
+    background: var(--button-bg) !important;
+}
+
+[data-theme="dark"] .typing-dot:nth-child(3) {
+    background: var(--button-bg) !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .typing-indicator {
+        margin-left: 40px;
+        padding: 12px 16px;
+        max-width: 70px;
+    }
+    
+    .typing-dot {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .typing-indicator {
+        margin-left: 35px;
+        padding: 10px 14px;
+        max-width: 60px;
+    }
+    
+    .typing-dot {
+        width: 5px;
+        height: 5px;
+    }
+}

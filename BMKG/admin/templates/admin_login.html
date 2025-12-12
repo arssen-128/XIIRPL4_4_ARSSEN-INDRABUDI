@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMKG Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin_login.css') }}?v={{ cache_version }}" rel="stylesheet">
+    <style>
+        /* Force icon colors - inline style as backup */
+        .form-label i.fa-user,
+        .form-label i.fa-lock {
+            color: #000000 !important;
+        }
+        .input-group-text i.fa-user,
+        .input-group-text i.fa-lock,
+        .input-group-text i.fa-eye,
+        .input-group-text i.fa-eye-slash {
+            color: #000000 !important;
+        }
+        .btn-login i.fa-sign-in-alt {
+            color: #1a1a1a !important;
+        }
+        .text-muted i.fa-info-circle {
+            color: #ffd700 !important;
+        }
+        .alert i.fa-exclamation-triangle {
+            color: #ff6b6b !important;
+        }
+        #togglePassword i {
+            color: #ffd700 !important;
+        }
+        #togglePassword:hover i {
+            color: #ffed4e !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="login-card">
+                    <div class="login-header">
+                        <img src="{{ url_for('static', filename='Image/logo/logo.png') }}" 
+                             alt="Si Cuaca Logo" 
+                             class="login-logo">
+                        <h1>BMKG Admin</h1>
+                        <p>Dashboard Analisis Pertanyaan</p>
+                    </div>
+                    
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="POST" action="{{ url_for('admin_login_post') }}" id="loginForm">
+                        <!-- Username Field -->
+                        <div class="form-field-wrapper">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text input-icon-left">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="username" 
+                                       name="username" 
+                                       placeholder="Masukkan username" 
+                                       value="admin" 
+                                       autocomplete="username"
+                                       required>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="form-field-wrapper">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text input-icon-left">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" 
+                                       class="form-control" 
+                                       id="password" 
+                                       name="password" 
+                                       placeholder="Masukkan password" 
+                                       autocomplete="current-password"
+                                       required>
+                                <button type="button" 
+                                        class="input-group-text input-icon-right" 
+                                        id="togglePassword"
+                                        aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Login Button -->
+                        <div class="form-submit-wrapper">
+                            <button type="submit" class="btn btn-login" id="loginButton">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                                <span>LOGIN</span>
+                        </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Force icon colors on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set icon colors
+            const iconSelectors = [
+                '.form-label i.fa-user',
+                '.form-label i.fa-lock',
+                '.input-group-text i.fa-user',
+                '.input-group-text i.fa-lock',
+                '.input-group-text i.fa-eye',
+                '.input-group-text i.fa-eye-slash',
+                '.text-muted i.fa-info-circle',
+                '.alert i.fa-exclamation-triangle',
+                '.btn-login i.fa-sign-in-alt'
+            ];
+            
+            iconSelectors.forEach(selector => {
+                const icons = document.querySelectorAll(selector);
+                icons.forEach(icon => {
+                    if (selector.includes('btn-login') || selector.includes('sign-in-alt')) {
+                        icon.style.color = '#1a1a1a';
+                    } else if (selector.includes('alert') || selector.includes('exclamation')) {
+                        icon.style.color = '#ff6b6b';
+                    } else {
+                        icon.style.color = '#ffd700';
+                    }
+                });
+            });
+            
+            // Set toggle password icon color
+            const toggleIcon = document.getElementById('eyeIcon');
+            if (toggleIcon) {
+                toggleIcon.style.color = '#ffd700';
+            }
+        });
+        
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+            
+            // Ensure icon color stays gold
+            eyeIcon.style.color = '#ffd700';
+        });
+    </script>
+</body>
+</html>

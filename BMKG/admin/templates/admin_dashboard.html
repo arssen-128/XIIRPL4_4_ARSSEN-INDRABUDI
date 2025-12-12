@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMKG Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin_dashboard.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <!-- Header Top Row -->
+            <div class="header-top-row">
+                <div class="header-brand">
+                    <img src="{{ url_for('static', filename='Image/logo/logo.png') }}?v={{ cache_version }}" 
+                         alt="Si Cuaca Logo" 
+                         class="dashboard-logo"
+                         style="width: 50px; height: 50px; object-fit: contain; display: block !important; visibility: visible !important;">
+                    <h4 style="margin: 0;">BMKG Admin Dashboard</h4>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('export_pdf_page') }}" class="btn btn-export">
+                        <i class="fas fa-file-pdf me-1"></i>Export PDF
+                    </a>
+                    <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu Inside Header -->
+            <div class="nav-menu-bar">
+                <div class="nav-menu-container">
+                    <a href="#dashboard-section" class="nav-menu-item" data-section="dashboard">
+                        <i class="fas fa-home me-2"></i>Dashboard
+                    </a>
+                    <a href="#analytics-section" class="nav-menu-item" data-section="analytics">
+                        <i class="fas fa-chart-bar me-2"></i>Analytics
+                    </a>
+                    <a href="#data-management-section" class="nav-menu-item" data-section="data">
+                        <i class="fas fa-database me-2"></i>Data Management
+                    </a>
+                    <a href="#admin-settings-section" class="nav-menu-item" data-section="settings">
+                        <i class="fas fa-user-cog me-2"></i>Admin Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section-anchor">
+                <!-- Header Stats Container -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card stats-container">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Statistik Dashboard
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-question-circle"></i>
+                                    </div>
+                                    <div class="stat-content">
+                    <p class="stat-number">{{ total_questions }}</p>
+                    <p class="stat-label">Total Pertanyaan</p>
+                </div>
+            </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-content">
+                    <p class="stat-number">{{ unique_users }}</p>
+                    <p class="stat-label">User Unik</p>
+                </div>
+            </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-content">
+                    <p class="stat-number">{{ recent_questions }}</p>
+                    <p class="stat-label">24 Jam Terakhir</p>
+                </div>
+            </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <p class="stat-number">{{ (total_questions / unique_users) | round(1) if unique_users > 0 else 0 }}</p>
+                                        <p class="stat-label">Rata-rata/User</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Token Information Card -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-key me-2"></i>
+                        Informasi Token API
+                        <button class="btn btn-sm btn-outline-light float-end" onclick="refreshTokenInfo()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Status API Key -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-2">Status API Key Aktif</h6>
+                                <div id="apiKeyStatus">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- API Key Details -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-2">Detail API Key</h6>
+                                <div id="apiKeyDetails">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Usage Statistics -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-2">Usage Statistics</h6>
+                                <div id="usageStats">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Key Management Card -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cogs me-2"></i>
+                        API Key Management
+                        <button class="btn btn-sm btn-outline-light float-end" onclick="refreshApiKeys()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Add New API Key -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">Tambah API Key Baru</h6>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="newApiKey" 
+                                           placeholder="Masukkan API key baru (sk-or-v1-...)" 
+                                           maxlength="100">
+                                    <button class="btn btn-success" onclick="addApiKey()">
+                                        <i class="fas fa-plus"></i> Tambah
+                                    </button>
+                                </div>
+                                <small class="text-muted">API key akan ditest terlebih dahulu sebelum disimpan</small>
+                            </div>
+                        </div>
+
+                        <!-- Current API Keys -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">API Keys yang Tersedia</h6>
+                                <div id="apiKeysList">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- API Key Actions -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-outline-primary" onclick="testAllApiKeys()">
+                                        <i class="fas fa-vial"></i> Test Semua Keys
+                                    </button>
+                                    <button class="btn btn-outline-warning" onclick="reloadApiKeys()">
+                                        <i class="fas fa-redo"></i> Reload Config
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div><!-- Close Dashboard Section -->
+        
+        <!-- Analytics Section -->
+        <div id="analytics-section" class="section-anchor">
+        <!-- Analytics Cards Row -->
+        <div class="row mb-4">
+            <!-- Top Questions -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Top Pertanyaan
+                    </div>
+                    <div class="card-body">
+                        {% if top_questions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Pertanyaan</th>
+                                        <th>Frekuensi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for question, count in top_questions %}
+                                    <tr>
+                                        <td>{{ loop.index }}</td>
+                                        <td>
+                                            <div class="question-item">
+                                                <div class="question-text">{{ question }}</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-primary">{{ count }}</span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center">Belum ada data pertanyaan</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intent Analysis -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-brain me-2"></i>
+                        Analisis Intent
+                    </div>
+                    <div class="card-body">
+                        {% if intent_analysis %}
+                        <div class="chart-container">
+                            <canvas id="intentChart"></canvas>
+                        </div>
+                        <div class="mt-3">
+                            {% for intent, (count, percentage) in intent_analysis.items() %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-intent bg-{{ 'primary' if intent == 'cuaca' else 'success' if intent == 'gempa' else 'secondary' }}">
+                                    {{ intent.title() }}
+                                </span>
+                                <span class="fw-bold">{{ count }} ({{ percentage }}%)</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center">Belum ada data intent</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Analysis -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Lokasi Populer
+                    </div>
+                    <div class="card-body">
+                        {% if location_analysis %}
+                        <div class="chart-container">
+                            <canvas id="locationChart"></canvas>
+                        </div>
+                        <div class="mt-3">
+                            {% for location, count in location_analysis %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold">{{ location }}</span>
+                                <span class="badge bg-info">{{ count }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center">Belum ada data lokasi</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Analysis -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-clock me-2"></i>
+                        Tren Waktu
+                    </div>
+                    <div class="card-body">
+                        {% if time_analysis.by_hour %}
+                        <div class="chart-container">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center">Belum ada data waktu</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        </div><!-- Close Analytics Section -->
+        
+        <!-- Data Management Section -->
+        <div id="data-management-section" class="section-anchor">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-database me-2"></i>
+                        Data Management
+                        <button class="btn btn-sm btn-outline-light float-end" onclick="refreshDataInfo()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Grid 1: Data Source Info (2 cols) -->
+                            <div class="col-lg-6 col-md-6 mb-3">
+                                <div class="data-info-card h-100 p-3 border rounded">
+                                    <h6 class="text-muted mb-3"><i class="fas fa-database me-2"></i>Informasi Data Source</h6>
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Sumber Data</small>
+                                        <p class="mb-1 fw-bold" id="dataSource">Loading...</p>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Total Records</small>
+                                        <p class="mb-1" id="totalRecords">Loading...</p>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">File Size</small>
+                                        <p class="mb-1" id="fileSize">Loading...</p>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">Last Modified</small>
+                                        <p class="mb-1" id="lastModified">Loading...</p>
+                                    </div>
+        </div>
+    </div>
+                            
+                            <!-- Grid 2: Data Note (1 col) -->
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="data-note-card h-100 p-3 border rounded d-flex align-items-center">
+                                    <div class="alert alert-info mb-0">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <small><strong>Catatan:</strong> Data ini berasal dari pertanyaan real user yang chat dengan BMKG chatbot. Data akan terus bertambah setiap kali ada user yang menggunakan chatbot.</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Grid 3: Data Actions (1 col) -->
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="data-actions-card h-100 p-3 border rounded">
+                                    <h6 class="text-muted mb-3"><i class="fas fa-cogs me-2"></i>Aksi Data</h6>
+                                    <div class="d-grid gap-2">
+                                        <a href="{{ url_for('recent_data_page') }}" class="btn btn-info">
+                                            <i class="fas fa-eye me-2"></i>Lihat Data Terbaru
+                                        </a>
+                                        <a href="{{ url_for('clear_data_page') }}" class="btn btn-danger">
+                                            <i class="fas fa-trash me-2"></i>Clear All Data
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div><!-- Close Data Management Section -->
+        
+        <!-- Admin Settings Section -->
+        <div id="admin-settings-section" class="section-anchor">
+        <!-- Admin Settings Card -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-cog me-2"></i>
+                        Admin Settings
+                        <button class="btn btn-sm btn-outline-light float-end" onclick="refreshAdminInfo()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="admin-info">
+                                    <h6 class="text-muted mb-3">Informasi Admin</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted">Username:</small>
+                                            <p class="mb-1 fw-bold" id="currentUsername">Loading...</p>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">Last Updated:</small>
+                                            <p class="mb-1" id="lastUpdatedAdmin">Loading...</p>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted">Updated By:</small>
+                                            <p class="mb-1" id="updatedBy">Loading...</p>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">Session:</small>
+                                            <p class="mb-1">
+                                                <span class="badge bg-success" id="sessionStatus">Active</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="admin-actions">
+                                    <h6 class="text-muted mb-3">Aksi Admin</h6>
+                                    <div class="d-grid gap-2">
+                                        <a href="{{ url_for('change_password_page') }}" class="btn btn-warning">
+                                            <i class="fas fa-key me-2"></i>Ganti Password
+                                        </a>
+                                        <a href="{{ url_for('change_username_page') }}" class="btn btn-info">
+                                            <i class="fas fa-user-edit me-2"></i>Ganti Username
+                                        </a>
+                                    </div>
+                                    
+                                    <hr class="my-3" style="border-color: rgba(255, 215, 0, 0.2);">
+                                    
+                                    <h6 class="text-muted mb-3">Pengaturan Keamanan</h6>
+                                    <div class="security-setting-card p-3" style="background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 8px;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <label for="securityBlurToggle" class="form-label mb-1" style="color: #ffd700; font-weight: 600;">
+                                                    <i class="fas fa-shield-alt me-2"></i>Security Blur Protection
+                                                </label>
+                                                <small class="text-muted d-block">Blur otomatis saat window kehilangan fokus</small>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="securityBlurToggle" 
+                                                       style="width: 50px; height: 25px; cursor: pointer;" 
+                                                       onchange="toggleSecurityBlur(this.checked)">
+                                            </div>
+                                        </div>
+                                        <div id="securityBlurStatus" class="mt-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                <span id="securityBlurStatusText">Status: </span>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div><!-- Close Admin Settings Section -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Data untuk Charts -->
+    <script>
+        // Data dari backend - akan diisi oleh server
+        window.intentData = null;
+        window.locationData = null;
+        window.timeData = null;
+        
+        // Function untuk refresh token info
+        function refreshTokenInfo() {
+            const refreshBtn = document.querySelector('button[onclick="refreshTokenInfo()"]');
+            const originalText = refreshBtn.innerHTML;
+            
+            // Show loading state
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            refreshBtn.disabled = true;
+            
+            fetch('/api/token-info')
+                .then(response => response.json())
+                .then(data => {
+                    // Reload halaman untuk menampilkan data terbaru
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error('Error refreshing token info:', error);
+                    alert('Error refreshing token info: ' + error.message);
+                    
+                    // Reset button
+                    refreshBtn.innerHTML = originalText;
+                    refreshBtn.disabled = false;
+                });
+        }
+
+        // ===== API KEY MANAGEMENT FUNCTIONS =====
+        
+        function refreshApiKeys() {
+            const refreshBtn = document.querySelector('button[onclick="refreshApiKeys()"]');
+            const originalText = refreshBtn.innerHTML;
+            
+            // Show loading state
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            refreshBtn.disabled = true;
+            
+            fetch('/api/api-keys')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        displayApiKeys(data.keys, data.config_info);
+                    } else {
+                        showAlert('Error loading API keys: ' + data.error, 'danger');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error refreshing API keys:', error);
+                    showAlert('Error refreshing API keys: ' + error.message, 'danger');
+                })
+                .finally(() => {
+                    // Reset button
+                    refreshBtn.innerHTML = originalText;
+                    refreshBtn.disabled = false;
+                });
+        }
+
+        function displayApiKeys(keys, configInfo) {
+            const container = document.getElementById('apiKeysList');
+            
+            if (!keys || keys.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted"><i class="fas fa-key"></i> Tidak ada API keys</div>';
+                return;
+            }
+
+            let html = '<div class="table-responsive"><table class="table table-hover">';
+            html += '<thead><tr><th>#</th><th>API Key</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+            
+            keys.forEach((key, index) => {
+                const isActive = key.is_active;
+                const statusBadge = isActive ? 
+                    '<span class="badge bg-success"><i class="fas fa-check"></i> Aktif</span>' : 
+                    '<span class="badge bg-secondary">Tidak Aktif</span>';
+                
+                html += `
+                    <tr class="${isActive ? 'table-success' : ''}">
+                        <td>${index + 1}</td>
+                        <td>
+                            <code>${key.key_preview}</code>
+                            ${isActive ? '<i class="fas fa-star text-warning ms-2" title="Key Aktif"></i>' : ''}
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                ${!isActive ? `<button class="btn btn-outline-primary" onclick="setActiveKey(${index})" title="Set Aktif">
+                                    <i class="fas fa-play"></i>
+                                </button>` : ''}
+                                <button class="btn btn-outline-info" onclick="testApiKey('${key.full_key}')" title="Test Key">
+                                    <i class="fas fa-vial"></i>
+                                </button>
+                                ${keys.length > 1 ? `<button class="btn btn-outline-danger" onclick="removeApiKey('${key.full_key}')" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            
+            // Add config info
+            html += `
+                <div class="mt-3 p-3 bg-light rounded">
+                    <h6 class="text-muted mb-2">Informasi Konfigurasi</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small><strong>Total Keys:</strong> ${configInfo.total_keys}</small><br>
+                            <small><strong>Key Aktif:</strong> Index ${configInfo.active_key_index}</small>
+                        </div>
+                        <div class="col-md-6">
+                            <small><strong>Terakhir Update:</strong> ${configInfo.last_updated}</small><br>
+                            <small><strong>Updated By:</strong> ${configInfo.updated_by}</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function addApiKey() {
+            const newKeyInput = document.getElementById('newApiKey');
+            const newKey = newKeyInput.value.trim();
+            
+            if (!newKey) {
+                showAlert('API key tidak boleh kosong', 'warning');
+                return;
+            }
+            
+            if (!newKey.startsWith('sk-or-v1-')) {
+                showAlert('Format API key tidak valid. Harus dimulai dengan sk-or-v1-', 'warning');
+                return;
+            }
+            
+            // Show loading state
+            const addBtn = document.querySelector('button[onclick="addApiKey()"]');
+            const originalText = addBtn.innerHTML;
+            addBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
+            addBtn.disabled = true;
+            
+            fetch('/api/api-keys/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    api_key: newKey
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showAlert(data.message, 'success');
+                    newKeyInput.value = '';
+                    refreshApiKeys(); // Refresh list
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error adding API key:', error);
+                showAlert('Error adding API key: ' + error.message, 'danger');
+            })
+            .finally(() => {
+                // Reset button
+                addBtn.innerHTML = originalText;
+                addBtn.disabled = false;
+            });
+        }
+
+        function setActiveKey(keyIndex) {
+            if (!confirm(`Apakah Anda yakin ingin mengaktifkan API key index ${keyIndex}?`)) {
+                return;
+            }
+            
+            fetch('/api/api-keys/set-active', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    key_index: keyIndex
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showAlert(data.message, 'success');
+                    refreshApiKeys(); // Refresh list
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error setting active key:', error);
+                showAlert('Error setting active key: ' + error.message, 'danger');
+            });
+        }
+
+        function testApiKey(apiKey) {
+            fetch('/api/api-keys/test', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    api_key: apiKey
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const result = data.test_result;
+                    const alertType = result.valid ? 'success' : 'danger';
+                    showAlert(`Test Result: ${result.message} (Status: ${result.status_code})`, alertType);
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error testing API key:', error);
+                showAlert('Error testing API key: ' + error.message, 'danger');
+            });
+        }
+
+        function removeApiKey(apiKey) {
+            if (!confirm('Apakah Anda yakin ingin menghapus API key ini? Pastikan ada minimal 1 key tersisa.')) {
+                return;
+            }
+            
+            fetch('/api/api-keys/remove', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    api_key: apiKey
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showAlert(data.message, 'success');
+                    refreshApiKeys(); // Refresh list
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error removing API key:', error);
+                showAlert('Error removing API key: ' + error.message, 'danger');
+            });
+        }
+
+        function testAllApiKeys() {
+            showAlert('Testing semua API keys...', 'info');
+            
+            fetch('/api/api-keys')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        let testPromises = data.keys.map(key => 
+                            fetch('/api/api-keys/test', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ api_key: key.full_key })
+                            }).then(res => res.json())
+                        );
+                        
+                        Promise.all(testPromises)
+                            .then(results => {
+                                let validCount = 0;
+                                results.forEach((result, index) => {
+                                    if (result.status === 'success' && result.test_result.valid) {
+                                        validCount++;
+                                    }
+                                });
+                                
+                                showAlert(`Test selesai: ${validCount}/${data.keys.length} API keys valid`, 
+                                         validCount === data.keys.length ? 'success' : 'warning');
+                            })
+                            .catch(error => {
+                                console.error('Error testing all keys:', error);
+                                showAlert('Error testing all keys: ' + error.message, 'danger');
+                            });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading keys for testing:', error);
+                    showAlert('Error loading keys: ' + error.message, 'danger');
+                });
+        }
+
+        function reloadApiKeys() {
+            if (!confirm('Apakah Anda yakin ingin reload konfigurasi API keys dari file?')) {
+                return;
+            }
+            
+            fetch('/api/api-keys/reload', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showAlert(data.message, 'success');
+                    refreshApiKeys(); // Refresh list
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error reloading API keys:', error);
+                showAlert('Error reloading API keys: ' + error.message, 'danger');
+            });
+        }
+
+        function showAlert(message, type) {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Insert at top of main content
+            const mainContent = document.querySelector('.main-content');
+            mainContent.insertBefore(alertDiv, mainContent.firstChild);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // ===== MODAL INSTANCE MANAGEMENT =====
+        // Store modal instances globally to prevent duplicate instances
+        const modalInstances = {};
+        
+        function getOrCreateModal(modalId) {
+            // CRITICAL: Remove security overlay completely
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Disable blur completely
+            disableSecurityBlur();
+            document.body.classList.remove('security-blur');
+            
+            const modalElement = document.getElementById(modalId);
+            if (!modalElement) {
+                console.error('Modal element not found:', modalId);
+                return null;
+            }
+            
+            // Force modal to be interactive before showing
+            modalElement.style.setProperty('z-index', '1060', 'important');
+            modalElement.style.setProperty('pointer-events', 'auto', 'important');
+            
+            // Check if instance already exists
+            let modalInstance = bootstrap.Modal.getInstance(modalElement);
+            
+            // If no instance exists, create new one
+            if (!modalInstance) {
+                try {
+                    modalInstance = new bootstrap.Modal(modalElement, {
+                        backdrop: true,
+                        keyboard: true,
+                        focus: true
+                    });
+                    modalInstances[modalId] = modalInstance;
+                    
+                    // Add event listeners to force interactivity when shown
+                    modalElement.addEventListener('shown.bs.modal', () => {
+                        forceModalInteractivity();
+                        
+                        // Force all elements inside
+                        const allElements = modalElement.querySelectorAll('*');
+                        allElements.forEach(el => {
+                            el.style.setProperty('pointer-events', 'auto', 'important');
+                            if (el.tagName === 'BUTTON' || el.tagName === 'INPUT' || el.tagName === 'A') {
+                                el.style.setProperty('cursor', 'pointer', 'important');
+                            }
+                        });
+                    });
+                } catch (error) {
+                    console.error('Error creating modal:', error);
+                    return null;
+                }
+            }
+            
+            return modalInstance;
+        }
+        
+        // ===== EXPORT MODAL FUNCTIONS =====
+        
+        function openExportModal() {
+            // Force remove security overlay and blur
+            disableSecurityBlur();
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Set default dates (last 7 days)
+            const today = new Date();
+            const lastWeek = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            const startDateEl = document.getElementById('startDate');
+            const endDateEl = document.getElementById('endDate');
+            
+            if (startDateEl) startDateEl.value = lastWeek.toISOString().split('T')[0];
+            if (endDateEl) endDateEl.value = today.toISOString().split('T')[0];
+            
+            // Update preview
+            try {
+                updatePreview();
+            } catch (e) {
+                console.error('Error updating preview:', e);
+            }
+            
+            // Get or create modal instance
+            const modal = getOrCreateModal('exportModal');
+            if (modal) {
+                try {
+                    modal.show();
+                } catch (error) {
+                    console.error('Error showing modal:', error);
+                    // Fallback: manually show modal
+                    const modalEl = document.getElementById('exportModal');
+                    if (modalEl) {
+                        modalEl.style.display = 'block';
+                        modalEl.classList.add('show');
+                        document.body.classList.add('modal-open');
+                        const backdrop = document.createElement('div');
+                        backdrop.className = 'modal-backdrop fade show';
+                        document.body.appendChild(backdrop);
+                    }
+                }
+            } else {
+                console.error('Failed to get or create modal instance');
+            }
+        }
+        
+        function updatePreview() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            
+            // Get selected intents
+            const selectedIntents = [];
+            if (document.getElementById('filterCuaca').checked) selectedIntents.push('Cuaca');
+            if (document.getElementById('filterGempa').checked) selectedIntents.push('Gempa');
+            if (document.getElementById('filterUmum').checked) selectedIntents.push('Umum');
+            
+            // Get selected content
+            const selectedContent = [];
+            if (document.getElementById('includeSummary').checked) selectedContent.push('Ringkasan');
+            if (document.getElementById('includeTopQuestions').checked) selectedContent.push('Top Questions');
+            if (document.getElementById('includeIntentAnalysis').checked) selectedContent.push('Intent Analysis');
+            if (document.getElementById('includeLocationAnalysis').checked) selectedContent.push('Location Analysis');
+            if (document.getElementById('includeTimeAnalysis').checked) selectedContent.push('Time Analysis');
+            if (document.getElementById('includeRawData').checked) selectedContent.push('Raw Data');
+            
+            let previewText = '';
+            
+            // Date range
+            if (startDate && endDate) {
+                previewText += `Data dari ${startDate} sampai ${endDate}`;
+            } else {
+                previewText += 'Semua data';
+            }
+            
+            // Location filter
+            if (locationFilter !== 'all') {
+                previewText += `, lokasi ${locationFilter}`;
+            }
+            
+            // Intent filter
+            if (selectedIntents.length < 3) {
+                previewText += `, intent: ${selectedIntents.join(', ')}`;
+            }
+            
+            previewText += `, konten: ${selectedContent.join(', ')}`;
+            
+            document.getElementById('previewInfo').textContent = previewText;
+        }
+        
+        function exportPDFWithFilters() {
+            // Collect filter data
+            const filters = {
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                intents: [],
+                location: document.getElementById('locationFilter').value,
+                content: []
+            };
+            
+            // Get selected intents
+            if (document.getElementById('filterCuaca').checked) filters.intents.push('cuaca');
+            if (document.getElementById('filterGempa').checked) filters.intents.push('gempa');
+            if (document.getElementById('filterUmum').checked) filters.intents.push('umum');
+            
+            // Get selected content
+            if (document.getElementById('includeSummary').checked) filters.content.push('summary');
+            if (document.getElementById('includeTopQuestions').checked) filters.content.push('topQuestions');
+            if (document.getElementById('includeIntentAnalysis').checked) filters.content.push('intentAnalysis');
+            if (document.getElementById('includeLocationAnalysis').checked) filters.content.push('locationAnalysis');
+            if (document.getElementById('includeTimeAnalysis').checked) filters.content.push('timeAnalysis');
+            if (document.getElementById('includeRawData').checked) filters.content.push('rawData');
+            
+            // Validate filters
+            if (filters.intents.length === 0) {
+                showAlert('Pilih minimal satu intent!', 'warning');
+                return;
+            }
+            
+            if (filters.content.length === 0) {
+                showAlert('Pilih minimal satu konten!', 'warning');
+                return;
+            }
+            
+            // Export with filters (loading modal akan ditampilkan di exportPDF)
+            exportPDF(filters);
+        }
+        
+        // Add event listeners for preview updates
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to modal inputs (only once)
+            const modal = document.getElementById('exportModal');
+            if (modal && !modal.dataset.listenersAdded) {
+                modal.dataset.listenersAdded = 'true';
+                
+                modal.addEventListener('shown.bs.modal', function() {
+                    // Add event listeners to all filter inputs
+                    const inputs = modal.querySelectorAll('input, select');
+                    inputs.forEach(input => {
+                        // Remove existing listener if any, then add new one
+                        input.removeEventListener('change', updatePreview);
+                        input.addEventListener('change', updatePreview);
+                    });
+                });
+            }
+        });
+
+        // ===== PDF EXPORT FUNCTION =====
+        
+        function exportPDF(filters = null) {
+            // Close export modal if open
+            const exportModal = bootstrap.Modal.getInstance(document.getElementById('exportModal'));
+            if (exportModal) {
+                exportModal.hide();
+            }
+            
+            // Show loading modal
+            const loadingModal = new bootstrap.Modal(document.getElementById('pdfLoadingModal'), {
+                backdrop: 'static',
+                keyboard: false
+            });
+            loadingModal.show();
+            
+            // Prepare request
+            const requestOptions = {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            };
+            
+            // Add filters to request body if provided
+            if (filters) {
+                requestOptions.body = JSON.stringify(filters);
+            }
+            
+            fetch('/api/export', requestOptions)
+                .then(response => {
+                    if (response.ok) {
+                        // Response is PDF file, trigger download
+                        return response.blob();
+                    } else {
+                        // Response is JSON error
+                        return response.json().then(data => Promise.reject(data));
+                    }
+                })
+                .then(blob => {
+                    // Create download link for PDF blob
+                    const url = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `bmkg_report_${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.pdf`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                    
+                    // Close loading modal
+                    loadingModal.hide();
+                    showAlert('PDF berhasil dibuat dan didownload!', 'success');
+                })
+                .catch(error => {
+                    console.error('Error exporting PDF:', error);
+                    const errorMsg = error.error || error.message || 'Unknown error';
+                    loadingModal.hide();
+                    showAlert('Error exporting PDF: ' + errorMsg, 'danger');
+                });
+        }
+        
+        function downloadPDF(data) {
+            // Use download_url from response
+            const link = document.createElement('a');
+            link.href = data.download_url;
+            link.download = data.filename;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // ===== TOKEN INFO FUNCTIONS =====
+        
+        function refreshTokenInfo() {
+            const refreshBtn = document.querySelector('button[onclick="refreshTokenInfo()"]');
+            const originalText = refreshBtn.innerHTML;
+            
+            // Show loading state
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            refreshBtn.disabled = true;
+            
+            // Fetch API keys info
+            fetch('/api/api-keys')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        updateTokenInfo(data);
+                    } else {
+                        showTokenError('Error loading API keys: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error refreshing token info:', error);
+                    showTokenError('Error refreshing token info: ' + error.message);
+                })
+                .finally(() => {
+                    // Reset button
+                    refreshBtn.innerHTML = originalText;
+                    refreshBtn.disabled = false;
+                });
+        }
+        
+        function updateTokenInfo(apiKeysData) {
+            const configInfo = apiKeysData.config_info;
+            const keys = apiKeysData.keys;
+            
+            // Find active key
+            const activeKey = keys.find(key => key.is_active);
+            
+            // Update API Key Status
+            const statusDiv = document.getElementById('apiKeyStatus');
+            if (activeKey) {
+                statusDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>API Key Valid
+                    </div>
+                `;
+            } else {
+                statusDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>No Active API Key
+                    </div>
+                `;
+            }
+            
+            // Update API Key Details
+            const detailsDiv = document.getElementById('apiKeyDetails');
+            if (activeKey) {
+                detailsDiv.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Key Preview:</strong> <code>${activeKey.key_preview}</code></p>
+                            <p><strong>Index:</strong> ${activeKey.index}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Total Keys:</strong> ${keys.length}</p>
+                            <p><strong>Last Updated:</strong> ${new Date(configInfo.last_updated).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                detailsDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Tidak ada API key aktif
+                    </div>
+                `;
+            }
+            
+            // Update Usage Statistics
+            const usageDiv = document.getElementById('usageStats');
+            usageDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>API Key Management Active
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Active Keys:</strong> ${keys.filter(k => k.is_active).length}</p>
+                        <p><strong>Total Keys:</strong> ${keys.length}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Updated By:</strong> ${configInfo.updated_by}</p>
+                        <p><strong>Status:</strong> <span class="badge bg-success">Active</span></p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showTokenError(message) {
+            document.getElementById('apiKeyStatus').innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>${message}
+                </div>
+            `;
+            document.getElementById('apiKeyDetails').innerHTML = `
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Unable to load details
+                </div>
+            `;
+            document.getElementById('usageStats').innerHTML = `
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Unable to load usage stats
+                </div>
+            `;
+        }
+
+        // ===== SIMPLIFIED FUNCTIONS =====
+        
+        function refreshData() {
+            // Simple page reload
+            window.location.reload();
+        }
+        
+        // ===== ADMIN SETTINGS FUNCTIONS =====
+        
+        function refreshAdminInfo() {
+            fetch('/api/admin-info')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        const adminInfo = data.admin_info;
+                        document.getElementById('currentUsername').textContent = adminInfo.username;
+                        document.getElementById('lastUpdatedAdmin').textContent = new Date(adminInfo.last_updated).toLocaleString('id-ID');
+                        document.getElementById('updatedBy').textContent = adminInfo.updated_by;
+                    } else {
+                        console.error('Error loading admin info:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading admin info:', error);
+                });
+        }
+        
+        function openChangePasswordModal() {
+            // Force remove security overlay and blur
+            disableSecurityBlur();
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Get or create modal instance
+            const modal = getOrCreateModal('changePasswordModal');
+            if (modal) {
+                try {
+                    modal.show();
+                    // Clear form
+                    const form = document.getElementById('changePasswordForm');
+                    if (form) form.reset();
+                } catch (error) {
+                    console.error('Error showing modal:', error);
+                    // Fallback manual show
+                    const modalEl = document.getElementById('changePasswordModal');
+                    if (modalEl) {
+                        modalEl.style.display = 'block';
+                        modalEl.classList.add('show');
+                        document.body.classList.add('modal-open');
+                    }
+                }
+            }
+        }
+        
+        function openChangeUsernameModal() {
+            // Force remove security overlay and blur
+            disableSecurityBlur();
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Get or create modal instance
+            const modal = getOrCreateModal('changeUsernameModal');
+            if (modal) {
+                try {
+                    modal.show();
+                    // Clear form
+                    const form = document.getElementById('changeUsernameForm');
+                    if (form) form.reset();
+                } catch (error) {
+                    console.error('Error showing modal:', error);
+                    // Fallback manual show
+                    const modalEl = document.getElementById('changeUsernameModal');
+                    if (modalEl) {
+                        modalEl.style.display = 'block';
+                        modalEl.classList.add('show');
+                        document.body.classList.add('modal-open');
+                    }
+                }
+            }
+        }
+        
+        function changePassword() {
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!oldPassword || !newPassword || !confirmPassword) {
+                alert('Semua field harus diisi');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('Password baru dan konfirmasi password tidak sama');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('Password baru minimal 6 karakter');
+                return;
+            }
+            
+            // Send request
+            fetch('/api/change-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    old_password: oldPassword,
+                    new_password: newPassword
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Password berhasil diubah!');
+                    bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+                    refreshAdminInfo();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi error saat mengubah password');
+            });
+        }
+        
+        function changeUsername() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newUsername = document.getElementById('newUsername').value;
+            
+            // Validation
+            if (!currentPassword || !newUsername) {
+                alert('Semua field harus diisi');
+                return;
+            }
+            
+            if (newUsername.length < 3 || newUsername.length > 20) {
+                alert('Username minimal 3 karakter dan maksimal 20 karakter');
+                return;
+            }
+            
+            // Send request
+            fetch('/api/change-username', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    current_password: currentPassword,
+                    new_username: newUsername
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Username berhasil diubah! Silakan login ulang dengan username baru.');
+                    bootstrap.Modal.getInstance(document.getElementById('changeUsernameModal')).hide();
+                    // Redirect to login
+                    window.location.href = '/';
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi error saat mengubah username');
+            });
+        }
+        
+        // ===== DATA MANAGEMENT FUNCTIONS =====
+        
+        function refreshDataInfo() {
+            fetch('/api/data-info')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        const info = data.data_info;
+                        document.getElementById('dataSource').textContent = info.data_source;
+                        document.getElementById('totalRecords').textContent = info.total_lines || 0;
+                        document.getElementById('fileSize').textContent = formatFileSize(info.file_size || 0);
+                        document.getElementById('lastModified').textContent = new Date(info.last_modified).toLocaleString('id-ID');
+                    } else {
+                        console.error('Error loading data info:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading data info:', error);
+                });
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        function showRecentQuestions() {
+            // Force remove security overlay and blur
+            disableSecurityBlur();
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Get or create modal instance
+            const modal = getOrCreateModal('recentDataModal');
+            if (modal) {
+                try {
+                    modal.show();
+                } catch (error) {
+                    console.error('Error showing modal:', error);
+                    // Fallback manual show
+                    const modalEl = document.getElementById('recentDataModal');
+                    if (modalEl) {
+                        modalEl.style.display = 'block';
+                        modalEl.classList.add('show');
+                        document.body.classList.add('modal-open');
+                    }
+                }
+            }
+            
+            // Update modal title to show loading
+            document.getElementById('recentDataTitle').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+            document.getElementById('recentDataBody').innerHTML = '<div class="text-center p-4"><i class="fas fa-spinner fa-spin fa-3x text-warning"></i><p class="mt-3">Memuat data terbaru...</p></div>';
+            
+            fetch('/api/data-info')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success' && data.data_info.recent_questions) {
+                        const questions = data.data_info.recent_questions;
+                        
+                        // Update title
+                        document.getElementById('recentDataTitle').innerHTML = '<i class="fas fa-list-ul me-2"></i>Data Terbaru (' + questions.length + ' items)';
+                        
+                        // Build HTML for questions
+                        let html = '<div class="recent-questions-list">';
+                        
+                        if (questions.length === 0) {
+                            html += '<div class="text-center py-5 text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada data terbaru</p></div>';
+                        } else {
+                            questions.forEach((q, index) => {
+                                // Format timestamp
+                                const date = new Date(q.timestamp);
+                                const formattedDate = date.toLocaleString('id-ID', {
+                                    year: 'numeric',
+                                    month: '2-digit',
+                                    day: '2-digit',
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                    second: '2-digit'
+                                });
+                                
+                                html += `
+                                    <div class="recent-question-item">
+                                        <div class="question-header">
+                                            <span class="question-number badge bg-warning text-dark">#${index + 1}</span>
+                                            <span class="question-time text-muted"><i class="fas fa-clock me-1"></i>${formattedDate}</span>
+                                        </div>
+                                        <div class="question-user text-muted mb-2">
+                                            <i class="fas fa-user me-1"></i>User: ${q.user_id}
+                                        </div>
+                                        <div class="question-text">
+                                            "${q.question}"
+                                        </div>
+                                        ${q.intent ? `<div class="question-meta mt-2"><span class="badge bg-info"><i class="fas fa-tag me-1"></i>Intent: ${q.intent}</span></div>` : ''}
+                                    </div>
+                                `;
+                            });
+                        }
+                        
+                        html += '</div>';
+                        document.getElementById('recentDataBody').innerHTML = html;
+                        
+                    } else {
+                        document.getElementById('recentDataTitle').innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Data Terbaru';
+                        document.getElementById('recentDataBody').innerHTML = '<div class="text-center py-5 text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>Tidak ada data terbaru</p></div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('recentDataTitle').innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Error';
+                    document.getElementById('recentDataBody').innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>Error loading recent questions: ' + error.message + '</div>';
+                });
+        }
+        
+        function openClearDataModal() {
+            // Force remove security overlay and blur
+            disableSecurityBlur();
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Get or create modal instance
+            const modal = getOrCreateModal('clearDataModal');
+            if (modal) {
+                try {
+                    modal.show();
+                    
+                    // Reset checkbox
+                    document.getElementById('confirmClearData').checked = false;
+                    document.getElementById('clearDataBtn').disabled = true;
+                    
+                    // Remove existing listeners to prevent duplicates
+                    const checkbox = document.getElementById('confirmClearData');
+                    const newCheckbox = checkbox.cloneNode(true);
+                    checkbox.parentNode.replaceChild(newCheckbox, checkbox);
+                    
+                    // Enable/disable button based on checkbox
+                    newCheckbox.addEventListener('change', function() {
+                        document.getElementById('clearDataBtn').disabled = !this.checked;
+                    });
+                } catch (error) {
+                    console.error('Error showing modal:', error);
+                    // Fallback manual show
+                    const modalEl = document.getElementById('clearDataModal');
+                    if (modalEl) {
+                        modalEl.style.display = 'block';
+                        modalEl.classList.add('show');
+                        document.body.classList.add('modal-open');
+                    }
+                }
+            }
+        }
+        
+        function clearAllData() {
+            if (!document.getElementById('confirmClearData').checked) {
+                alert('Silakan centang konfirmasi terlebih dahulu');
+                return;
+            }
+            
+            if (!confirm('Yakin ingin menghapus SEMUA data? Aksi ini tidak dapat dibatalkan!')) {
+                return;
+            }
+            
+            fetch('/api/clear-data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    confirm: true
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Data berhasil dihapus! ' + data.message);
+                    bootstrap.Modal.getInstance(document.getElementById('clearDataModal')).hide();
+                    // Refresh page to show updated data
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi error saat menghapus data');
+            });
+        }
+        
+        // ===== SECURITY BLUR FUNCTIONS =====
+        
+        let blurTimeout;
+        let isBlurred = false;
+        let securityBlurEnabled = false; // Default: disabled
+        
+        // Load security blur setting from localStorage
+        function loadSecurityBlurSetting() {
+            const saved = localStorage.getItem('securityBlurEnabled');
+            if (saved !== null) {
+                securityBlurEnabled = saved === 'true';
+            } else {
+                // Default: disabled
+                securityBlurEnabled = false;
+                localStorage.setItem('securityBlurEnabled', 'false');
+            }
+            
+            // Update toggle switch
+            const toggle = document.getElementById('securityBlurToggle');
+            if (toggle) {
+                toggle.checked = securityBlurEnabled;
+                updateSecurityBlurStatus();
+            }
+            
+            console.log('Security blur setting loaded:', securityBlurEnabled);
+        }
+        
+        // Toggle security blur setting
+        function toggleSecurityBlur(enabled) {
+            securityBlurEnabled = enabled;
+            localStorage.setItem('securityBlurEnabled', enabled ? 'true' : 'false');
+            updateSecurityBlurStatus();
+            
+            // If disabling, make sure blur is turned off
+            if (!enabled) {
+                disableSecurityBlur();
+            }
+            
+            showAlert(
+                enabled ? 'Security blur protection diaktifkan' : 'Security blur protection dinonaktifkan',
+                enabled ? 'info' : 'warning'
+            );
+        }
+        
+        // Update security blur status display
+        function updateSecurityBlurStatus() {
+            const statusText = document.getElementById('securityBlurStatusText');
+            if (statusText) {
+                if (securityBlurEnabled) {
+                    statusText.innerHTML = '<span class="text-success">Aktif</span> - Dashboard akan di-blur saat window kehilangan fokus';
+                } else {
+                    statusText.innerHTML = '<span class="text-muted">Tidak Aktif</span> - Security blur dinonaktifkan';
+                }
+            }
+        }
+        
+        function enableSecurityBlur() {
+            // Only enable if the setting is enabled
+            if (!securityBlurEnabled || isBlurred) return;
+            isBlurred = true;
+            
+            // Add blur class to body
+            document.body.classList.add('security-blur');
+            // Create security overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'security-overlay';
+            overlay.id = 'securityOverlay';
+            overlay.innerHTML = `
+                <div class="security-message">
+                    <i class="fas fa-shield-alt"></i>
+                    🔒 Dashboard Diblur untuk Keamanan 🔒
+                    <br>
+                    <small style="font-size: 14px; opacity: 0.8;">Klik untuk melanjutkan</small>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', () => disableSecurityBlur());
+            
+            // Force blur on all elements
+            document.querySelectorAll('*').forEach(el => {
+                el.style.filter = 'blur(15px)';
+            });
+        }
+        
+        function disableSecurityBlur() {
+            if (!isBlurred) return;
+            
+            isBlurred = false;
+            document.body.classList.remove('security-blur');
+            
+            // Remove security overlay
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) overlay.remove();
+            
+            // Clear any pending blur timeout
+            if (blurTimeout) {
+                clearTimeout(blurTimeout);
+                blurTimeout = null;
+            }
+            
+            // Remove blur from all elements
+            document.querySelectorAll('*').forEach(el => {
+                el.style.filter = '';
+            });
+        }
+        
+        function handleWindowBlur() {
+            if (!securityBlurEnabled) return;
+            
+            blurTimeout = setTimeout(() => {
+                const isModalOpen = document.querySelector('.modal.show') !== null;
+                const isClicking = document.querySelector(':active') !== null;
+                
+                if (!isModalOpen && !isClicking && securityBlurEnabled) {
+                    enableSecurityBlur();
+                }
+            }, 800);
+        }
+        
+        function handleWindowFocus() {
+            if (blurTimeout) {
+                clearTimeout(blurTimeout);
+                blurTimeout = null;
+            }
+            disableSecurityBlur();
+        }
+        
+        function handleVisibilityChange() {
+            if (document.hidden) {
+                handleWindowBlur();
+            } else {
+                handleWindowFocus();
+            }
+        }
+        
+        // Add event listeners for security blur
+        function initSecurityBlur() {
+            window.addEventListener('blur', handleWindowBlur);
+            window.addEventListener('focus', handleWindowFocus);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            
+            document.addEventListener('mouseleave', function(e) {
+                if (!securityBlurEnabled || e.clientY > 0) return;
+                handleWindowBlur();
+            });
+            
+            document.addEventListener('mouseenter', handleWindowFocus);
+            
+            // Prevent blur when modal is opened or opening
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('show.bs.modal', () => {
+                    if (blurTimeout) {
+                        clearTimeout(blurTimeout);
+                        blurTimeout = null;
+                    }
+                    disableSecurityBlur();
+                });
+                
+                modal.addEventListener('shown.bs.modal', () => disableSecurityBlur());
+                
+                modal.addEventListener('hidden.bs.modal', () => {
+                    setTimeout(() => {
+                        if (!document.querySelector('.modal.show') && securityBlurEnabled && !document.hasFocus()) {
+                            handleWindowBlur();
+                        }
+                    }, 500);
+                });
+            });
+        }
+        
+        // Load data on page load
+        // ===== SMOOTH SCROLL NAVIGATION =====
+        
+        // Add smooth scroll behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle navigation clicks
+            const navItems = document.querySelectorAll('.nav-menu-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active nav
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Get target section
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        // Scroll to section with offset for fixed header and nav
+                        const offset = 180; // More offset for header + nav bar
+                        const elementPosition = targetSection.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - offset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Set dashboard as active by default
+            document.querySelector('[data-section="dashboard"]').classList.add('active');
+            
+            // Lazy load data with delay to prevent blocking
+            setTimeout(() => {
+                refreshApiKeys();
+                refreshTokenInfo();
+                refreshAdminInfo();
+                refreshDataInfo();
+            }, 100);
+            
+            // Load security blur setting first
+            loadSecurityBlurSetting();
+            
+            // Initialize security blur system
+            initSecurityBlur();
+            
+            // CRITICAL FIX: Ensure modals are always interactive
+            // Remove any blocking overlays when modals are shown
+            setInterval(() => {
+                const modals = document.querySelectorAll('.modal.show');
+                modals.forEach(modal => {
+                    // Remove security overlay if exists
+                    const overlay = document.getElementById('securityOverlay');
+                    if (overlay) {
+                        overlay.style.display = 'none';
+                        overlay.style.pointerEvents = 'none';
+                        overlay.style.zIndex = '-9999';
+                    }
+                    
+                    // Ensure modal is interactive
+                    modal.style.pointerEvents = 'auto';
+                    modal.style.zIndex = '1055';
+                    const modalContent = modal.querySelector('.modal-content');
+                    if (modalContent) {
+                        modalContent.style.pointerEvents = 'auto';
+                    }
+                    
+                    // Ensure all interactive elements are clickable
+                    const interactiveElements = modal.querySelectorAll('button, input, select, textarea, a, [onclick]');
+                    interactiveElements.forEach(el => {
+                        el.style.pointerEvents = 'auto';
+                        el.style.cursor = 'pointer';
+                    });
+                });
+            }, 100);
+            
+        });
+        
+        // Force all modal elements to be interactive - CRITICAL FIX
+        function forceModalInteractivity() {
+            // Remove security overlay
+            const overlay = document.getElementById('securityOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+                overlay.style.pointerEvents = 'none';
+                overlay.style.zIndex = '-9999';
+            }
+            
+            // Force all modals and their elements to be interactive
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                // Modal itself
+                modal.style.zIndex = '1060';
+                modal.style.pointerEvents = 'auto';
+                
+                // Modal dialog
+                const dialog = modal.querySelector('.modal-dialog');
+                if (dialog) {
+                    dialog.style.pointerEvents = 'auto';
+                    dialog.style.zIndex = '1061';
+                }
+                
+                // Modal content
+                const content = modal.querySelector('.modal-content');
+                if (content) {
+                    content.style.pointerEvents = 'auto';
+                }
+                
+                // All interactive elements
+                const allElements = modal.querySelectorAll('*');
+                allElements.forEach(el => {
+                    // Skip if already has pointer-events set
+                    if (!el.style.pointerEvents || el.style.pointerEvents === 'none') {
+                        el.style.pointerEvents = 'auto';
+                        
+                        // Set appropriate cursor
+                        if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.classList.contains('btn-close')) {
+                            el.style.cursor = 'pointer';
+                        } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+                            el.style.cursor = 'text';
+                            if (el.type === 'checkbox' || el.type === 'radio') {
+                                el.style.cursor = 'pointer';
+                            }
+                        } else if (el.tagName === 'LABEL') {
+                            el.style.cursor = 'pointer';
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Run immediately and on interval
+        forceModalInteractivity();
+        setInterval(forceModalInteractivity, 50);
+        
+        // Also run when modals are shown
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('shown.bs.modal', forceModalInteractivity);
+                modal.addEventListener('show.bs.modal', () => {
+                    // Remove overlay before modal shows
+                    const overlay = document.getElementById('securityOverlay');
+                    if (overlay) overlay.remove();
+                    forceModalInteractivity();
+                });
+            });
+        });
+    </script>
+
+    <!-- Include Modals from Separate File -->
+    {% include 'modals.html' %}
+    
+    <!-- Export PDF Modal - Keep as fallback -->
+    <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content export-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exportModalLabel">
+                        <i class="fas fa-file-pdf me-2"></i>Export PDF Report
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Filter Section -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h6 class="text-muted mb-2">
+                                <i class="fas fa-filter me-2"></i>Filter Data
+                            </h6>
+                        </div>
+                    </div>
+
+                    <!-- Date Range Filter -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="startDate" class="form-label">Tanggal Mulai</label>
+                            <input type="date" class="form-control" id="startDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="endDate" class="form-label">Tanggal Akhir</label>
+                            <input type="date" class="form-control" id="endDate">
+                        </div>
+                    </div>
+
+                    <!-- Intent Filter -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <label class="form-label">Filter Intent</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="cuaca" id="filterCuaca" checked>
+                                <label class="form-check-label" for="filterCuaca">
+                                    Cuaca
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="gempa" id="filterGempa" checked>
+                                <label class="form-check-label" for="filterGempa">
+                                    Gempa
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="umum" id="filterUmum" checked>
+                                <label class="form-check-label" for="filterUmum">
+                                    Umum
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <label for="locationFilter" class="form-label">Filter Lokasi</label>
+                            <select class="form-select" id="locationFilter">
+                                <option value="all">Semua Lokasi</option>
+                                <option value="jakarta">Jakarta</option>
+                                <option value="bandung">Bandung</option>
+                                <option value="surabaya">Surabaya</option>
+                                <option value="yogyakarta">Yogyakarta</option>
+                                <option value="medan">Medan</option>
+                                <option value="bali">Bali</option>
+                                <option value="semarang">Semarang</option>
+                                <option value="bekasi">Bekasi</option>
+                                <option value="malang">Malang</option>
+                                <option value="papua">Papua</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Content Selection -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h6 class="text-muted mb-2">
+                                <i class="fas fa-list me-2"></i>Konten yang Dikemas
+                            </h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="summary" id="includeSummary" checked>
+                                <label class="form-check-label" for="includeSummary">
+                                    Ringkasan Statistik
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="topQuestions" id="includeTopQuestions" checked>
+                                <label class="form-check-label" for="includeTopQuestions">
+                                    Top Pertanyaan (3 teratas)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="intentAnalysis" id="includeIntentAnalysis" checked>
+                                <label class="form-check-label" for="includeIntentAnalysis">
+                                    Analisis Intent
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="locationAnalysis" id="includeLocationAnalysis" checked>
+                                <label class="form-check-label" for="includeLocationAnalysis">
+                                    Analisis Lokasi
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="timeAnalysis" id="includeTimeAnalysis" checked>
+                                <label class="form-check-label" for="includeTimeAnalysis">
+                                    Analisis Tren Waktu
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="rawData" id="includeRawData" checked>
+                                <label class="form-check-label" for="includeRawData">
+                                    Data Mentah (50 record terbaru)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Info -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Preview:</strong> <span id="previewInfo">Menggunakan semua data dengan semua konten</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal
+                    </button>
+                    <button type="button" class="btn btn-export" onclick="exportPDFWithFilters()">
+                        <i class="fas fa-download me-1"></i>Export PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content export-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changePasswordModalLabel">
+                        <i class="fas fa-key me-2"></i>Ganti Password Admin
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label for="oldPassword" class="form-label">Password Lama</label>
+                            <input type="password" class="form-control" id="oldPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Password Baru</label>
+                            <input type="password" class="form-control" id="newPassword" required minlength="6">
+                            <div class="form-text">Password minimal 6 karakter</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Konfirmasi Password Baru</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal
+                    </button>
+                    <button type="button" class="btn btn-warning" onclick="changePassword()">
+                        <i class="fas fa-key me-1"></i>Ganti Password
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Username Modal -->
+    <div class="modal fade" id="changeUsernameModal" tabindex="-1" aria-labelledby="changeUsernameModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content export-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeUsernameModalLabel">
+                        <i class="fas fa-user-edit me-2"></i>Ganti Username Admin
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changeUsernameForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Password Saat Ini</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newUsername" class="form-label">Username Baru</label>
+                            <input type="text" class="form-control" id="newUsername" required minlength="3" maxlength="20">
+                            <div class="form-text">Username minimal 3 karakter, maksimal 20 karakter</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal
+                    </button>
+                    <button type="button" class="btn btn-info" onclick="changeUsername()">
+                        <i class="fas fa-user-edit me-1"></i>Ganti Username
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear Data Modal -->
+    <!-- Recent Data Modal -->
+    <div class="modal fade" id="recentDataModal" tabindex="-1" aria-labelledby="recentDataModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content export-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recentDataTitle">
+                        <i class="fas fa-list-ul me-2"></i>Data Terbaru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="recentDataBody">
+                    <div class="text-center p-4">
+                        <i class="fas fa-spinner fa-spin fa-3x text-warning"></i>
+                        <p class="mt-3">Memuat data terbaru...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-warning" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="clearDataModal" tabindex="-1" aria-labelledby="clearDataModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content export-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="clearDataModalLabel">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Clear All Data
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>PERINGATAN!</strong> Aksi ini akan menghapus SEMUA data pertanyaan.
+                    </div>
+                    <p>Data yang akan dihapus:</p>
+                    <ul>
+                        <li>Semua pertanyaan user yang tersimpan</li>
+                        <li>Data analisis dan statistik</li>
+                        <li>Riwayat chat dan session</li>
+                    </ul>
+                    <p><strong>Data akan di-backup otomatis sebelum dihapus.</strong></p>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmClearData">
+                        <label class="form-check-label" for="confirmClearData">
+                            Saya mengerti dan ingin menghapus semua data
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="clearAllData()" id="clearDataBtn" disabled>
+                        <i class="fas fa-trash me-1"></i>Hapus Semua Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div><!-- Close Main Content -->
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Brand & Description -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <h5 class="footer-title">
+                            <i class="fas fa-cloud-sun me-2"></i>
+                            BMKG AI Assistant
+                        </h5>
+                        <p class="footer-description">
+                            Sistem kecerdasan buatan untuk memberikan informasi cuaca dan gempa bumi 
+                            yang akurat dan terpercaya dari Badan Meteorologi, Klimatologi, dan Geofisika.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="#dashboard-section"><i class="fas fa-home me-1"></i>Dashboard</a></li>
+                        <li><a href="#analytics-section"><i class="fas fa-chart-bar me-1"></i>Analytics</a></li>
+                        <li><a href="#data-management-section"><i class="fas fa-database me-1"></i>Data</a></li>
+                        <li><a href="#admin-settings-section"><i class="fas fa-cog me-1"></i>Settings</a></li>
+                    </ul>
+                </div>
+                
+                <!-- System Info -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">System Information</h6>
+                    <div class="footer-info">
+                        <div class="info-item">
+                            <i class="fas fa-server me-2"></i>
+                            <span>Status: <span class="status-online">Online</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock me-2"></i>
+                            <span>Last Update: <span id="lastUpdate">Loading...</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-code me-2"></i>
+                            <span>Version: 2.0.1</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            <span>Security: SSL Enabled</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">Contact & Support</h6>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope me-2"></i>
+                            <span>admin@bmkg.go.id</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone me-2"></i>
+                            <span>+62 21 4246321</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <span>Jakarta, Indonesia</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe me-2"></i>
+                            <a href="https://www.bmkg.go.id" target="_blank">www.bmkg.go.id</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="footer-copyright">
+                            © 2024 BMKG AI Assistant. All rights reserved. 
+                            Powered by <span class="powered-by">DeepSeek AI</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="footer-social">
+                            <a href="https://github.com/arssen-128" target="_blank" class="social-link" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/arssen-indrabudi-a58560302" target="_blank" class="social-link" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@arssenchannel128" target="_blank" class="social-link" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://discord.com/users/khaled_128" target="_blank" class="social-link" title="Discord">
+                                <i class="fab fa-discord"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    
+    <!-- Footer JavaScript -->
+    <script>
+        // Update last update time
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            const lastUpdateElement = document.getElementById('lastUpdate');
+            if (lastUpdateElement) {
+                lastUpdateElement.textContent = timeString;
+            }
+        }
+        
+        // Update time every minute
+        setInterval(updateLastUpdateTime, 60000);
+        
+        // Initial update
+        updateLastUpdateTime();
+        
+        // Footer quick links navigation
+        document.querySelectorAll('.footer-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active nav
+                const navItems = document.querySelectorAll('.nav-menu-item');
+                navItems.forEach(nav => nav.classList.remove('active'));
+                
+                // Find matching nav item and activate it
+                const sectionId = this.getAttribute('href');
+                const matchingNav = document.querySelector(`.nav-menu-item[href="${sectionId}"]`);
+                if (matchingNav) {
+                    matchingNav.classList.add('active');
+                }
+                
+                // Get target section
+                const targetSection = document.querySelector(sectionId);
+                
+                if (targetSection) {
+                    // Scroll with offset
+                    const offset = 180;
+                    const elementPosition = targetSection.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add loading animation to social links
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = '50%';
+                ripple.style.top = '50%';
+                ripple.style.width = '100%';
+                ripple.style.height = '100%';
+                ripple.style.marginLeft = '-50%';
+                ripple.style.marginTop = '-50%';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kode_wilayah": "31.71.03.1001",
+        "nama_wilayah": "Kemayoran, Jakarta Pusat"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [106.8, -6.2],
+          [106.9, -6.2],
+          [106.9, -6.1],
+          [106.8, -6.1],
+          [106.8, -6.2]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode_wilayah": "51.03.01.1001",
+        "nama_wilayah": "Kubu Anyar, Kuta, Badung, Bali"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [115.1, -8.8],
+          [115.2, -8.8],
+          [115.2, -8.7],
+          [115.1, -8.7],
+          [115.1, -8.8]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode_wilayah": "32.75.01",
+        "nama_wilayah": "Bekasi, Jawa Barat"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [107.0, -6.3],
+          [107.1, -6.3],
+          [107.1, -6.1],
+          [107.0, -6.1],
+          [107.0, -6.3]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode_wilayah": "32.75.01.1002",
+        "nama_wilayah": "Margahayu, Bekasi, Jawa Barat"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [107.0, -6.2],
+          [107.1, -6.2],
+          [107.1, -6.1],
+          [107.0, -6.1],
+          [107.0, -6.2]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode_wilayah": "32.75.01.2001",
+        "nama_wilayah": "Karangsatria, Bekasi, Jawa Barat"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [107.0, -6.25],
+          [107.1, -6.25],
+          [107.1, -6.15],
+          [107.0, -6.15],
+          [107.0, -6.25]
+        ]]
+      }
+    }
+  ]
+}

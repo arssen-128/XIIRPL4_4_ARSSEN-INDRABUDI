@@ -1,0 +1,242 @@
+/* Dark Mode Implementation for BMKG Chatbot */
+
+/* Main Container & Layout */
+[data-theme="dark"] .main-container {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .sidebar {
+    background: var(--sidebar-bg);
+    border-right-color: var(--sidebar-border);
+    box-shadow: 2px 0 8px var(--shadow-md);
+}
+
+[data-theme="dark"] .chat-area {
+    background: var(--bg-primary);
+}
+
+/* Logo & Title Section */
+[data-theme="dark"] .logo-section {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    border-bottom-color: var(--sidebar-border);
+}
+
+[data-theme="dark"] .app-title {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .app-subtitle {
+    color: var(--text-secondary);
+}
+
+/* Sidebar Actions & Buttons */
+[data-theme="dark"] .new-chat-btn {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: var(--text-inverse);
+    border: 1px solid var(--primary-color);
+}
+
+[data-theme="dark"] .new-chat-btn:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-color) 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Example Questions */
+[data-theme="dark"] .example-questions h3 {
+    color: var(--text-primary);
+    border-bottom-color: var(--sidebar-border);
+}
+
+[data-theme="dark"] .question-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] .question-btn:hover {
+    background: var(--sidebar-hover);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Chat Header */
+[data-theme="dark"] .chat-header {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-bottom-color: var(--border-primary);
+}
+
+[data-theme="dark"] .chat-title {
+    color: var(--text-primary);
+}
+
+/* Chat Messages Area */
+[data-theme="dark"] .chat-messages {
+    background: var(--chat-bg);
+}
+
+[data-theme="dark"] .welcome-message {
+    color: var(--text-primary);
+}
+
+/* Message Bubbles */
+[data-theme="dark"] .message.user {
+    background: var(--chat-user-bg);
+    color: var(--chat-user-text);
+}
+
+[data-theme="dark"] .message.bot {
+    background: var(--chat-bot-bg);
+    color: var(--chat-bot-text);
+    border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] .message-avatar.user-avatar {
+    background: var(--chat-user-bg);
+    color: var(--chat-user-text);
+}
+
+[data-theme="dark"] .message-avatar.bot-avatar {
+    background: var(--chat-bot-bg);
+    border: 1px solid var(--border-primary);
+}
+
+/* Input Areas */
+[data-theme="dark"] .message-input {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .message-input:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 2px var(--input-focus-shadow);
+}
+
+[data-theme="dark"] .message-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Send Buttons */
+[data-theme="dark"] .send-btn {
+    background: var(--btn-primary-bg);
+    color: var(--text-inverse);
+}
+
+[data-theme="dark"] .send-btn:hover {
+    background: var(--btn-primary-hover);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .send-btn:disabled {
+    background: var(--btn-secondary-bg);
+    color: var(--text-muted);
+}
+
+/* Typing Indicator */
+[data-theme="dark"] .typing-indicator {
+    background: var(--chat-bot-bg);
+    border-color: var(--border-primary);
+}
+
+[data-theme="dark"] .typing-dot {
+    background: var(--text-secondary);
+}
+
+/* Sidebar Toggle Button */
+[data-theme="dark"] .sidebar-toggle {
+    background: var(--bg-secondary);
+    border-color: var(--border-primary);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .sidebar-toggle:hover {
+    background: var(--sidebar-hover);
+    color: var(--primary-color);
+}
+
+/* Mobile Overlay */
+[data-theme="dark"] .mobile-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Links in Chat */
+[data-theme="dark"] .message-content a {
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .message-content a:hover {
+    color: #93c5fd;
+}
+
+/* Location Status */
+[data-theme="dark"] .location-status {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] .location-status.active {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success-color);
+}
+
+[data-theme="dark"] .location-status.error {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--error-color);
+}
+
+[data-theme="dark"] .location-status.detecting {
+    background: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* Form Elements */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 2px var(--input-focus-shadow);
+}
+
+/* Animations & Transitions */
+[data-theme="dark"] .message {
+    animation: slideInDark 0.3s ease-out;
+}
+
+@keyframes slideInDark {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    [data-theme="dark"] {
+        --text-primary: #ffffff;
+        --text-secondary: #e5e7eb;
+        --border-primary: #6b7280;
+        --bg-primary: #000000;
+        --bg-secondary: #1a1a1a;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    [data-theme="dark"] * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

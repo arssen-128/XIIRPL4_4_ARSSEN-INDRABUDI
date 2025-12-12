@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export PDF Report - BMKG Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin_dashboard.css') }}" rel="stylesheet">
+    <style>
+        body {
+            background: #fffffe;
+            color: #272343;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .export-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fffffe;
+            border: 1px solid rgba(89, 195, 231, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px rgba(39, 35, 67, 0.1), 0 0 30px rgba(89, 195, 231, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-header {
+            background: linear-gradient(135deg, #59c3e7 0%, #7dd3f0 100%);
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(89, 195, 231, 0.3);
+        }
+        .page-header h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.75rem;
+        }
+        .btn-back {
+            background: linear-gradient(135deg, #59c3e7 0%, #7dd3f0 100%);
+            border: none;
+            color: #ffffff;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(89, 195, 231, 0.3);
+        }
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(89, 195, 231, 0.5);
+            color: #ffffff;
+        }
+        .form-section {
+            background: #e3f6f5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(89, 195, 231, 0.2);
+        }
+        .form-section h6 {
+            color: #272343;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .form-control, .form-select {
+            background: #fffffe;
+            border: 1px solid rgba(89, 195, 231, 0.3);
+            color: #272343;
+            border-radius: 8px;
+            padding: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            background: #fffffe;
+            border-color: #59c3e7;
+            box-shadow: 0 0 0 0.2rem rgba(89, 195, 231, 0.25);
+            color: #272343;
+        }
+        .form-check-input {
+            background: #e3f6f5;
+            border-color: rgba(89, 195, 231, 0.3);
+        }
+        .form-check-input:checked {
+            background-color: #59c3e7;
+            border-color: #59c3e7;
+        }
+        .form-check-label {
+            color: #272343;
+            cursor: pointer;
+        }
+        .alert-info {
+            background: rgba(23, 162, 184, 0.2);
+            border: 1px solid rgba(23, 162, 184, 0.3);
+            color: #2d334a !important; /* Same color as form-check-label */
+        }
+        
+        .alert-info *,
+        .alert-info #previewInfo,
+        .alert-info strong,
+        .alert-info span,
+        .alert-info i,
+        .alert-info .fa-info-circle {
+            color: #2d334a !important; /* Same color as form-check-label */
+        }
+        .btn-export {
+            background: linear-gradient(135deg, #59c3e7 0%, #7dd3f0 100%);
+            color: #ffffff;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(89, 195, 231, 0.3);
+        }
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(89, 195, 231, 0.5);
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: #e3f6f5;
+            border: 1px solid rgba(89, 195, 231, 0.3);
+            color: #272343;
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #bae8e8;
+            transform: translateY(-2px);
+            color: #272343;
+        }
+    </style>
+</head>
+<body>
+    <div class="export-container">
+        <a href="{{ url_for('dashboard') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+        </a>
+        
+        <div class="page-header">
+            <h2><i class="fas fa-file-pdf me-2"></i>Export PDF Report</h2>
+        </div>
+
+        <form id="exportForm">
+            <div class="form-section">
+                <h6><i class="fas fa-filter me-2"></i>Filter Data</h6>
+                
+                <div class="mb-3">
+                    <label for="periodFilter" class="form-label">
+                        <i class="fas fa-calendar-alt me-2"></i>Periode Data
+                    </label>
+                    <select class="form-select" id="periodFilter">
+                        <option value="1week" selected>Data Terakhir 1 Minggu</option>
+                        <option value="2weeks">Data Terakhir 2 Minggu</option>
+                        <option value="1month">Data Terakhir 1 Bulan</option>
+                        <option value="3months">Data Terakhir 3 Bulan</option>
+                        <option value="custom">Custom (Pilih Manual)</option>
+                    </select>
+                    <small class="text-muted d-block mt-1">
+                        <i class="fas fa-info-circle me-1"></i>Pilih periode cepat atau gunakan custom untuk memilih tanggal manual
+                    </small>
+                </div>
+                
+                <div class="row mb-3" id="customDateRange" style="display: none;">
+                    <div class="col-md-6">
+                        <label for="startDate" class="form-label">Tanggal Mulai</label>
+                        <input type="date" class="form-control" id="startDate">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="endDate" class="form-label">Tanggal Akhir</label>
+                        <input type="date" class="form-control" id="endDate">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Filter Intent</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="cuaca" id="filterCuaca" checked>
+                                <label class="form-check-label" for="filterCuaca">Cuaca</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="gempa" id="filterGempa" checked>
+                                <label class="form-check-label" for="filterGempa">Gempa</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="umum" id="filterUmum" checked>
+                                <label class="form-check-label" for="filterUmum">Umum</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="locationFilter" class="form-label">Filter Lokasi</label>
+                    <select class="form-select" id="locationFilter">
+                        <option value="all">Semua Lokasi</option>
+                        <option value="jakarta">Jakarta</option>
+                        <option value="bandung">Bandung</option>
+                        <option value="surabaya">Surabaya</option>
+                        <option value="yogyakarta">Yogyakarta</option>
+                        <option value="medan">Medan</option>
+                        <option value="bali">Bali</option>
+                        <option value="semarang">Semarang</option>
+                        <option value="bekasi">Bekasi</option>
+                        <option value="malang">Malang</option>
+                        <option value="papua">Papua</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h6><i class="fas fa-list me-2"></i>Konten yang Dikemas</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="summary" id="includeSummary" checked>
+                            <label class="form-check-label" for="includeSummary">Ringkasan Statistik</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="topQuestions" id="includeTopQuestions" checked>
+                            <label class="form-check-label" for="includeTopQuestions">Top Pertanyaan (3 teratas)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="intentAnalysis" id="includeIntentAnalysis" checked>
+                            <label class="form-check-label" for="includeIntentAnalysis">Analisis Intent</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="locationAnalysis" id="includeLocationAnalysis" checked>
+                            <label class="form-check-label" for="includeLocationAnalysis">Analisis Lokasi</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="timeAnalysis" id="includeTimeAnalysis" checked>
+                            <label class="form-check-label" for="includeTimeAnalysis">Analisis Tren Waktu</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="rawData" id="includeRawData" checked>
+                            <label class="form-check-label" for="includeRawData">Data Mentah (50 record terbaru)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Preview:</strong> <span id="previewInfo">Menggunakan semua data dengan semua konten</span>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                    <i class="fas fa-times me-1"></i>Batal
+                </button>
+                <button type="button" class="btn btn-export" onclick="exportPDFWithFilters()">
+                    <i class="fas fa-download me-1"></i>Export PDF
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- PDF Loading Modal -->
+    <div class="modal fade" id="pdfLoadingModal" tabindex="-1" aria-labelledby="pdfLoadingModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content" style="background: #fffffe; border: 2px solid #59c3e7; border-radius: 15px;">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem; border-width: 0.3rem; color: #59c3e7 !important;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h6 class="mb-2" style="color: #272343; font-weight: 600;">Membuat PDF</h6>
+                    <p class="mb-0" style="color: #2d334a; font-size: 0.9rem;">Harap tunggu...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to get latest date from data and set period dates
+        let latestDataDate = null;
+        
+        function fetchLatestDate() {
+            return fetch('/api/latest-date')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.latest_date) {
+                        latestDataDate = new Date(data.latest_date);
+                        latestDataDate.setHours(23, 59, 59, 999); // Set to end of day
+                        return latestDataDate;
+                    } else {
+                        // Fallback ke hari ini jika tidak ada data
+                        latestDataDate = new Date();
+                        latestDataDate.setHours(23, 59, 59, 999);
+                        return latestDataDate;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching latest date:', error);
+                    // Fallback ke hari ini
+                    latestDataDate = new Date();
+                    latestDataDate.setHours(23, 59, 59, 999);
+                    return latestDataDate;
+                });
+        }
+        
+        // Function to set dates based on period filter
+        function setPeriodDates(period) {
+            // Gunakan latestDataDate sebagai basis, bukan hari ini
+            const endDate = latestDataDate || new Date();
+            endDate.setHours(23, 59, 59, 999);
+            let startDate = new Date();
+            
+            switch(period) {
+                case '1week':
+                    startDate = new Date(endDate.getTime() - 7 * 24 * 60 * 60 * 1000);
+                    break;
+                case '2weeks':
+                    startDate = new Date(endDate.getTime() - 14 * 24 * 60 * 60 * 1000);
+                    break;
+                case '1month':
+                    startDate = new Date(endDate);
+                    startDate.setMonth(startDate.getMonth() - 1);
+                    break;
+                case '3months':
+                    startDate = new Date(endDate);
+                    startDate.setMonth(startDate.getMonth() - 3);
+                    break;
+                case 'custom':
+                    // Don't auto-set dates for custom
+                    return;
+            }
+            
+            startDate.setHours(0, 0, 0, 0); // Set to start of day
+            
+            document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+            document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+        }
+        
+        // Fetch latest date first, then set default dates (1 week)
+        fetchLatestDate().then(() => {
+            setPeriodDates('1week');
+            updatePreview();
+        });
+        // Initial preview update will happen after all event listeners are set up
+        
+        // Handle period filter change
+        document.getElementById('periodFilter').addEventListener('change', function() {
+            const period = this.value;
+            const customDateRange = document.getElementById('customDateRange');
+            
+            if (period === 'custom') {
+                customDateRange.style.display = 'block';
+                // Ensure dates are set (use current values or default to 1 week)
+                if (!document.getElementById('startDate').value || !document.getElementById('endDate').value) {
+                    // Fetch latest date first if not already fetched
+                    if (!latestDataDate) {
+                        fetchLatestDate().then(() => {
+                            setPeriodDates('1week');
+                            updatePreview();
+                        });
+                    } else {
+                        setPeriodDates('1week');
+                        updatePreview();
+                    }
+                } else {
+                    updatePreview();
+                }
+            } else {
+                customDateRange.style.display = 'none';
+                // Fetch latest date first if not already fetched
+                if (!latestDataDate) {
+                    fetchLatestDate().then(() => {
+                        setPeriodDates(period);
+                        updatePreview();
+                    });
+                } else {
+                    setPeriodDates(period);
+                    updatePreview();
+                }
+            }
+        });
+        
+        // Handle manual date changes
+        document.getElementById('startDate').addEventListener('change', function() {
+            // If custom is selected, update preview
+            if (document.getElementById('periodFilter').value === 'custom') {
+                updatePreview();
+            } else {
+                // If period filter is active, switch to custom mode
+                document.getElementById('periodFilter').value = 'custom';
+                document.getElementById('customDateRange').style.display = 'block';
+                updatePreview();
+            }
+        });
+        
+        document.getElementById('endDate').addEventListener('change', function() {
+            // If custom is selected, update preview
+            if (document.getElementById('periodFilter').value === 'custom') {
+                updatePreview();
+            } else {
+                // If period filter is active, switch to custom mode
+                document.getElementById('periodFilter').value = 'custom';
+                document.getElementById('customDateRange').style.display = 'block';
+                updatePreview();
+            }
+        });
+
+        function updatePreview() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            
+            const selectedIntents = [];
+            if (document.getElementById('filterCuaca').checked) selectedIntents.push('Cuaca');
+            if (document.getElementById('filterGempa').checked) selectedIntents.push('Gempa');
+            if (document.getElementById('filterUmum').checked) selectedIntents.push('Umum');
+            
+            const selectedContent = [];
+            if (document.getElementById('includeSummary').checked) selectedContent.push('Ringkasan');
+            if (document.getElementById('includeTopQuestions').checked) selectedContent.push('Top Questions');
+            if (document.getElementById('includeIntentAnalysis').checked) selectedContent.push('Intent Analysis');
+            if (document.getElementById('includeLocationAnalysis').checked) selectedContent.push('Location Analysis');
+            if (document.getElementById('includeTimeAnalysis').checked) selectedContent.push('Time Analysis');
+            if (document.getElementById('includeRawData').checked) selectedContent.push('Raw Data');
+            
+            let previewText = '';
+            const periodFilter = document.getElementById('periodFilter').value;
+            
+            if (periodFilter !== 'custom' && startDate && endDate) {
+                const periodNames = {
+                    '1week': '1 Minggu Terakhir',
+                    '2weeks': '2 Minggu Terakhir',
+                    '1month': '1 Bulan Terakhir',
+                    '3months': '3 Bulan Terakhir'
+                };
+                previewText += `Data ${periodNames[periodFilter]} (${startDate} - ${endDate})`;
+            } else if (startDate && endDate) {
+                previewText += `Data dari ${startDate} sampai ${endDate}`;
+            } else {
+                previewText += 'Semua data';
+            }
+            
+            if (locationFilter !== 'all') {
+                previewText += `, lokasi ${locationFilter}`;
+            }
+            
+            if (selectedIntents.length < 3) {
+                previewText += `, intent: ${selectedIntents.join(', ')}`;
+            }
+            
+            previewText += `, konten: ${selectedContent.join(', ')}`;
+            document.getElementById('previewInfo').textContent = previewText;
+        }
+
+        // Add event listeners
+        ['locationFilter', 'filterCuaca', 'filterGempa', 'filterUmum', 
+         'includeSummary', 'includeTopQuestions', 'includeIntentAnalysis', 'includeLocationAnalysis', 
+         'includeTimeAnalysis', 'includeRawData'].forEach(id => {
+            document.getElementById(id).addEventListener('change', updatePreview);
+        });
+
+        updatePreview();
+
+        function exportPDFWithFilters() {
+            const filters = {
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                intents: [],
+                location: document.getElementById('locationFilter').value,
+                content: []
+            };
+            
+            if (document.getElementById('filterCuaca').checked) filters.intents.push('cuaca');
+            if (document.getElementById('filterGempa').checked) filters.intents.push('gempa');
+            if (document.getElementById('filterUmum').checked) filters.intents.push('umum');
+            
+            if (document.getElementById('includeSummary').checked) filters.content.push('summary');
+            if (document.getElementById('includeTopQuestions').checked) filters.content.push('topQuestions');
+            if (document.getElementById('includeIntentAnalysis').checked) filters.content.push('intentAnalysis');
+            if (document.getElementById('includeLocationAnalysis').checked) filters.content.push('locationAnalysis');
+            if (document.getElementById('includeTimeAnalysis').checked) filters.content.push('timeAnalysis');
+            if (document.getElementById('includeRawData').checked) filters.content.push('rawData');
+            
+            if (filters.intents.length === 0) {
+                alert('Pilih minimal satu intent!');
+                return;
+            }
+            
+            if (filters.content.length === 0) {
+                alert('Pilih minimal satu konten!');
+                return;
+            }
+            
+            // Show loading modal
+            const loadingModal = new bootstrap.Modal(document.getElementById('pdfLoadingModal'), {
+                backdrop: 'static',
+                keyboard: false
+            });
+            loadingModal.show();
+            
+            fetch('/api/export', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(filters)
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.blob();
+                } else {
+                    return response.json().then(data => Promise.reject(data));
+                }
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `bmkg_report_${new Date().toISOString().slice(0,19).replace(/:/g,'-')}.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                
+                loadingModal.hide();
+                alert('PDF berhasil dibuat dan didownload!');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loadingModal.hide();
+                alert('Error exporting PDF: ' + (error.error || error.message || 'Unknown error'));
+            });
+        }
+    </script>
+</body>
+</html>

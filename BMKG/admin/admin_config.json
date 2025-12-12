@@ -1,0 +1,13 @@
+{
+  "admin_credentials": {
+    "username": "admin",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "last_updated": "2025-12-05T08:48:19.280484",
+    "updated_by": "admin"
+  },
+  "security_settings": {
+    "min_password_length": 6,
+    "require_special_chars": false,
+    "session_timeout_days": 7
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "openrouter_api_keys": [
+    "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",
+    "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"
+  ],
+  "current_active_key_index": 0,
+  "backup_keys": [],
+  "last_updated": "2025-10-25T10:11:27.657636",
+  "updated_by": "admin",
+  "notes": "Default configuration"
+}

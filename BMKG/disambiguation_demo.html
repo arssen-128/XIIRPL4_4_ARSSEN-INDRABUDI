@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMKG Chatbot - Disambiguation Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .message.user {
+            justify-content: flex-end;
+        }
+        
+        .message.bot {
+            justify-content: flex-start;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .message.user .message-content {
+            background: #007bff;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .disambiguation-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .disambiguation-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .location-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .location-option {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .location-option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .location-option.selected {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+        
+        .location-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .location-description {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .location-option.selected .location-description {
+            color: #e3f2fd;
+        }
+        
+        .location-code {
+            font-size: 11px;
+            color: #999;
+            font-family: monospace;
+        }
+        
+        .location-option.selected .location-code {
+            color: #e3f2fd;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-input input:focus {
+            border-color: #2196f3;
+        }
+        
+        .chat-input button {
+            margin-left: 10px;
+            padding: 12px 20px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .chat-input button:hover {
+            background: #1976d2;
+        }
+        
+        .chat-input button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .typing-indicator.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🌤️ BMKG AI Assistant</h1>
+            <p>Demo Sistem Disambiguation untuk Multiple Locations</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    Halo! Saya siap membantu Anda dengan informasi cuaca. Coba tanyakan "Cuaca di Tuban" untuk melihat sistem disambiguation!
+                </div>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            Bot sedang mengetik...
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Tanya seputar BMKG disini..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()" id="sendButton">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        let isWaitingForSelection = false;
+        let currentDisambiguationData = null;
+        
+        function addMessage(content, isUser = false, isDisambiguation = false) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            if (isDisambiguation) {
+                messageDiv.innerHTML = createDisambiguationHTML(content);
+            } else {
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = content;
+                messageDiv.appendChild(contentDiv);
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function createDisambiguationHTML(data) {
+            let html = `
+                <div class="message-content">
+                    <div class="disambiguation-box">
+                        <div class="disambiguation-title">${data.message}</div>
+                        <div class="location-options">
+            `;
+            
+            data.combobox.options.forEach((option, index) => {
+                html += `
+                    <div class="location-option" onclick="selectLocation('${option.id}', ${index})">
+                        <div>
+                            <div class="location-name">${option.label}</div>
+                            <div class="location-description">${option.description}</div>
+                        </div>
+                        <div class="location-code">${option.value}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return html;
+        }
+        
+        function selectLocation(locationId, index) {
+            if (!isWaitingForSelection) return;
+            
+            // Remove previous selections
+            document.querySelectorAll('.location-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            event.target.closest('.location-option').classList.add('selected');
+            
+            // Simulate processing
+            setTimeout(() => {
+                const selectedLocation = currentDisambiguationData.combobox.options[index];
+                addMessage(`Baik, saya akan memberikan informasi cuaca untuk ${selectedLocation.label}...`, false);
+                
+                // Simulate weather response
+                setTimeout(() => {
+                    const weatherResponse = `Cuaca di ${selectedLocation.label} hari ini cerah dengan suhu 30°C. Link BMKG: https://www.bmkg.go.id/cuaca/prakiraan-cuaca/${selectedLocation.value}`;
+                    addMessage(weatherResponse, false);
+                    isWaitingForSelection = false;
+                    currentDisambiguationData = null;
+                }, 1000);
+            }, 500);
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, true);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate bot response
+            setTimeout(() => {
+                hideTypingIndicator();
+                
+                if (message.toLowerCase().includes('tuban') && message.toLowerCase().includes('cuaca')) {
+                    // Trigger disambiguation
+                    const disambiguationData = {
+                        message: "Ada beberapa tempat bernama 'Tuban'. Mana yang Anda maksud?",
+                        combobox: {
+                            options: [
+                                {
+                                    id: "tuban_jatim",
+                                    label: "1. Tuban, Jawa Timur",
+                                    value: "35.23.16.1003",
+                                    description: "Kota Tuban di Jawa Timur, terkenal dengan pantai dan wisata sejarah"
+                                },
+                                {
+                                    id: "tuban_bali",
+                                    label: "2. Tuban, Bali",
+                                    value: "51.03.01.1001",
+                                    description: "Desa Tuban di Kecamatan Kuta, Badung, Bali"
+                                },
+                                {
+                                    id: "tuban_jateng_rembang",
+                                    label: "3. Tuban, Rembang, Jawa Tengah",
+                                    value: "33.13.13.2012",
+                                    description: "Desa Tuban di Kecamatan Kragan, Rembang"
+                                },
+                                {
+                                    id: "tuban_jateng_jepara",
+                                    label: "4. Tuban, Jepara, Jawa Tengah",
+                                    value: "33.20.14.2009",
+                                    description: "Desa Tuban di Kecamatan Bangsri, Jepara"
+                                },
+                                {
+                                    id: "tuban_papua",
+                                    label: "5. Tuban, Supiori, Papua",
+                                    value: "91.01.15",
+                                    description: "Distrik Tuban di Kabupaten Supiori, Papua"
+                                }
+                            ]
+                        }
+                    };
+                    
+                    currentDisambiguationData = disambiguationData;
+                    isWaitingForSelection = true;
+                    addMessage(disambiguationData, false, true);
+                } else {
+                    // Normal response
+                    addMessage("Terima kasih atas pertanyaan Anda! Untuk demo disambiguation, coba tanyakan 'Cuaca di Tuban'.", false);
+                }
+            }, 1000);
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').classList.add('show');
+        }
+        
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

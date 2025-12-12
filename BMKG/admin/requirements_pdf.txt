@@ -1,0 +1,11 @@
+# BMKG Admin Dashboard - PDF Export Dependencies
+
+# Core dependencies
+Flask==2.3.3
+pandas==2.0.3
+
+# PDF generation
+reportlab==4.0.4
+
+# Optional: For better performance
+requests==2.31.0

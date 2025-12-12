@@ -1,0 +1,10 @@
+{
+  "openrouter_api_keys": [
+    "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"
+  ],
+  "current_active_key_index": 0,
+  "backup_keys": [],
+  "last_updated": "2025-01-11T00:00:00Z",
+  "updated_by": "system",
+  "notes": "API keys managed by admin dashboard"
+}

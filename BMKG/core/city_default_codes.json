@@ -1,0 +1,476 @@
+{
+  "jakarta": "31.71",
+  "dki jakarta": "31.71",
+  "jakarta pusat": "31.71.01.1001",
+  "jakarta utara": "31.71.02.1001",
+  "jakarta barat": "31.71.03.1001",
+  "jakarta selatan": "31.71.04.1001",
+  "jakarta timur": "31.71.05.1001",
+  "kepulauan seribu": "31.71.06.1001",
+  
+  "kemayoran": "31.71.03.1001",
+  "kemayoran jakarta": "31.71.03.1001",
+  
+  "tuban": "35.23.16.1003",
+  "tuban jawa timur": "35.23.16.1003",
+  
+  "surabaya": "35.78.01.1001",
+  "kota surabaya": "35.78.01.1001",
+  
+  "bandung": "32.73",
+  "kota bandung": "32.73",
+  
+  "sumatra utara": "12.71",
+  "sumut": "12.71",
+  
+  "bogor": "32.71",
+  "kota bogor": "32.71",
+  
+  "depok": "32.76.01.1001",
+  "kota depok": "32.76.01.1001",
+  
+  "tangerang": "36.71.01.1001",
+  "kota tangerang": "36.71.01.1001",
+  "tangerang selatan": "36.74.01.1001",
+  "kota tangerang selatan": "36.74.01.1001",
+  "kabupaten tangerang": "36.03.01.2001",
+  
+  "bekasi": "32.75",
+  "kota bekasi": "32.75",
+  "kabupaten bekasi": "32.16.01.2001",
+  
+  
+  "semarang": "33.74.01.1001",
+  "kota semarang": "33.74.01.1001",
+  
+  "yogyakarta": "34.71.01.1001",
+  "kota yogyakarta": "34.71.01.1001",
+  "caturtunggal": "34.04.07.2001",
+  "depok sleman": "34.04.07.2001",
+  "sleman": "34.04.01.1001",
+  "kabupaten sleman": "34.04.01.1001",
+  
+  "sulteng": "72.71.01.1004",
+  "sulawesi tengah": "72.71.01.1004",
+  "palu": "72.71.01.1004",
+  "kota palu": "72.71.01.1004",
+  "bulaksumur": "34.04.07.2001",
+  "jogja": "34.71.01.1001",
+  
+  "monas": "31.71.01.1001",
+  "monumen nasional": "31.71.01.1001",
+  "tugu monas": "31.71.01.1001",
+  
+  "bundaran hi": "31.71.01.1001",
+  "bundaran hotel indonesia": "31.71.01.1001",
+  "hi": "31.71.01.1001",
+  
+  "ancol": "31.71.05.1001",
+  "tmii": "31.71.05.1001",
+  "taman mini": "31.71.05.1001",
+  
+  "makassar": "73.71.01.1001",
+  "kota makassar": "73.71.01.1001",
+  
+  "palembang": "16.71.01.1001",
+  "kota palembang": "16.71.01.1001",
+  
+  "denpasar": "51.71.01.1001",
+  "kota denpasar": "51.71.01.1001",
+  
+  "balikpapan": "64.71.01.1001",
+  "kota balikpapan": "64.71.01.1001",
+  
+  "samarinda": "64.72.01.1001",
+  "kota samarinda": "64.72.01.1001",
+  
+  "banjarmasin": "63.71.01.1001",
+  "kota banjarmasin": "63.71.01.1001",
+  
+  "pontianak": "61.71.01.1001",
+  "kota pontianak": "61.71.01.1001",
+  
+  "manado": "71.71.01.1001",
+  "kota manado": "71.71.01.1001",
+  
+  "jayapura": "91.71.01.1001",
+  "kota jayapura": "91.71.01.1001",
+  
+  "ambon": "81.71.01.1001",
+  "kota ambon": "81.71.01.1001",
+  
+  "mataram": "52.71.01.1001",
+  "kota mataram": "52.71.01.1001",
+  
+  "kupang": "53.71.01.1001",
+  "kota kupang": "53.71.01.1001",
+  
+  "pekanbaru": "14.71.01.1001",
+  "kota pekanbaru": "14.71.01.1001",
+  
+  "padang": "13.71.01.1001",
+  "kota padang": "13.71.01.1001",
+  
+  "palangkaraya": "62.71.01.1001",
+  "kota palangkaraya": "62.71.01.1001",
+  
+  "tanjung pinang": "21.71.01.1001",
+  "kota tanjung pinang": "21.71.01.1001",
+  
+  "batam": "21.72.01.1001",
+  "kota batam": "21.72.01.1001",
+  
+  "bandar lampung": "18.71.01.1001",
+  "kota bandar lampung": "18.71.01.1001",
+  
+  "serang": "36.04.01.1001",
+  "kota serang": "36.04.01.1001",
+  
+  "cilegon": "36.72.01.1001",
+  "kota cilegon": "36.72.01.1001",
+  
+  "sukabumi": "32.02.01.1001",
+  "kota sukabumi": "32.02.01.1001",
+  
+  "cirebon": "32.74.01.1001",
+  "kota cirebon": "32.74.01.1001",
+  
+  "tasikmalaya": "32.78.01.1001",
+  "kota tasikmalaya": "32.78.01.1001",
+  
+  "magelang": "33.21.01.1001",
+  "kota magelang": "33.21.01.1001",
+  
+  "solo": "33.72.01.1001",
+  "surakarta": "33.72.01.1001",
+  "kota solo": "33.72.01.1001",
+  "kota surakarta": "33.72.01.1001",
+  
+  "salatiga": "33.73.01.1001",
+  "kota salatiga": "33.73.01.1001",
+  
+  "pekalongan": "33.26.01.1001",
+  "kota pekalongan": "33.26.01.1001",
+  
+  "tegal": "33.28.01.1001",
+  "kota tegal": "33.28.01.1001",
+  
+  "malang": "35.73.01.1001",
+  "kota malang": "35.73.01.1001",
+  
+  "probolinggo": "35.74.01.1001",
+  "kota probolinggo": "35.74.01.1001",
+  
+  "pasuruan": "35.75.01.1001",
+  "kota pasuruan": "35.75.01.1001",
+  
+  "mojokerto": "35.76.01.1001",
+  "kota mojokerto": "35.76.01.1001",
+  
+  "madiun": "35.77.01.1001",
+  "kota madiun": "35.77.01.1001",
+  
+  "madura": "35.09",
+  "kabupaten madura": "35.09",
+  
+  "batu": "35.79.01.1001",
+  "kota batu": "35.79.01.1001",
+  
+  "blitar": "35.72.01.1001",
+  "kota blitar": "35.72.01.1001",
+  
+  "kediri": "35.71.01.1001",
+  "kota kediri": "35.71.01.1001",
+  
+  "jember": "35.09.01.1001",
+  "kota jember": "35.09.01.1001",
+  
+  "banyuwangi": "35.10.01.1001",
+  "kota banyuwangi": "35.10.01.1001",
+  
+  "gresik": "35.25.01.1001",
+  "kota gresik": "35.25.01.1001",
+  
+  "sidoarjo": "35.15.01.1001",
+  "kota sidoarjo": "35.15.01.1001",
+  
+  "lamongan": "35.24.01.1001",
+  "kota lamongan": "35.24.01.1001",
+  
+  "purwokerto": "33.02.01.1001",
+  "kota purwokerto": "33.02.01.1001",
+  
+  "banyumas": "33.02.01.1001",
+  "kota banyumas": "33.02.01.1001",
+  
+  "garut": "32.05.01.1001",
+  "kota garut": "32.05.01.1001",
+  
+  "cianjur": "32.03.01.1001",
+  "kota cianjur": "32.03.01.1001",
+  
+  "subang": "32.13.01.1001",
+  "kota subang": "32.13.01.1001",
+  
+  "karawang": "32.15.01.1001",
+  "kota karawang": "32.15.01.1001",
+  
+  "purwakarta": "32.14.01.1001",
+  "kota purwakarta": "32.14.01.1001",
+  
+  "indramayu": "32.12.01.1001",
+  "kota indramayu": "32.12.01.1001",
+  
+  "majalengka": "32.10.01.1001",
+  "kota majalengka": "32.10.01.1001",
+  
+  "sumedang": "32.11.01.1001",
+  "kota sumedang": "32.11.01.1001",
+  
+  "kuningan": "32.08.01.1001",
+  "kota kuningan": "32.08.01.1001",
+  
+  "brebes": "33.29.01.1001",
+  "kota brebes": "33.29.01.1001",
+  
+  "pemalang": "33.27.01.1001",
+  "kota pemalang": "33.27.01.1001",
+  
+  "kendal": "33.24.01.1001",
+  "kota kendal": "33.24.01.1001",
+  
+  "demak": "33.21.01.1001",
+  "kota demak": "33.21.01.1001",
+  
+  "grobogan": "33.15.01.1001",
+  "kota grobogan": "33.15.01.1001",
+  
+  "blora": "33.16.01.1001",
+  "kota blora": "33.16.01.1001",
+  
+  "rembang": "33.17.01.1001",
+  "kota rembang": "33.17.01.1001",
+  
+  "pati": "33.18.01.1001",
+  "kota pati": "33.18.01.1001",
+  
+  "kudus": "33.19.01.1001",
+  "kota kudus": "33.19.01.1001",
+  
+  "jepara": "33.20.01.1001",
+  "kota jepara": "33.20.01.1001",
+  
+  "wonosobo": "33.07.01.1001",
+  "kota wonosobo": "33.07.01.1001",
+  
+  "temanggung": "33.23.01.1001",
+  "kota temanggung": "33.23.01.1001",
+  
+  "banjarnegara": "33.04.01.1001",
+  "kota banjarnegara": "33.04.01.1001",
+  
+  "purbalingga": "33.05.01.1001",
+  "kota purbalingga": "33.05.01.1001",
+  
+  "cilacap": "33.01.01.1001",
+  "kota cilacap": "33.01.01.1001",
+  
+  "bengkulu": "17.71.01.1001",
+  "kota bengkulu": "17.71.01.1001",
+  
+  "jambi": "15.71.01.1001",
+  "kota jambi": "15.71.01.1001",
+  
+  "pangkal pinang": "19.71.01.1001",
+  "kota pangkal pinang": "19.71.01.1001",
+  
+  "tanjung balai karimun": "21.02.01.1001",
+  "kota tanjung balai karimun": "21.02.01.1001",
+  
+  "dumai": "14.72.01.1001",
+  "kota dumai": "14.72.01.1001",
+  
+  "binjai": "12.75.01.1001",
+  "kota binjai": "12.75.01.1001",
+  
+  "pematangsiantar": "12.72.01.1001",
+  "kota pematangsiantar": "12.72.01.1001",
+  
+  "sibolga": "12.73.01.1001",
+  "kota sibolga": "12.73.01.1001",
+  
+  "padangsidempuan": "12.77.01.1001",
+  "kota padangsidempuan": "12.77.01.1001",
+  
+  "lubuklinggau": "16.73.01.1001",
+  "kota lubuklinggau": "16.73.01.1001",
+  
+  "prabumulih": "16.74.01.1001",
+  "kota prabumulih": "16.74.01.1001",
+  
+  "metro": "18.72.01.1001",
+  "kota metro": "18.72.01.1001",
+  
+  "bandar jaya": "18.02.01.1001",
+  "kota bandar jaya": "18.02.01.1001",
+  
+  "curup": "17.02.01.1001",
+  "kota curup": "17.02.01.1001",
+  
+  "bengkulu utara": "17.03.01.1001",
+  "kota bengkulu utara": "17.03.01.1001",
+  
+  "bengkulu selatan": "17.01.01.1001",
+  "kota bengkulu selatan": "17.01.01.1001",
+  
+  "bengkulu tengah": "17.09.01.1001",
+  "kota bengkulu tengah": "17.09.01.1001",
+  
+  "muko muko": "17.06.01.1001",
+  "kota muko muko": "17.06.01.1001",
+  
+  "kaur": "17.04.01.1001",
+  "kota kaur": "17.04.01.1001",
+  
+  "seluma": "17.05.01.1001",
+  "kota seluma": "17.05.01.1001",
+  
+  "lebong": "17.07.01.1001",
+  "kota lebong": "17.07.01.1001",
+  
+  "kepahiang": "17.08.01.1001",
+  "kota kepahiang": "17.08.01.1001",
+  
+  "medan": "12.71.01.1001",
+  "kota medan": "12.71.01.1001",
+  
+  "aceh": "11.71.01.1001",
+  "banda aceh": "11.71.01.1001",
+  "kota banda aceh": "11.71.01.1001",
+  
+  "langsa": "11.74.01.1001",
+  "kota langsa": "11.74.01.1001",
+  
+  "lhokseumawe": "11.73.01.1001",
+  "kota lhokseumawe": "11.73.01.1001",
+  
+  "sabang": "11.72.01.1001",
+  "kota sabang": "11.72.01.1001",
+  
+  "subulussalam": "11.75.01.1001",
+  "kota subulussalam": "11.75.01.1001",
+  
+  "gorontalo": "75.71.01.1001",
+  "kota gorontalo": "75.71.01.1001",
+  
+  "ternate": "82.71.01.1001",
+  "kota ternate": "82.71.01.1001",
+  
+  "tidore kepulauan": "82.72.01.1001",
+  "kota tidore kepulauan": "82.72.01.1001",
+  
+  "sorong": "92.71.01.1001",
+  "kota sorong": "92.71.01.1001",
+  
+  "merauke": "93.01.01.1001",
+  "kota merauke": "93.01.01.1001",
+  
+  "wamena": "94.03.01.1001",
+  "kota wamena": "94.03.01.1001",
+  
+  "nabire": "94.04.01.1001",
+  "kota nabire": "94.04.01.1001",
+  
+  "timika": "94.02.01.1001",
+  "kota timika": "94.02.01.1001",
+  
+  "fakfak": "92.03.01.1001",
+  "kota fakfak": "92.03.01.1001",
+  
+  "kaimana": "92.08.01.1001",
+  "kota kaimana": "92.08.01.1001",
+  
+  "raja ampat": "92.05.01.1001",
+  "kota raja ampat": "92.05.01.1001",
+  
+  "teluk bintuni": "92.06.01.1001",
+  "kota teluk bintuni": "92.06.01.1001",
+  
+  "teluk wondama": "92.07.01.1001",
+  "kota teluk wondama": "92.07.01.1001",
+  
+  "tambrauw": "92.09.01.1001",
+  "kota tambrauw": "92.09.01.1001",
+  
+  "maybrat": "92.10.01.1001",
+  "kota maybrat": "92.10.01.1001",
+  
+  "manokwari selatan": "92.11.01.1001",
+  "kota manokwari selatan": "92.11.01.1001",
+  
+  "pegunungan arfak": "92.12.01.1001",
+  "kota pegunungan arfak": "92.12.01.1001",
+  
+  "supiori": "91.01.01.1001",
+  "kota supiori": "91.01.01.1001",
+  
+  "mamberamo raya": "91.20.01.1001",
+  "kota mamberamo raya": "91.20.01.1001",
+  
+  "mamberamo tengah": "91.21.01.1001",
+  "kota mamberamo tengah": "91.21.01.1001",
+  
+  "yalimo": "91.22.01.1001",
+  "kota yalimo": "91.22.01.1001",
+  
+  "lanny jaya": "91.23.01.1001",
+  "kota lanny jaya": "91.23.01.1001",
+  
+  "nduga": "91.24.01.1001",
+  "kota nduga": "91.24.01.1001",
+  
+  "puncak": "91.25.01.1001",
+  "kota puncak": "91.25.01.1001",
+  
+  "dogiyai": "91.26.01.1001",
+  "kota dogiyai": "91.26.01.1001",
+  
+  "intan jaya": "91.27.01.1001",
+  "kota intan jaya": "91.27.01.1001",
+  
+  "deiyai": "91.28.01.1001",
+  "kota deiyai": "91.28.01.1001",
+  
+  "puncak jaya": "91.07.01.1001",
+  "kota puncak jaya": "91.07.01.1001",
+  
+  "mimika": "91.09.01.1001",
+  "kota mimika": "91.09.01.1001",
+  
+  "boven digoel": "91.16.01.1001",
+  "kota boven digoel": "91.16.01.1001",
+  
+  "mappi": "91.17.01.1001",
+  "kota mappi": "91.17.01.1001",
+  
+  "asmat": "91.18.01.1001",
+  "kota asmat": "91.18.01.1001",
+  
+  "yahukimo": "91.13.01.1001",
+  "kota yahukimo": "91.13.01.1001",
+  
+  "pegunungan bintang": "91.12.01.1001",
+  "kota pegunungan bintang": "91.12.01.1001",
+  
+  "tolanikia": "91.14.01.1001",
+  "kota tolanikia": "91.14.01.1001",
+  
+  "sarmi": "91.10.01.1001",
+  "kota sarmi": "91.10.01.1001",
+  
+  "keerom": "91.11.01.1001",
+  "kota keerom": "91.11.01.1001",
+  
+  "waropen": "91.15.01.1001",
+  "kota waropen": "91.15.01.1001"
+}

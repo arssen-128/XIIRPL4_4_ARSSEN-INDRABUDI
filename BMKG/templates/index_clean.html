@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMKG AI Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='chatbot.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/enhanced-input.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="{{ url_for('static', filename='images/bmkg.png') }}" alt="BMKG Logo" class="logo-image">
+                </div>
+                <div class="title-section">
+                    <div class="app-title">SI CUACA</div>
+                    <div class="app-subtitle">BMKG AI Assistant</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-actions">
+                <button class="new-chat-btn" onclick="createConversation()" title="Obrolan Baru">
+                    <i class="fas fa-plus new-chat-icon" aria-hidden="true"></i>
+                    <span class="new-chat-label">Obrolan Baru</span>
+                </button>
+            </div>
+
+            <div class="example-questions">
+                <h3>Contoh Pertanyaan</h3>
+                <button class="question-btn" onclick="sendExampleQuery('Bagaimana prakiraan cuaca hari ini?')">
+                    Bagaimana prakiraan cuaca hari ini?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Apakah tadi ada gempa?')">
+                    Apakah tadi ada gempa?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Di mana lokasi gempa terakhir?')">
+                    Di mana lokasi gempa terakhir?
+                </button>
+                <button class="question-btn" onclick="sendExampleQuery('Tentang BMKG')">
+                    Tentang BMKG
+                </button>
+            </div>
+            
+            <!-- Sidebar Footer: Settings & Theme Switcher -->
+            <div class="sidebar-footer">
+                <!-- About Section -->
+                <div class="about-section" style="padding: 12px 0; border-bottom: 1px solid #e0e6ed;">
+                    <div style="font-size: 13px; color: #444; margin-bottom: 4px;">
+                        Chatbot BMKG – Menyediakan informasi cuaca, iklim, dan gempa terkini.
+                    </div>
+                    <div style="font-size: 12px; color: #888;">
+                        Versi 1.0.0 | © 2025 BMKG
+                    </div>
+                </div>
+                <!-- Theme Switcher -->
+                <div class="theme-switcher" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0;">
+                    <span style="font-size: 13px; color: #444;">Tema:</span>
+                    <div>
+                        <button id="themeLightBtn" class="theme-btn" style="margin-right: 6px; border: none; background: none; font-size: 16px; cursor: pointer;" aria-label="Tema Terang">🌞 Light</button>
+                        <button id="themeDarkBtn" class="theme-btn" style="border: none; background: none; font-size: 16px; cursor: pointer;" aria-label="Tema Gelap">🌙 Dark</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toggle button aligned inside the right edge of sidebar -->
+            <button class="sidebar-toggle" title="Tutup sidebar" onclick="toggleSidebar()">
+                <div class="toggle-icon"><i class="fas fa-chevron-left"></i></div>
+            </button>
+            <!-- Conversation list in sidebar -->
+            <div id="conversationList" class="conversation-list" aria-hidden="false"></div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <!-- Overlay for mobile when sidebar open -->
+            <div id="mobileOverlay" class="mobile-overlay" style="display:none;" onclick="closeSidebarOnOverlay()"></div>
+            
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-title">ChatBot</div>
+                <div class="location-status" id="locationStatus">
+                    <i class="fas fa-location-dot" id="locationIcon"></i>
+                    <span id="locationText">Mendeteksi lokasi...</span>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message -->
+                <div class="welcome-message">
+                    Ada yang bisa saya bantu?
+                </div>
+                
+                <!-- Search bar for welcome state -->
+                <div class="welcome-input-container">
+                    <div class="input-group">
+                        <textarea class="message-input" id="messageInput" 
+                                  placeholder="Tanya seputar BMKG disini....." 
+                                  autocomplete="off"
+                                  rows="1"
+                                  wrap="soft"
+                                  oninput="autoResize(this)"
+                                  onkeypress="handleKeyPress(event)"></textarea>
+                        <button class="send-btn" id="sendBtnWelcome" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Chat Input (hidden in welcome state) -->
+            <div class="chat-input-container" id="chatInputContainer" style="display: none;">
+                <div class="input-group">
+                    <textarea class="message-input" id="messageInputChat" 
+                              placeholder="Tanya seputar BMKG disini....." 
+                              autocomplete="off"
+                              rows="1"
+                              wrap="soft"
+                              oninput="autoResize(this)"
+                              onkeypress="handleKeyPress(event)"></textarea>
+                    <button class="send-btn" id="sendBtnChat" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript modules -->
+    <script src="{{ url_for('static', filename='js/location-handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/input-handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat-handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui-handler.js') }}"></script>
+</body>
+</html>

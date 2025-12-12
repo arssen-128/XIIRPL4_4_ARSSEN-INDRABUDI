@@ -1,0 +1,220 @@
+/* Theme Override - Force CSS Variables to Work */
+
+/* Override hardcoded colors in chatbot.css with CSS variables */
+
+/* Body and main containers */
+body {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.main-container {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--sidebar-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.logo-section {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.app-title {
+    color: var(--text-primary) !important;
+}
+
+.app-subtitle {
+    color: var(--text-secondary) !important;
+}
+
+/* Chat area */
+.chat-area {
+    background: var(--bg-primary) !important;
+}
+
+.chat-header {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.chat-title {
+    color: var(--text-primary) !important;
+}
+
+.chat-messages {
+    background: var(--bg-primary) !important;
+}
+
+.welcome-message {
+    color: var(--text-primary) !important;
+}
+
+/* Message bubbles */
+.message.user .message-content {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+
+.message.bot .message-content {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Input fields */
+.message-input {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--input-border) !important;
+}
+
+.message-input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.message-input:focus {
+    border-color: var(--input-focus-border) !important;
+}
+
+/* Buttons */
+.send-btn {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+
+.new-chat-btn {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+
+.question-btn {
+    background: var(--bg-secondary) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.question-btn:hover {
+    background: var(--sidebar-hover) !important;
+    color: var(--primary-color) !important;
+}
+
+/* Conversation items */
+.conversation-item {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.conversation-item:hover {
+    background: var(--sidebar-hover) !important;
+}
+
+.conversation-item.active {
+    background: var(--sidebar-active) !important;
+}
+
+.conversation-item .conv-title {
+    color: var(--text-primary) !important;
+}
+
+.conversation-item .conv-time {
+    color: var(--text-muted) !important;
+}
+
+/* Sidebar toggle */
+.sidebar-toggle {
+    background: var(--bg-secondary) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.sidebar-toggle:hover {
+    background: var(--sidebar-hover) !important;
+    color: var(--primary-color) !important;
+}
+
+/* Example questions header */
+.example-questions h3 {
+    color: var(--text-primary) !important;
+}
+
+/* Typing indicator */
+.typing-indicator {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.typing-dot {
+    background: var(--text-secondary) !important;
+}
+
+/* Message avatars */
+.message-avatar.user-avatar {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+
+.message-avatar.bot-avatar {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+/* Links in messages */
+.message-content a {
+    color: var(--primary-color) !important;
+}
+
+/* Mobile overlay */
+.mobile-overlay {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .mobile-overlay {
+    background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Force override any remaining hardcoded styles */
+[data-theme="dark"] * {
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .chat-area,
+[data-theme="dark"] .main-container {
+    background: var(--bg-primary) !important;
+}
+
+[data-theme="dark"] .sidebar {
+    background: var(--sidebar-bg) !important;
+}
+
+/* Ensure text colors are correct in dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div {
+    color: var(--text-primary) !important;
+}
+
+/* Debug: Make dark mode super obvious for testing */
+[data-theme="dark"] body {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+}
+
+[data-theme="dark"] .sidebar {
+    background: #111827 !important;
+}
+
+[data-theme="dark"] .chat-area {
+    background: #1f2937 !important;
+}

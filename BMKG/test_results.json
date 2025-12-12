@@ -1,0 +1,469 @@
+[
+  {
+    "question": "Bagaimana cuaca hari ini?",
+    "status": "timeout",
+    "response_time": 30,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "Timeout"
+  },
+  {
+    "question": "Cuaca di Jakarta bagaimana?",
+    "status": "ignored",
+    "response_time": 2.0459158420562744,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Apakah akan hujan di Bandung?",
+    "status": "ignored",
+    "response_time": 2.0483343601226807,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Suhu di Surabaya berapa?",
+    "status": "ignored",
+    "response_time": 2.049553632736206,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Prakiraan cuaca besok di Yogyakarta",
+    "status": "ignored",
+    "response_time": 2.0405306816101074,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Cuaca di tempat yang tidak ada di database",
+    "status": "timeout",
+    "response_time": 30,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "Timeout"
+  },
+  {
+    "question": "Cuaca di Mars",
+    "status": "ignored",
+    "response_time": 2.0491783618927,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Cuaca di koordinat 100.123, -6.456",
+    "status": "ignored",
+    "response_time": 2.035132646560669,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Ada gempa terbaru?",
+    "status": "ignored",
+    "response_time": 2.0178067684173584,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Gempa terakhir kapan?",
+    "status": "finished",
+    "response_time": 18.165982723236084,
+    "response_length": 604,
+    "response_text": "\"Waduh, baru aja tadi siang jam 12:48 ada gempa cukup besar nih di sekitar Sarmi, Papua. Magnitudonya 6.6 SR, tapi\nuntungnya cukup dalam di kedalaman 18 km. Katanya sih dirasakan cukup kuat di Sarmi, tapi di daerah lain kayak Jayapura\ndan Wamena cuma dirasakan ringan aja. Tenang aja ya, lokasinya jauh banget dari kita - sekitar 3600 km! Jadi gak\nperlu khawatir bakal ngaruh ke sini. BMKG juga bilang gak ada potensi tsunami kok 😊 Kalau mau liat peta guncangannya,\nbisa cek di sini: https://data.bmkg.go.id/DataMKG/TEWS/20251016124853.mmi.jpg. Biar lebih jelas gitu daerah mana aja yang kena dampaknya.\"",
+    "quality_score": 8,
+    "success": true
+  },
+  {
+    "question": "Di mana lokasi gempa terakhir?",
+    "status": "finished",
+    "response_time": 25.127021074295044,
+    "response_length": 566,
+    "response_text": "\"Waduh, tadi siang jam 12:48 ada gempa cukup besar nih di sekitar Sarmi, Papua! Magnitudonya 6.6 SR, kedalamannya 18 km.\nKatanya sih cukup terasa banget di Sarmi (skala V), terus sampe Jayapura dan Wamena juga ngerasain. Untungnya gak ada potensi\ntsunami sih, cuma emang gempa ini perlu diwaspadain aja. Kamu jauh banget sih dari lokasinya, sekitar 3600 km, jadi pasti\ngak kerasa ya. Buat yang di sekitar sana, semoga aman-aman aja 🙏 Oh iya, kalau mau liat peta guncangannya lebih\njelas, bisa cek di sini: https://data.bmkg.go.id/DataMKG/TEWS/20251016124853.mmi.jpg\"",
+    "quality_score": 8,
+    "success": true
+  },
+  {
+    "question": "Magnitudo gempa terbaru berapa?",
+    "status": "finished",
+    "response_time": 18.500611066818237,
+    "response_length": 501,
+    "response_text": "\"Eh, tadi ada gempa di Sarmi, Papua, magnitudonya 6.6 SR. Waktu kejadiannya jam 12:48 siang. Pusat gempa di darat, sekitar\n32 km Tenggara Sarmi, dan kedalamannya 18 km. Lumayan terasa juga di beberapa daerah kayak Jayapura, Wamena, sama Timika. Tapi\ntenang aja, gak ada potensi tsunami kok 😊. Kalau mau liat peta guncangannya, bisa cek di sini: https://data.bmkg.go.id/DataMKG/TEWS/20251016124853.mmi.jpg. Oh iya,\njaraknya juga jauh banget dari kita, sekitar 3600 km, jadi pasti gak kerasa di sini 👍.\"",
+    "quality_score": 8,
+    "success": true
+  },
+  {
+    "question": "Apakah tadi ada gempa di Jakarta?",
+    "status": "ignored",
+    "response_time": 2.0450618267059326,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Gempa di Indonesia hari ini",
+    "status": "ignored",
+    "response_time": 2.0546748638153076,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Data gempa terkini",
+    "status": "ignored",
+    "response_time": 2.0458321571350098,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Tentang BMKG",
+    "status": "ignored",
+    "response_time": 2.045025110244751,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Apa itu BMKG?",
+    "status": "ignored",
+    "response_time": 2.026015043258667,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Fungsi BMKG apa?",
+    "status": "ignored",
+    "response_time": 2.0291759967803955,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Data apa yang disediakan BMKG?",
+    "status": "ignored",
+    "response_time": 2.018834114074707,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Jelaskan tentang meteorologi",
+    "status": "ignored",
+    "response_time": 2.016340494155884,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Apa itu seismologi?",
+    "status": "ignored",
+    "response_time": 2.0368659496307373,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Halo, apa kabar?",
+    "status": "ignored",
+    "response_time": 2.023528575897217,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Terima kasih",
+    "status": "ignored",
+    "response_time": 2.0268471240997314,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Siapa kamu?",
+    "status": "ignored",
+    "response_time": 2.029271125793457,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Apa yang bisa kamu lakukan?",
+    "status": "finished",
+    "response_time": 8.923570394515991,
+    "response_length": 220,
+    "response_text": "Saya bisa memberikan informasi terkait cuaca, iklim, gempa bumi, dan tsunami di Indonesia. Anda juga bisa bertanya tentang prakiraan cuaca\nharian atau peringatan dini bencana. Silakan tanyakan apa pun yang Anda butuhkan!",
+    "quality_score": 6,
+    "success": true
+  },
+  {
+    "question": "Bantuan",
+    "status": "finished",
+    "response_time": 9.13162112236023,
+    "response_length": 115,
+    "response_text": "Halo! Ada yang bisa saya bantu terkait informasi cuaca atau gempa? Silakan sampaikan pertanyaan Anda. Terima kasih!",
+    "quality_score": 6,
+    "success": true
+  },
+  {
+    "question": "Help",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode character '\\U0001f60a' in position 128: character maps to <undefined>"
+  },
+  {
+    "question": "asdfghjkl",
+    "status": "finished",
+    "response_time": 8.100251913070679,
+    "response_length": 145,
+    "response_text": "Maaf, pesan Anda tidak jelas. Jika Anda memiliki pertanyaan terkait cuaca, iklim, atau gempa, silakan sampaikan dengan jelas. BMKG siap\nmembantu!",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "123456789",
+    "status": "finished",
+    "response_time": 11.204891920089722,
+    "response_length": 232,
+    "response_text": "Maaf, saya tidak memahami pertanyaan Anda. Jika Anda membutuhkan informasi cuaca atau iklim, silakan beri tahu lokasi dan waktu yang\nAnda maksud. (Anda hanya memberikan rangkaian angka tanpa konteks. Mohon diperjelas pertanyaannya.)",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "!@#$%^&*()",
+    "status": "finished",
+    "response_time": 9.58078122138977,
+    "response_length": 127,
+    "response_text": "Maaf, pesan Anda tidak dapat kami pahami. Untuk informasi cuaca terkini, silakan sampaikan pertanyaan yang jelas. Terima kasih!",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "Pertanyaan dengan karakter khusus: éñçü",
+    "status": "finished",
+    "response_time": 9.474518775939941,
+    "response_length": 173,
+    "response_text": "Maaf, pertanyaan dengan karakter khusus tidak dapat kami proses. Mohon gunakan huruf standar dalam bahasa Indonesia agar kami dapat membantu\ndengan lebih baik. Terima kasih.",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang Pertanyaan sangat panjang ",
+    "status": "finished",
+    "response_time": 8.406717538833618,
+    "response_length": 146,
+    "response_text": "Maaf, pertanyaan Anda terlalu panjang. Bisakah Anda menyampaikannya secara lebih singkat agar saya dapat membantu dengan lebih baik? Terima kasih.",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "",
+    "status": "unknown",
+    "response_time": 2.025629758834839,
+    "response_length": 25,
+    "response_text": "Silakan ketik pesan Anda!",
+    "quality_score": 6,
+    "success": true
+  },
+  {
+    "question": "   ",
+    "status": "unknown",
+    "response_time": 2.0289392471313477,
+    "response_length": 25,
+    "response_text": "Silakan ketik pesan Anda!",
+    "quality_score": 6,
+    "success": true
+  },
+  {
+    "question": "Cuaca di kota yang tidak ada",
+    "status": "timeout",
+    "response_time": 30,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "Timeout"
+  },
+  {
+    "question": "Gempa di planet lain",
+    "status": "ignored",
+    "response_time": 2.0375590324401855,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 1,
+    "success": true
+  },
+  {
+    "question": "Data cuaca tahun 1900",
+    "status": "finished",
+    "response_time": 10.713069438934326,
+    "response_length": 212,
+    "response_text": "Mohon maaf, BMKG tidak memiliki data cuaca tahun 1900 karena lembaga ini baru didirikan pada tahun 1947. Data cuaca sebelum\ntahun tersebut mungkin tersedia di arsip sejarah atau lembaga meteorologi internasional.",
+    "quality_score": 2,
+    "success": true
+  },
+  {
+    "question": "Prediksi cuaca 10 tahun ke depan",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 18-19: character maps to <undefined>"
+  },
+  {
+    "question": "Bagaimana cara kerja radar cuaca?",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Apa itu El Nino?",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Jelaskan tentang La Nina",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Apa perbedaan cuaca dan iklim?",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Bagaimana BMKG memprediksi cuaca?",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di Monas",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di Bundaran HI",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di TMII",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di Ancol",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di tempat wisata Jakarta",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di Bandara Soekarno-Hatta",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  },
+  {
+    "question": "Cuaca di Pelabuhan Tanjung Priok",
+    "status": "error",
+    "response_time": 0,
+    "response_length": 0,
+    "response_text": "",
+    "quality_score": 0,
+    "success": false,
+    "error": "'charmap' codec can't encode characters in position 91-92: character maps to <undefined>"
+  }
+]
